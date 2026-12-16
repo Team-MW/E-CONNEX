@@ -1,90 +1,150 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Commitments, CtaBand, MethodSteps } from "@/components/sections";
-import { Eyebrow, PageHeader } from "@/components/ui";
+import Link from "next/link";
+import { CtaBand, PhotoFigure } from "@/components/sections";
+import { ArrowRight, PageHeader } from "@/components/ui";
+import { photo } from "@/content/realisations";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "L'entreprise E-CONNEX – Électricien à Toulouse depuis 2021",
+  title: "Qui suis-je – E-CONNEX, électricien à Toulouse depuis 2021",
   description:
-    "E-CONNEX, entreprise d'électricité générale créée en 2021 à Toulouse, avec une expérience du métier depuis 2016. Notre parcours, notre méthode et nos engagements.",
+    "E-CONNEX, entreprise individuelle d'électricité créée en 2021 à Gratentour, au nord de Toulouse, par un électricien dans le métier depuis 2016. Un seul interlocuteur, du devis à la mise en service.",
   alternates: { canonical: "/a-propos/" },
 };
 
 const TIMELINE = [
-  { year: "2016", title: "Les débuts dans l'électricité", text: "Premières années sur chantier : logements neufs, rénovations, locaux professionnels. Le métier s'apprend sur le terrain." },
-  { year: "2021", title: "Création d'E-CONNEX", text: "En octobre 2021, l'entreprise est créée à Toulouse, avec une idée simple : du travail soigné, des devis clairs, des clients qui comprennent leur installation." },
-  { year: "Aujourd'hui", title: "Électricité générale et bornes", text: "Particuliers, professionnels et copropriétés, à Toulouse et dans toute la région, de la rénovation complète à la borne de recharge." },
+  { year: "2016", title: "Premiers chantiers", text: "Je commence le métier d'électricien, sur chantier." },
+  {
+    year: "2021",
+    title: "Je me mets à mon compte",
+    text: "En octobre 2021, je crée E-CONNEX, entreprise individuelle installée à Gratentour.",
+  },
+  {
+    year: "Aujourd'hui",
+    title: "Du dépannage aux chantiers complets",
+    text: "Dépannage autour de Toulouse, et chantiers préparés jusqu'à Pau : rénovations, tableaux, bornes de recharge, éclairage.",
+  },
 ];
 
-const VALUES = [
-  { title: "Travail soigné", text: "Un câblage rangé, un tableau repéré, des finitions propres. Ce qui ne se voit pas compte autant que ce qui se voit." },
-  { title: "Conseils clairs", text: "On vous explique ce qui est dangereux, ce qui peut attendre, et pourquoi. Sans jargon et sans pression." },
-  { title: "Devis transparents", text: "Chaque poste est détaillé. Le prix annoncé est le prix payé, sauf modification que vous avez validée." },
+const WAYS = [
+  {
+    title: "Un tableau qu'on peut lire",
+    text: "Des étiquettes écrites à la main sur chaque disjoncteur, des fils regroupés par circuit, de la place libre pour ajouter un circuit plus tard.",
+    image: { src: "/images/realisations/ab-fils-apres.webp", alt: "Fils regroupés par circuit et repérés avant fermeture de la cloison" },
+  },
+  {
+    title: "Ce qui est urgent, et ce qui peut attendre",
+    text: "Une prise sans terre dans une chambre peut attendre la rénovation. Un tableau à fusibles porcelaine avec des fils qui ont chauffé, non. Je vous le dis comme ça, et le devis sépare les deux.",
+    image: { src: photo("tableau-electrique-gestion-energie").src, alt: photo("tableau-electrique-gestion-energie").alt },
+  },
+  {
+    title: "Un prix qui ne bouge pas sans votre accord",
+    text: "Si je découvre un problème en cours de chantier, je vous appelle et je vous explique. Rien ne change sur la facture sans votre accord écrit.",
+  },
+];
+
+const PLATE: [string, React.ReactNode][] = [
+  ["Raison sociale", "E-CONNEX"],
+  ["Forme", "Entreprise individuelle"],
+  ["Créée", "octobre 2021"],
+  ["Dans le métier", `depuis ${SITE.experienceSince}`],
+  ["Siège", `${SITE.address.street}, ${SITE.address.postalCode} ${SITE.address.city}`],
+  [
+    "SIRET",
+    <>
+      {SITE.siret}{" "}
+      <a href={SITE.siretCheckUrl} target="_blank" rel="noopener noreferrer" className="link-underline">
+        Vérifier ↗
+      </a>
+    </>,
+  ],
+  ["Assurance", "Décennale"],
+  ["Horaires", "Lun–jeu 8h30–18h30 · ven 8h30–16h"],
 ];
 
 export default function AboutPage() {
+  const strip = ["boutique-eclairage", "maison-neuve-eclairage-exterieur", "salon-niches-eclairees"].map(photo);
   return (
     <>
       <PageHeader
-        crumbs={[{ name: "L'entreprise", href: "/a-propos/" }]}
-        eyebrow="L'entreprise"
-        title="Une entreprise d'électricité à taille humaine."
-        intro="E-CONNEX est une entreprise d'électricité générale du bâtiment, domestique et tertiaire, basée à Gratentour, au nord de Toulouse. Vous parlez directement à la personne qui réalise vos travaux."
+        crumbs={[{ name: "Qui suis-je", href: "/a-propos/" }]}
+        title="Un seul interlocuteur, du devis à la mise en service"
+        intro="E-CONNEX est une entreprise individuelle installée à Gratentour, au nord de Toulouse. Je viens voir, je chiffre et je fais les travaux : vous parlez à la même personne du premier appel jusqu'aux explications devant le tableau."
+        aside={
+          // À remplacer par un portrait du dirigeant quand il sera fourni.
+          <PhotoFigure
+            src={photo("tableau-electrique-repere").src}
+            alt="Gros plan sur les étiquettes écrites à la main d'un tableau électrique"
+            title="Repérage à la main, circuit par circuit"
+            imgClassName="object-[45%_38%]"
+            preload
+          />
+        }
       />
 
-      <section className="py-20 sm:py-28">
-        <div className="container-site grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <figure className="relative aspect-[3/4] overflow-hidden bg-graphite">
-              <Image src="/images/realisations/tableau-electrique-maison-neuve.webp" alt="Tableau électrique de maison neuve réalisé par E-CONNEX" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-            </figure>
-          </div>
-          <div className="lg:col-span-7">
-            <Eyebrow>Parcours</Eyebrow>
-            <h2 className="h-section mt-4 text-3xl sm:text-[2.75rem]">Dix ans de métier.</h2>
-            <ol className="mt-12 border-l-2 border-ink">
-              {TIMELINE.map((t) => (
-                <li key={t.year} className="relative pb-12 pl-8 last:pb-0">
-                  <span className="absolute -left-[7px] top-1.5 size-3 bg-signal ring-4 ring-paper" aria-hidden="true" />
-                  <p className="font-mono text-sm text-subtle">{t.year}</p>
-                  <h3 className="mt-2 text-2xl font-semibold">{t.title}</h3>
-                  <p className="mt-3 max-w-xl leading-relaxed text-muted">{t.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+      <section className="py-20 sm:py-24">
+        <div className="container-site">
+          <dl className="grid gap-x-12 border-2 border-ink p-6 sm:grid-cols-2 sm:p-8">
+            {PLATE.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-3 border-b sm:grid-cols-[9rem_1fr] sm:gap-4 border-line py-3 last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0">
+                <dt className="label pt-0.5 text-muted">{k}</dt>
+                <dd className="font-medium">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       <section className="border-t border-line bg-white py-20 sm:py-28">
-        <div className="container-site">
-          <Eyebrow>Ce qui nous guide</Eyebrow>
-          <ul className="mt-10 grid gap-12 lg:grid-cols-3">
-            {VALUES.map((v) => (
-              <li key={v.title}>
-                <h2 className="h-section text-3xl sm:text-4xl">{v.title}.</h2>
-                <p className="mt-4 text-lg leading-relaxed text-muted">{v.text}</p>
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <h2 className="t-h2 lg:col-span-4">Mon parcours</h2>
+          <ol className="lg:col-span-8">
+            {TIMELINE.map((t) => (
+              <li key={t.year} className="grid gap-2 border-t border-line py-10 sm:grid-cols-[18rem_1fr] sm:gap-8">
+                <p className="t-display !text-[3rem] text-ink/15 sm:!text-[3.5rem]">{t.year}</p>
+                <div className="sm:pt-3">
+                  <h3 className="t-h3">{t.title}</h3>
+                  <p className="t-body mt-3 max-w-xl">{t.text}</p>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
+        </div>
+        <div className="container-site mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-3">
+          {strip.map((p) => (
+            <PhotoFigure key={p.src} src={p.src} alt={p.alt} title={p.title} aspect="aspect-[4/3]" sizes="(min-width: 640px) 33vw, 100vw" />
+          ))}
         </div>
       </section>
 
-      <section id="methode" className="bg-graphite py-20 text-white sm:py-28">
+      <section className="py-20 sm:py-28">
         <div className="container-site">
-          <Eyebrow className="text-white/50">Notre méthode</Eyebrow>
-          <h2 className="h-section mt-4 text-3xl text-white sm:text-[2.75rem]">Quatre étapes, aucune surprise.</h2>
-          <div className="mt-14">
-            <MethodSteps dark />
+          <h2 className="t-h2">Ma façon de travailler</h2>
+          <div className="mt-14 space-y-16 sm:space-y-24">
+            {WAYS.map((w, i) => (
+              <article key={w.title} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                {w.image && (
+                  <PhotoFigure
+                    src={w.image.src}
+                    alt={w.image.alt}
+                    className={`lg:col-span-5 ${i % 2 ? "lg:order-2 lg:col-start-8" : ""}`}
+                  />
+                )}
+                <div className={w.image ? `lg:col-span-6 ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-7"}` : "max-w-3xl lg:col-span-8"}>
+                  <h3 className="t-h2 !text-[2rem] sm:!text-[2.4rem]">{w.title}</h3>
+                  <p className="t-lead mt-5">{w.text}</p>
+                </div>
+              </article>
+            ))}
           </div>
-          <div className="mt-20">
-            <h2 className="label mb-6 text-white/45">Nos engagements</h2>
-            <Commitments dark />
-          </div>
+          <Link href="/#methode" className="mt-16 inline-flex items-center gap-2 text-lg font-semibold hover:underline">
+            Comment se passe un chantier
+            <ArrowRight />
+          </Link>
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand title="On en parle au téléphone ?" />
     </>
   );
 }

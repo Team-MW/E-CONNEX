@@ -4,292 +4,305 @@ import { SITE } from "@/lib/site";
 import { faqSchema } from "@/lib/schema";
 import { HOME_FAQ } from "@/content/faq";
 import { CITIES, DEPARTMENTS } from "@/content/cities";
-import { BEFORE_AFTER, PHOTOS } from "@/content/realisations";
-import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
+import { BEFORE_AFTER, photo } from "@/content/realisations";
+import { BeforeAfterGallery } from "@/components/BeforeAfterGallery";
 import { QuoteForm } from "@/components/QuoteForm";
-import { Commitments, ContactCard, FaqList, MethodSteps, ServiceRows } from "@/components/sections";
-import { ArrowRight, CallButton, Check, Eyebrow, JsonLd, QuoteButton, SectionHeading } from "@/components/ui";
-
-const TRUST = ["Devis gratuit et détaillé", "Garantie décennale", "Norme NF C 15-100", "Attestation Consuel"];
+import { SchemaBorne } from "@/components/SchemaBorne";
+import { TableauAnnote } from "@/components/TableauAnnote";
+import { ContactCard, FaqList, MethodRail, RatingPlate, ServiceRows } from "@/components/sections";
+import { ArrowRight, InlineLinks, JsonLd, PhoneIcon } from "@/components/ui";
 
 const AUDIENCES = [
   {
     title: "Particuliers",
-    text: "Maisons et appartements : rénovation, tableau, mise en sécurité avant vente ou location, éclairage, borne de recharge au garage.",
+    text: "Un tableau à fusibles dans une maison des années 70, un diagnostic de vente plein d'anomalies, une voiture électrique qui arrive au garage.",
     href: "/renovation-electrique-toulouse/",
     cta: "Rénovation électrique",
   },
   {
     title: "Professionnels",
-    text: "Boutiques, bureaux, cabinets, locaux d'activité : éclairage de vente, circuits dédiés, mise en conformité, bornes pour la flotte.",
+    text: "Boutiques, bureaux, cabinets : éclairage de vente, circuits pour le matériel, mise en conformité du local.",
     href: "/eclairage-led-toulouse/",
     cta: "Éclairage et commerces",
   },
   {
     title: "Copropriétés",
-    text: "Parties communes, éclairage des circulations, locaux techniques et bornes de recharge en parking, en lien avec le syndic.",
+    text: "Éclairage des circulations et des parkings, locaux techniques, bornes sur les places. Je prépare le dossier technique pour le syndic.",
     href: "/borne-recharge-toulouse/",
     cta: "Bornes en copropriété",
   },
 ];
 
+const LUMIERE = [
+  { file: "salon-niches-eclairees", title: "Mur TV et niches éclairées", cls: "col-span-2 aspect-[4/3] lg:col-span-6 lg:aspect-auto" },
+  { file: "boutique-eclairage", title: "Boutique : spots, rubans LED, étagères", cls: "aspect-[3/4] lg:col-span-3 lg:aspect-auto" },
+  { file: "couloir-balisage-led", title: "Couloir : balisage encastré en bas de mur", cls: "aspect-[3/4] lg:col-span-3 lg:aspect-auto" },
+];
+
 export default function HomePage() {
-  const nearCities = CITIES.filter((c) => c.tier === "proche");
-  const regionCities = CITIES.filter((c) => c.tier === "region");
+  const near = CITIES.filter((c) => c.tier === "proche");
+  const far = CITIES.filter((c) => c.tier === "region");
 
   return (
     <>
       <JsonLd data={faqSchema(HOME_FAQ)} />
 
-      {/* ——— Hero ——— */}
-      <section className="relative overflow-hidden border-b border-line bg-white">
-        <div className="bg-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" aria-hidden="true" />
-        <div className="container-site relative grid gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24">
-          <div className="lg:col-span-7 lg:pr-6">
-            <Eyebrow>Électricien à Toulouse · Occitanie</Eyebrow>
-            <h1 className="h-display mt-7 text-[3.1rem] sm:text-7xl xl:text-[5.6rem] text-balance">
-              Votre électricité, entre de bonnes mains.
+      {/* 1 ——— Hero */}
+      <section className="relative overflow-x-clip bg-white">
+        <div className="container-site grid lg:min-h-[min(calc(100svh-4.5rem),52rem)] lg:grid-cols-12">
+          <div className="flex flex-col justify-center max-lg:contents lg:col-span-6 lg:py-20 lg:pr-12">
+            <h1 className="max-lg:pt-10 sm:max-lg:pt-16">
+              <span className="t-display block">Électricien à Toulouse</span>
+              <span className="mt-4 block text-[clamp(1.35rem,1.1rem+0.8vw,1.9rem)] font-medium leading-tight tracking-[-0.01em] text-body">
+                installé à Gratentour, au nord de la ville
+              </span>
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl text-pretty">
-              Installation neuve, rénovation, mise aux normes, tableau, dépannage et bornes de recharge. Pour les particuliers, les professionnels et les copropriétés de Toulouse et de la région.
+            <p className="t-lead mt-6 max-w-[34rem]">
+              Rénovation complète, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Je suis électricien depuis 2016 et j&apos;ai créé E-CONNEX en 2021.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <QuoteButton variant="signal" />
-              <CallButton variant="outline" label={`Appeler le ${SITE.phone}`} />
+
+            <div className="mt-10 grid gap-px border border-line bg-line max-lg:order-1 max-lg:mb-10 sm:grid-cols-2">
+              <div className="flex flex-col bg-white p-6">
+                <h2 className="t-h3">Une panne ?</h2>
+                <p className="t-body mt-2 flex-1 !text-[0.98rem]">Dépannage à Toulouse et au nord de l&apos;agglomération, aux heures d&apos;ouverture.</p>
+                <p className="mt-3 text-[0.9rem] text-muted">Lun–jeu 8h30–18h30, ven jusqu&apos;à 16h</p>
+                <a href={SITE.phoneHref} className="btn-signal mt-5 w-full">
+                  <PhoneIcon />
+                  Appeler le {SITE.phone}
+                </a>
+              </div>
+              <div className="flex flex-col bg-white p-6">
+                <h2 className="t-h3">Un projet ?</h2>
+                <p className="t-body mt-2 flex-1 !text-[0.98rem]">Rénovation, tableau, borne, éclairage : je viens voir et je chiffre. Visite et devis gratuits.</p>
+                <Link href="/contact/" className="btn-ink mt-5 w-full">
+                  Décrire mon projet
+                  <ArrowRight />
+                </Link>
+              </div>
             </div>
-            <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-6 sm:grid-cols-4">
-              {TRUST.map((t) => (
-                <li key={t} className="flex items-start gap-2 text-sm font-medium text-steel">
-                  <Check className="mt-0.5 size-4 shrink-0 text-signal-deep" />
-                  {t}
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="lg:col-span-5">
-            <figure className="relative aspect-[4/5] overflow-hidden bg-graphite sm:aspect-[5/4] lg:aspect-[4/5]">
-              <Image
-                src="/images/realisations/facade-eclairage-nuit.webp"
-                alt="Maison neuve éclairée de nuit par des spots en sous-face de toit, réalisation E-CONNEX"
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover object-[60%_center]"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 grid grid-cols-[auto_1fr] gap-x-4 bg-ink/90 p-4 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-white/70 backdrop-blur-sm">
-                <span className="text-signal">Réal.</span>
-                <span>Maison neuve · éclairage extérieur · Haute-Garonne</span>
-              </figcaption>
-            </figure>
+          <figure className="relative -mx-5 aspect-[4/3] max-lg:mt-8 sm:-mx-8 lg:col-span-6 lg:mx-0 lg:mr-[calc((min(100vw,82rem)-100vw)/2-2rem)] lg:aspect-auto">
+            <Image
+              src="/images/realisations/maison-neuve-eclairage-exterieur.webp"
+              alt="Maison neuve éclairée de nuit par des spots en sous-face de toit, chantier E-CONNEX"
+              fill
+              preload
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[38%_45%]"
+            />
+            <figcaption className="label absolute bottom-0 right-0 bg-white px-3 py-2 text-ink">Maison neuve · spots en sous-face de toit</figcaption>
+          </figure>
+        </div>
+        <div className="border-y border-line bg-white">
+          <div className="container-site !px-0 sm:!px-8">
+            <div className="border-x border-line">
+              <RatingPlate />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ——— Repères ——— */}
-      <section className="border-b border-line bg-paper">
-        <dl className="container-site grid grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Depuis 2016", "dans le métier d'électricien"],
-            ["Octobre 2021", "création d'E-CONNEX à Toulouse"],
-            [`${DEPARTMENTS.length} départements`, "de la Haute-Garonne au Béarn"],
-            ["0 € le devis", "visite et chiffrage gratuits"],
-          ].map(([k, v], i) => (
-            <div key={k} className={`py-8 sm:py-10 ${i % 2 ? "pl-6 sm:pl-8" : "pr-6"} ${i > 0 ? "lg:border-l lg:border-line lg:pl-8" : ""} ${i % 2 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line lg:border-t-0" : ""}`}>
-              <dt className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">{k}</dt>
-              <dd className="mt-1 text-sm text-muted">{v}</dd>
-            </div>
-          ))}
-        </dl>
+      {/* 2 ——— Avant / après */}
+      <section id="avant-apres" aria-labelledby="aa-titre" className="bg-ink py-24 text-white lg:py-36">
+        <div className="container-site">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 id="aa-titre" className="t-loud lg:col-span-7">
+              Avant / après
+            </h2>
+            <p className="t-lead !text-white/80 lg:col-span-5">
+              Même endroit, même angle, avant et après mon passage. Faites glisser la photo pour comparer.
+            </p>
+          </div>
+          <div className="mt-14 lg:mt-20">
+            <BeforeAfterGallery items={BEFORE_AFTER} dark collapseOnMobile />
+          </div>
+          <div className="mt-16 flex justify-end border-t border-line-dark pt-6">
+            <Link href="/realisations/" className="link-underline font-semibold">
+              Toutes les photos de chantier
+            </Link>
+          </div>
+        </div>
       </section>
 
-      {/* ——— Services ——— */}
-      <section id="services" className="py-20 sm:py-28">
-        <div className="container-site">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHeading
-              eyebrow="Services"
-              title="Électricité générale, du tableau à la dernière prise."
-              intro="Bâtiment, domestique et tertiaire. Chaque prestation est réalisée selon la norme NF C 15-100, testée et expliquée avant notre départ."
-            />
-            <Link href="/services/" className="link-underline shrink-0 font-semibold">
+      {/* 3 ——— Services + Pour qui */}
+      <section id="services" className="bg-paper">
+        <div className="container-site grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="self-start lg:sticky lg:top-28 lg:col-span-4">
+            <h2 className="t-h2">Les travaux que je fais</h2>
+            <p className="t-body mt-4">
+              Maisons, appartements, boutiques, parties communes. Avant de partir, j&apos;essaie chaque circuit et je vous montre le tableau : quel disjoncteur coupe quoi, comment le réarmer.
+            </p>
+            <Link href="/services/" className="link-underline mt-6 inline-block font-semibold">
               Tous les services
             </Link>
           </div>
-          <div className="mt-14">
+          <div className="lg:col-span-8">
             <ServiceRows />
-          </div>
-        </div>
-      </section>
-
-      {/* ——— Réalisations ——— */}
-      <section className="bg-ink py-20 text-white sm:py-28">
-        <div className="container-site">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHeading
-              dark
-              eyebrow="Réalisations"
-              title="Le travail se juge à ce qu'on voit… et à ce qu'on ne voit pas."
-              intro="Éclairages soignés côté pièce, tableaux repérés et câblages rangés côté technique. Quelques chantiers récents."
-            />
-            <Link href="/realisations/" className="link-underline shrink-0 font-semibold text-white">
-              Voir toutes les réalisations
-            </Link>
-          </div>
-
-          <div className="mt-14 grid gap-4 lg:grid-cols-12">
-            <div className="grid grid-cols-2 gap-4 lg:col-span-8">
-              {[PHOTOS[0], PHOTOS[1], PHOTOS[3]].map((p, i) => (
-                <figure key={p.src} className={`relative overflow-hidden bg-graphite ${i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[3/4]"}`}>
-                  <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 30vw, 50vw"} className="object-cover" />
-                  <figcaption className="label absolute bottom-0 left-0 bg-ink px-3 py-2 text-white/80">
-                    {p.tag} · {p.title}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <div className="lg:col-span-4 [&_h3]:text-white [&_p]:text-white/60">
-              <BeforeAfterSlider item={BEFORE_AFTER[0]} sizes="(min-width: 1024px) 30vw, 100vw" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ——— Pour qui ——— */}
-      <section className="py-20 sm:py-28">
-        <div className="container-site">
-          <SectionHeading eyebrow="Pour qui" title="Particuliers, professionnels et copropriétés." />
-          <ul className="mt-14 grid gap-px border border-line bg-line lg:grid-cols-3">
-            {AUDIENCES.map((a) => (
-              <li key={a.title} className="flex flex-col bg-white p-8 sm:p-10">
-                <h3 className="text-2xl font-semibold">{a.title}</h3>
-                <p className="mt-4 flex-1 leading-relaxed text-muted">{a.text}</p>
-                <Link href={a.href} className="mt-8 inline-flex items-center gap-2 font-semibold hover:gap-3 transition-[gap]">
-                  {a.cta}
-                  <ArrowRight />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ——— Borne de recharge ——— */}
-      <section className="border-y border-line bg-white">
-        <div className="container-site grid lg:grid-cols-2">
-          <div className="relative min-h-[22rem] lg:min-h-full">
-            <Image
-              src="/images/realisations/tableau-electrique-gestion-energie.webp"
-              alt="Tableau électrique avec module de gestion d'énergie, préparé pour une borne de recharge"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="py-16 lg:py-24 lg:pl-16">
-            <Eyebrow>Borne de recharge · IRVE</Eyebrow>
-            <h2 className="h-section mt-5 text-3xl sm:text-[2.75rem] text-balance">Rechargez chez vous, chaque nuit, en toute sécurité.</h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted">
-              Étude de l&apos;abonnement et du tableau, ligne dédiée, protections, wallbox adaptée et programmation en heures creuses. En maison, en copropriété (droit à la prise) et en entreprise.
-            </p>
-            <ul className="mt-8 space-y-3">
-              {["Puissance adaptée à votre abonnement", "Délestage pour éviter de changer de contrat", "Dossier technique pour le syndic"].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <Check className="mt-1 size-4 shrink-0 text-signal-deep" />
-                  {t}
+            <ul className="mt-16 grid gap-8 sm:grid-cols-3">
+              {AUDIENCES.map((a) => (
+                <li key={a.title} className="flex flex-col border-t-2 border-ink pt-5">
+                  <h3 className="t-h3">{a.title}</h3>
+                  <p className="t-body mt-2 flex-1 !text-[0.98rem]">{a.text}</p>
+                  <Link href={a.href} className="mt-5 inline-flex items-center gap-2 font-semibold transition-[gap] hover:gap-3">
+                    {a.cta}
+                    <ArrowRight />
+                  </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/borne-recharge-toulouse/" className="btn-ink mt-10">
-              Tout savoir sur nos bornes
-              <ArrowRight />
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* ——— Méthode & engagements ——— */}
-      <section className="bg-graphite py-20 text-white sm:py-28">
+      {/* 4 ——— Un tableau qu'on sait lire */}
+      <section className="border-t border-line bg-white py-20 lg:py-28">
         <div className="container-site">
-          <SectionHeading dark eyebrow="Notre méthode" title="Quatre étapes, aucune surprise." />
-          <div className="mt-14">
-            <MethodSteps dark />
-          </div>
-          <div className="mt-20">
-            <h2 className="label mb-6 text-white/45">Nos engagements</h2>
-            <Commitments dark />
-          </div>
+          <TableauAnnote />
         </div>
       </section>
 
-      {/* ——— Zone d'intervention ——— */}
-      <section className="py-20 sm:py-28">
-        <div className="container-site grid gap-14 lg:grid-cols-12">
+      {/* 5 ——— Côté lumière */}
+      <section className="bg-white pb-20 lg:pb-28">
+        <div className="container-site flex items-end justify-between gap-6 border-t border-line pt-16">
+          <h2 className="t-h2">Côté lumière</h2>
+          <Link href="/realisations/" className="link-underline hidden font-semibold sm:inline">
+            Toutes les photos de chantier
+          </Link>
+        </div>
+        <div className="mx-auto mt-8 grid max-w-[100rem] grid-cols-2 gap-px lg:h-[clamp(24rem,40vw,38rem)] lg:grid-cols-12">
+          {LUMIERE.map((l) => {
+            const p = photo(l.file);
+            return (
+              <div key={l.file} className={`relative overflow-hidden bg-graphite ${l.cls}`}>
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              </div>
+            );
+          })}
+        </div>
+        <ol className="container-site mt-4 grid gap-3 sm:grid-cols-3">
+          {LUMIERE.map((l, i) => (
+            <li key={l.file} className="flex items-baseline gap-3 text-[0.95rem]">
+              <span className="label text-muted">{i + 1} · Éclairage</span>
+              <span className="font-medium">{l.title}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* 6 ——— Borne de recharge */}
+      <section className="border-t border-line bg-paper">
+        <div className="container-site grid gap-12 py-16 lg:grid-cols-12 lg:items-center lg:py-20">
           <div className="lg:col-span-5">
-            <SectionHeading
-              eyebrow="Zone d'intervention"
-              title="De Toulouse au Béarn."
-              intro="Basés à Gratentour, au nord de Toulouse. Dépannage à Toulouse et dans le nord de l'agglomération ; chantiers planifiés partout en Occitanie et jusqu'à Pau."
-            />
-            <ul className="mt-10 grid grid-cols-2 gap-x-6 border-t border-line">
-              {DEPARTMENTS.map((d) => (
-                <li key={d.code} className="flex items-baseline gap-3 border-b border-line py-3 text-[0.95rem]">
-                  <span className="font-mono text-xs text-subtle">{d.code}</span>
-                  {d.name}
-                </li>
-              ))}
+            <h2 className="t-h2">Borne de recharge : je commence par le tableau</h2>
+            <p className="t-body mt-5">
+              Avant de choisir la borne, je regarde la puissance de votre abonnement, la place libre au tableau et la distance jusqu&apos;au garage. Ensuite : ligne dédiée, protections, pose, et réglage de la charge en heures creuses avec vous.
+            </p>
+            <ul className="dash-list mt-6 space-y-2.5">
+              <li>Puissance adaptée à votre abonnement</li>
+              <li>Délestage si l&apos;abonnement est juste, pour éviter d&apos;en changer</li>
+              <li>Dossier technique pour le syndic en copropriété</li>
             </ul>
-            <Link href="/zones-intervention/" className="btn-outline mt-10">
-              Toutes les zones
+            <Link href="/borne-recharge-toulouse/" className="btn-outline mt-8">
+              Installer une borne de recharge
               <ArrowRight />
             </Link>
           </div>
-          <div className="lg:col-span-7">
-            <h3 className="label text-subtle">Toulouse et nord de l&apos;agglomération</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {nearCities.map((c) => (
+          <figure className="border border-line bg-white p-6 sm:p-10 lg:col-span-7 lg:col-start-6">
+            <SchemaBorne className="w-full text-ink" legend />
+          </figure>
+        </div>
+      </section>
+
+      {/* 7 ——— Comment se passe un chantier */}
+      <section id="methode" className="scroll-mt-20 border-t border-line bg-white py-20 lg:py-28">
+        <div className="container-site">
+          <h2 className="t-h2">Comment se passe un chantier</h2>
+          <MethodRail />
+        </div>
+      </section>
+
+      {/* 8 ——— Où j'interviens */}
+      <section className="border-t border-line bg-paper">
+        <div className="container-site grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-4">
+            <h2 className="t-h2">Où j&apos;interviens</h2>
+            <p className="t-body mt-4">
+              Je suis installé à Gratentour, au nord de Toulouse. Je dépanne à Toulouse et dans les communes du nord de l&apos;agglomération. Plus loin, jusqu&apos;à Pau, je viens pour des chantiers préparés à l&apos;avance : visite, devis, puis des journées complètes sur place.
+            </p>
+            <Link href="/zones-intervention/" className="btn-outline mt-8">
+              Toutes les zones
+            </Link>
+          </div>
+          <div className="lg:col-span-8">
+            <h3 className="t-h3">Dépannage et travaux</h3>
+            <p className="text-muted">Toulouse et nord de l&apos;agglomération</p>
+            <ul className="mt-4 columns-2 gap-8 sm:columns-3">
+              {near.map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/${c.slug}/`} className="inline-block border border-line bg-white px-3.5 py-2 text-[0.95rem] hover:border-ink">
+                  <Link href={`/${c.slug}/`} className="block py-1.5 hover:underline">
                     {c.name}
                   </Link>
                 </li>
               ))}
             </ul>
-            <h3 className="label mt-10 text-subtle">Occitanie et Béarn</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {regionCities.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/${c.slug}/`} className="inline-block border border-line bg-white px-3.5 py-2 text-[0.95rem] hover:border-ink">
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h3 className="t-h3 mt-12">Chantiers planifiés</h3>
+            <p className="text-muted">Occitanie, jusqu&apos;à Pau</p>
+            <dl className="mt-4 grid gap-x-8 sm:grid-cols-2">
+              {DEPARTMENTS.map((d) => {
+                const list = far.filter((c) => c.dept === d.code);
+                if (!list.length) return null;
+                return (
+                  <div key={d.code} className="border-t border-line py-3">
+                    <dt className="flex items-baseline gap-2 font-semibold">
+                      <span className="label text-muted">{d.code}</span>
+                      {d.name}
+                    </dt>
+                    <dd>
+                      <InlineLinks links={list.map((c) => ({ href: `/${c.slug}/`, label: c.name }))} />
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* ——— FAQ ——— */}
-      <section className="border-t border-line bg-white py-20 sm:py-28">
-        <div className="container-site grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHeading eyebrow="FAQ" title="Questions fréquentes." />
+      {/* 9 ——— FAQ */}
+      <section className="border-t border-line bg-white">
+        <div className="container-site grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="self-start lg:sticky lg:top-28 lg:col-span-4">
+            <h2 className="t-h2">Questions fréquentes</h2>
+            <p className="mt-8 font-semibold">Une autre question ?</p>
+            <a href={SITE.phoneHref} className="mt-1 block text-3xl font-semibold tabular-nums hover:text-signal-deep">
+              {SITE.phone}
+            </a>
+            <p className="label mt-2 text-muted">Lun–jeu 8h30–18h30 · Ven 8h30–16h</p>
             <Link href="/faq/" className="link-underline mt-8 inline-block font-semibold">
               Toutes les questions
             </Link>
           </div>
           <div className="lg:col-span-8">
-            <FaqList items={HOME_FAQ} />
+            <FaqList items={HOME_FAQ} openFirst />
           </div>
         </div>
       </section>
 
-      {/* ——— Contact ——— */}
-      <section id="contact" className="border-t border-line py-20 sm:py-28">
-        <div className="container-site grid gap-12 lg:grid-cols-12">
+      {/* 10 ——— Contact */}
+      <section id="contact" className="scroll-mt-20 border-t border-line bg-paper">
+        <div className="container-site grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Demande de devis" title="Un projet, une panne, une question ?" intro="Décrivez votre besoin en quelques mots : nous vous rappelons rapidement. Le devis est gratuit et sans engagement." />
-            <div className="mt-10">
+            <h2 className="t-h2">Dites-moi ce qu&apos;il y a à faire</h2>
+            <p className="t-body mt-4 max-w-2xl">
+              Quelques lignes suffisent : l&apos;année du logement, ce qui ne va pas, ce que vous voulez ajouter. Je vous rappelle pour en parler, et le devis est gratuit. Une photo de votre tableau envoyée à{" "}
+              <a href={`mailto:${SITE.email}`} className="link-underline text-ink">
+                {SITE.email}
+              </a>{" "}
+              m&apos;aide à préparer la visite.
+            </p>
+            <div className="mt-10 border border-line bg-white p-6 sm:p-10">
               <QuoteForm />
             </div>
           </div>
@@ -301,3 +314,4 @@ export default function HomePage() {
     </>
   );
 }
+

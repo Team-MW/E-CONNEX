@@ -17,9 +17,8 @@ export default function FaqPage() {
       <JsonLd data={faqSchema(FAQ_GROUPS.flatMap((g) => g.items))} />
       <PageHeader
         crumbs={[{ name: "FAQ", href: "/faq/" }]}
-        eyebrow="Questions fréquentes"
-        title="Des réponses claires, avant même le devis."
-        intro="Vous ne trouvez pas votre question ? Appelez-nous : on vous répond simplement."
+        title="Questions fréquentes"
+        intro="Devis, normes, Consuel, bornes, secteur d'intervention. Votre question n'y est pas ? Appelez-moi au 07 60 78 14 16."
       />
 
       <section className="py-20 sm:py-28">
@@ -38,7 +37,7 @@ export default function FaqPage() {
           <div className="space-y-20 lg:col-span-9">
             {FAQ_GROUPS.map((g) => (
               <section key={g.id} id={g.id} className="scroll-mt-28">
-                <h2 className="h-section mb-6 text-3xl sm:text-4xl">{g.title}</h2>
+                <h2 className="t-h2 mb-6">{g.title}</h2>
                 <FaqList items={g.items} />
               </section>
             ))}

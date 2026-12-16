@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
       title: service.metaTitle,
       description: service.metaDescription,
       alternates: { canonical: `/${service.slug}/` },
-      openGraph: { title: service.metaTitle, description: service.metaDescription, url: `/${service.slug}/`, images: [{ url: service.image }] },
+      openGraph: { title: service.metaTitle, description: service.metaDescription, url: `/${service.slug}/`, images: [{ url: service.image ?? "/images/og.jpg" }] },
     };
   }
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
     const description =
       city.tier === "proche"
         ? `Électricien ${city.prep} : dépannage, rénovation électrique, remplacement de tableau, mise aux normes et borne de recharge. Devis gratuit, garantie décennale. Tél. 07 60 78 14 16.`
-        : `Électricien ${city.prep} pour vos chantiers planifiés : rénovation électrique, tableau, mise aux normes NF C 15-100, borne de recharge. Devis gratuit et détaillé.`;
+        : `Électricien ${city.prep} pour vos chantiers planifiés : rénovation électrique, tableau, mise aux normes NF C 15-100, borne de recharge. Devis gratuit et détaillé.`;
     return {
       title,
       description,

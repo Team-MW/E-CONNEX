@@ -20,6 +20,14 @@ export const SITE = {
   founded: "2021-10",
   experienceSince: 2016,
   googleReviewUrl: "https://g.page/r/CTxIqhIyePI1EBM/review",
+  siretCheckUrl: "https://annuaire-entreprises.data.gouv.fr/entreprise/904133063",
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=52+rue+de+la+Plaine+31150+Gratentour",
+  enedisDepannage: { label: "09 72 67 50 31", href: "tel:+33972675031" }, // à vérifier sur enedis.fr avant mise en ligne
+
+  // ——— À compléter par le dirigeant : rien n'est affiché tant que c'est vide ———
+  googleMapsUrl: "", // lien de la fiche Google Business (pas le lien « laisser un avis »)
+  insurer: "", // assureur décennale + n° de contrat + zone couverte
+  callbackDelay: "", // délai de rappel réellement tenable, ex. « dans la journée ouvrée »
   hours: [
     { days: "Lundi – jeudi", value: "8h30 – 18h30" },
     { days: "Vendredi", value: "8h30 – 16h00" },
@@ -34,8 +42,8 @@ export const SITE = {
 export const NAV = [
   { href: "/services/", label: "Services" },
   { href: "/realisations/", label: "Réalisations" },
-  { href: "/zones-intervention/", label: "Zones d'intervention" },
-  { href: "/a-propos/", label: "L'entreprise" },
+  { href: "/zones-intervention/", label: "Zones" },
+  { href: "/a-propos/", label: "Qui suis-je" },
   { href: "/conseils/", label: "Conseils" },
   { href: "/faq/", label: "FAQ" },
 ] as const;

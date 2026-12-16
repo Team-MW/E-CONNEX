@@ -19,9 +19,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
         <span className={`text-[1.15rem] font-extrabold tracking-[-0.02em] ${dark ? "text-white" : "text-ink"}`} style={{ fontStretch: "88%" }}>
           E-CONNEX
         </span>
-        <span className={`mt-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] ${dark ? "text-white/50" : "text-subtle"}`}>
-          Électricité générale
-        </span>
+        <span className={`mt-1 text-[0.75rem] ${dark ? "text-white/50" : "text-muted"}`}>Électricien · Toulouse nord</span>
       </span>
     </Link>
   );

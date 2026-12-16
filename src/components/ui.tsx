@@ -34,57 +34,42 @@ export function PhoneIcon({ className = "size-4" }: { className?: string }) {
   );
 }
 
-export function Check({ className = "size-4" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className={className}>
-      <path d="m2.5 8.5 3.5 3.5 7.5-8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" />
-    </svg>
-  );
-}
+type Variant = "signal" | "ink" | "outline" | "outline-light";
 
-export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function CallButton({ variant = "signal", label, className = "" }: { variant?: Variant; label?: string; className?: string }) {
   return (
-    <p className={`label flex items-center gap-2.5 text-muted ${className}`}>
-      <span aria-hidden="true" className="inline-block h-2 w-2 bg-signal" />
-      {children}
-    </p>
-  );
-}
-
-export function CallButton({ variant = "signal", label }: { variant?: "signal" | "ink" | "outline" | "outline-light"; label?: string }) {
-  return (
-    <a href={SITE.phoneHref} className={`btn-${variant}`}>
+    <a href={SITE.phoneHref} className={`btn-${variant} ${className}`}>
       <PhoneIcon />
       {label ?? SITE.phone}
     </a>
   );
 }
 
-export function QuoteButton({ variant = "ink", children = "Demander un devis gratuit" }: { variant?: "signal" | "ink" | "outline" | "outline-light"; children?: ReactNode }) {
+export function QuoteButton({ variant = "ink", children = "Décrire mon projet", className = "" }: { variant?: Variant; children?: ReactNode; className?: string }) {
   return (
-    <Link href="/contact/" className={`btn-${variant}`}>
+    <Link href="/contact/" className={`btn-${variant} ${className}`}>
       {children}
       <ArrowRight />
     </Link>
   );
 }
 
-export function Breadcrumbs({ crumbs, dark = false }: { crumbs: Crumb[]; dark?: boolean }) {
+export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   const all = [{ name: "Accueil", href: "/" }, ...crumbs];
   return (
     <>
       <JsonLd data={breadcrumbSchema(all)} />
-      <nav aria-label="Fil d'Ariane" className={`label ${dark ? "text-white/50" : "text-subtle"}`}>
+      <nav aria-label="Fil d'Ariane" className="text-[0.85rem] text-muted">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
           {all.map((c, i) => (
             <li key={c.href} className="flex items-center gap-2">
-              {i > 0 && <span aria-hidden="true">/</span>}
+              {i > 0 && <span aria-hidden="true" className="text-subtle">/</span>}
               {i === all.length - 1 ? (
-                <span aria-current="page" className={dark ? "text-white/80" : "text-ink"}>
+                <span aria-current="page" className="text-ink">
                   {c.name}
                 </span>
               ) : (
-                <Link href={c.href} className={dark ? "hover:text-white" : "hover:text-ink"}>
+                <Link href={c.href} className="hover:text-ink hover:underline">
                   {c.name}
                 </Link>
               )}
@@ -99,26 +84,32 @@ export function Breadcrumbs({ crumbs, dark = false }: { crumbs: Crumb[]; dark?: 
 /** En-tête des pages intérieures */
 export function PageHeader({
   crumbs,
-  eyebrow,
+  kicker,
   title,
   intro,
+  aside,
   children,
 }: {
   crumbs: Crumb[];
-  eyebrow?: string;
+  /** Petite ligne au-dessus du titre (sans) */
+  kicker?: ReactNode;
   title: ReactNode;
   intro?: ReactNode;
+  aside?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <header className="border-b border-line bg-white">
-      <div className="container-site pt-8 pb-14 sm:pt-10 sm:pb-20">
+      <div className="container-site pt-8 pb-14 sm:pb-20">
         <Breadcrumbs crumbs={crumbs} />
-        <div className="mt-12 max-w-4xl sm:mt-16">
-          {eyebrow && <Eyebrow className="mb-5">{eyebrow}</Eyebrow>}
-          <h1 className="h-display text-[2.6rem] sm:text-6xl lg:text-[4.5rem] text-balance">{title}</h1>
-          {intro && <div className="mt-7 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{intro}</div>}
-          {children}
+        <div className={`mt-12 sm:mt-16 ${aside ? "grid gap-12 lg:grid-cols-12 lg:items-end" : ""}`}>
+          <div className={aside ? "lg:col-span-7" : "max-w-4xl"}>
+            {kicker && <p className="mb-5 text-[0.95rem] text-body">{kicker}</p>}
+            <h1 className="t-display lg:text-[5rem]">{title}</h1>
+            {intro && <div className="t-lead mt-7 max-w-2xl">{intro}</div>}
+            {children}
+          </div>
+          {aside && <div className="lg:col-span-5">{aside}</div>}
         </div>
       </div>
     </header>
@@ -126,13 +117,11 @@ export function PageHeader({
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   intro,
   dark = false,
   className = "",
 }: {
-  eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
   dark?: boolean;
@@ -140,9 +129,27 @@ export function SectionHeading({
 }) {
   return (
     <div className={`max-w-3xl ${className}`}>
-      {eyebrow && <Eyebrow className={`mb-4 ${dark ? "text-white/55" : ""}`}>{eyebrow}</Eyebrow>}
-      <h2 className={`h-section text-3xl sm:text-[2.75rem] text-balance ${dark ? "text-white" : ""}`}>{title}</h2>
-      {intro && <p className={`mt-5 text-lg leading-relaxed text-pretty ${dark ? "text-white/65" : "text-muted"}`}>{intro}</p>}
+      <h2 className={`t-h2 ${dark ? "text-white" : ""}`}>{title}</h2>
+      {intro && <p className={`t-body mt-4 ${dark ? "!text-white/70" : ""}`}>{intro}</p>}
     </div>
+  );
+}
+
+/** Lien texte en liste (zones, communes) */
+export function InlineLinks({ links, className = "" }: { links: { href?: string; label: string }[]; className?: string }) {
+  return (
+    <ul className={`flex flex-wrap gap-x-5 gap-y-1 leading-loose ${className}`}>
+      {links.map((l) => (
+        <li key={l.label} className="whitespace-nowrap">
+          {l.href ? (
+            <Link href={l.href} className="hover:underline">
+              {l.label}
+            </Link>
+          ) : (
+            <span className="text-muted">{l.label}</span>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }

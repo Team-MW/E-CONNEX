@@ -1,58 +1,74 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { BEFORE_AFTER, PHOTOS } from "@/content/realisations";
-import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
+import { BEFORE_AFTER, photo } from "@/content/realisations";
+import { BeforeAfterGallery } from "@/components/BeforeAfterGallery";
+import { PhotoRows } from "@/components/PhotoRows";
 import { CtaBand } from "@/components/sections";
-import { Eyebrow, PageHeader } from "@/components/ui";
+import { PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Réalisations – Électricien à Toulouse, avant / après | E-CONNEX",
   description:
-    "Chantiers réalisés par E-CONNEX : tableaux électriques repérés, éclairages LED encastrés, niches éclairées, éclairage extérieur, boutiques. Photos avant / après.",
+    "Chantiers réalisés par E-CONNEX : tableaux électriques repérés, éclairages LED encastrés, niches éclairées, éclairage extérieur, boutiques. Photos avant / après.",
   alternates: { canonical: "/realisations/" },
 };
 
+const GROUPS = [
+  {
+    id: "eclairage",
+    title: "Éclairage",
+    photos: ["salon-niches-eclairees", "meuble-tv-niches", "profile-led-encastre", "couloir-balisage-led"].map(photo),
+  },
+  {
+    id: "tableaux",
+    title: "Tableaux et finitions",
+    photos: ["tableau-electrique-repere", "tableau-electrique-gestion-energie", "tableau-electrique-maison-neuve", "trappe-de-visite"].map(photo),
+  },
+  {
+    id: "exterieur",
+    title: "Extérieur et commerce",
+    photos: ["facade-eclairage-nuit", "maison-neuve-eclairage-exterieur", "boutique-eclairage"].map(photo),
+  },
+];
+
 export default function RealisationsPage() {
+  const index = [{ id: "avant-apres", title: `Avant / après (${BEFORE_AFTER.length})` }, ...GROUPS];
   return (
     <>
       <PageHeader
         crumbs={[{ name: "Réalisations", href: "/realisations/" }]}
-        eyebrow="Réalisations"
-        title="Des chantiers, pas des images de catalogue."
-        intro="Toutes les photos de cette page sont celles de nos propres chantiers. Faites glisser les comparateurs pour voir l'avant et l'après."
-      />
-
-      <section className="py-20 sm:py-28">
-        <div className="container-site">
-          <Eyebrow>Avant / après</Eyebrow>
-          <h2 className="h-section mt-4 text-3xl sm:text-[2.75rem]">Transformations</h2>
-          <div className="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {BEFORE_AFTER.map((b) => (
-              <BeforeAfterSlider key={b.id} item={b} />
+        title="Mes chantiers, en photos"
+        intro="Toutes les photos de cette page viennent de mes chantiers. Faites glisser les comparateurs pour voir l'avant et l'après."
+      >
+        <nav aria-label="Sur cette page" className="mt-10">
+          <p className="leading-loose">
+            {index.map((g, i) => (
+              <span key={g.id}>
+                {i > 0 && <span aria-hidden="true" className="px-2 text-subtle">·</span>}
+                <a href={`#${g.id}`} className="link-underline font-medium">
+                  {g.title}
+                </a>
+              </span>
             ))}
+          </p>
+        </nav>
+      </PageHeader>
+
+      <section id="avant-apres" className="scroll-mt-24 bg-paper py-20 sm:py-28">
+        <div className="container-site">
+          <h2 className="t-h2">Avant / après</h2>
+          <div className="mt-10">
+            <BeforeAfterGallery items={BEFORE_AFTER} showText />
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line bg-ink py-20 text-white sm:py-28">
+      <section className="border-t border-line bg-white py-20 sm:py-28">
         <div className="container-site">
-          <Eyebrow className="text-white/50">Galerie</Eyebrow>
-          <h2 className="h-section mt-4 text-3xl text-white sm:text-[2.75rem]">Éclairage, tableaux, finitions</h2>
-          <div className="mt-12 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>figure]:mb-4">
-            {PHOTOS.map((p) => (
-              <figure key={p.src} className="relative break-inside-avoid overflow-hidden bg-graphite">
-                <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full" />
-                <figcaption className="flex items-center justify-between gap-4 border-t border-line-dark bg-graphite px-4 py-3 text-sm">
-                  <span className="text-white/85">{p.title}</span>
-                  <span className="label text-signal">{p.tag}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <PhotoRows groups={GROUPS} />
         </div>
       </section>
 
-      <CtaBand title="Votre projet sera le prochain ?" />
+      <CtaBand title="Vous avez un chantier du même genre ?" />
     </>
   );
 }

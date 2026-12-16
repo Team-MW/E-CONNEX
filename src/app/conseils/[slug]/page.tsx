@@ -7,7 +7,7 @@ import { getService } from "@/content/services";
 import { absoluteUrl, SITE } from "@/lib/site";
 import { BUSINESS_ID } from "@/lib/schema";
 import { CtaBand } from "@/components/sections";
-import { ArrowRight, Breadcrumbs, Eyebrow, JsonLd } from "@/components/ui";
+import { ArrowRight, Breadcrumbs, JsonLd } from "@/components/ui";
 import { formatDate } from "@/lib/format";
 
 export function generateStaticParams() {
@@ -53,11 +53,11 @@ export default async function GuidePage({ params }: PageProps<"/conseils/[slug]"
         <div className="container-site pt-8 pb-14 sm:pb-20">
           <Breadcrumbs crumbs={[{ name: "Conseils", href: "/conseils/" }, { name: g.category, href: `/conseils/${g.slug}/` }]} />
           <div className="mt-12 max-w-4xl sm:mt-16">
-            <Eyebrow>
+            <p className="text-[0.95rem] text-body">
               {g.category} · {g.readingMinutes} min de lecture · <time dateTime={g.date}>{formatDate(g.date)}</time>
-            </Eyebrow>
-            <h1 className="h-display mt-6 text-[2.4rem] sm:text-6xl text-balance">{g.title}</h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">{g.excerpt}</p>
+            </p>
+            <h1 className="t-display mt-4 lg:!text-[4rem]">{g.title}</h1>
+            <p className="t-lead mt-7 max-w-2xl">{g.excerpt}</p>
           </div>
         </div>
       </header>
@@ -65,7 +65,7 @@ export default async function GuidePage({ params }: PageProps<"/conseils/[slug]"
       <div className="container-site grid gap-14 py-16 sm:py-20 lg:grid-cols-12">
         <article className="prose-site lg:col-span-8">
           <figure className="relative mb-12 aspect-[16/9] overflow-hidden bg-graphite">
-            <Image src={g.image} alt={g.imageAlt} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+            <Image src={g.image} alt={g.imageAlt} fill preload fetchPriority="high" sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
           </figure>
           {g.sections.map((s) => (
             <section key={s.heading}>
@@ -85,17 +85,17 @@ export default async function GuidePage({ params }: PageProps<"/conseils/[slug]"
 
         <aside className="lg:col-span-4">
           <div className="sticky top-28 space-y-6">
-            <div className="bg-ink p-7 text-white">
-              <p className="label text-signal">Service associé</p>
-              <h2 className="mt-3 text-2xl font-semibold">{service.name}</h2>
-              <p className="mt-3 text-white/65">{service.summary}</p>
-              <Link href={`/${service.slug}/`} className="btn-signal mt-6 w-full">
-                Découvrir
+            <div className="border border-ink bg-white p-7">
+              <p className="text-[0.9rem] font-semibold text-muted">Service associé</p>
+              <h2 className="t-h3 mt-2">{service.name}</h2>
+              <p className="t-body mt-3 !text-[0.98rem]">{service.summary}</p>
+              <Link href={`/${service.slug}/`} className="btn-ink mt-6 w-full">
+                Voir le détail
                 <ArrowRight />
               </Link>
             </div>
             <div className="border border-line bg-white p-7">
-              <p className="label text-subtle">À lire aussi</p>
+              <p className="text-[0.9rem] font-semibold text-muted">À lire aussi</p>
               <ul className="mt-4 space-y-4">
                 {others.map((o) => (
                   <li key={o.slug}>

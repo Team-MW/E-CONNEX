@@ -33,7 +33,7 @@ export function businessSchema() {
       closes: h.closes,
     })),
     areaServed: CITIES.map((c) => ({ "@type": "City", name: c.name })),
-    sameAs: [SITE.googleReviewUrl],
+    ...(SITE.googleMapsUrl ? { sameAs: [SITE.googleMapsUrl] } : {}),
   };
 }
 

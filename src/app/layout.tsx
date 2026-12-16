@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
-import { Footer, MobileActionBar } from "@/components/Footer";
+import { Footer } from "@/components/Footer";
+import { MobileActionBar } from "@/components/MobileActionBar";
 import { JsonLd } from "@/components/ui";
 import { businessSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "E-CONNEX, électricien à Toulouse et en Occitanie : installation neuve, rénovation électrique, mise aux normes NF C 15-100, tableau, dépannage et borne de recharge. Devis gratuit, garantie décennale.",
+    "E-CONNEX, électricien à Toulouse et en Occitanie : installation neuve, rénovation électrique, mise aux normes NF C 15-100, tableau, dépannage et borne de recharge. Devis gratuit, garantie décennale.",
   applicationName: SITE.name,
   formatDetection: { telephone: false },
   openGraph: {
@@ -49,7 +50,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" className={`${archivo.variable} ${plexMono.variable}`}>
-      <body>
+      <body className="pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <JsonLd data={businessSchema()} />
         <Header />
         <main id="contenu">{children}</main>

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SERVICES } from "@/content/services";
-import { CtaBand, MethodSteps } from "@/components/sections";
+import { CtaBand, MethodRail } from "@/components/sections";
 import { ArrowRight, PageHeader } from "@/components/ui";
+import { SchemaBorne } from "@/components/SchemaBorne";
 
 export const metadata: Metadata = {
   title: "Services d'électricité générale à Toulouse | E-CONNEX",
   description:
-    "Installation neuve, rénovation électrique, mise aux normes NF C 15-100, tableau, dépannage, borne de recharge, éclairage, domotique, VMC et Consuel : tous les services d'E-CONNEX à Toulouse.",
+    "Installation neuve, rénovation électrique, mise aux normes NF C 15-100, tableau, dépannage, borne de recharge, éclairage, domotique, VMC et Consuel : tous les services d'E-CONNEX à Toulouse.",
   alternates: { canonical: "/services/" },
 };
 
@@ -17,28 +18,39 @@ export default function ServicesPage() {
     <>
       <PageHeader
         crumbs={[{ name: "Services", href: "/services/" }]}
-        eyebrow="Services"
-        title="Électricité générale du bâtiment, domestique et tertiaire."
-        intro="Neuf métiers, une même exigence : des installations conformes, testées, repérées et expliquées. Pour les particuliers, les professionnels et les copropriétés."
+        title="Électricité générale, en maison, en appartement et en local pro"
+        intro="Les neuf types de travaux que je fais, du dépannage à la rénovation complète. Chaque page explique comment ça se passe chez vous."
       />
 
       <section className="py-20 sm:py-28">
-        <ul className="container-site grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="container-site grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
-            <li key={s.slug} className="bg-white">
+            <li key={s.slug}>
               <Link href={`/${s.slug}/`} className="group flex h-full flex-col">
-                <div className="relative aspect-[16/10] overflow-hidden bg-graphite">
-                  <Image src={s.image} alt={s.imageAlt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                  <span className="label absolute left-0 top-0 bg-ink px-3 py-2 text-signal">{s.code}</span>
+                <div className="relative aspect-[4/3] overflow-hidden border border-line bg-white">
+                  {s.image ? (
+                    <Image src={s.image} alt={s.imageAlt ?? ""} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  ) : s.visual === "borne" ? (
+                    <div className="grid h-full place-items-center bg-paper p-6">
+                      <SchemaBorne className="w-full text-ink" />
+                    </div>
+                  ) : (
+                    <dl className="flex h-full flex-col justify-center bg-white px-6">
+                      {s.facts.slice(0, 4).map(([k, val]) => (
+                        <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-line py-2.5 last:border-b-0">
+                          <dt className="text-[0.9rem] text-muted">{k}</dt>
+                          <dd className="text-[0.9rem] font-medium">{val}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
                 </div>
-                <div className="flex flex-1 flex-col p-7">
-                  <h2 className="text-2xl font-semibold tracking-[-0.01em]">{s.name}</h2>
-                  <p className="mt-3 flex-1 leading-relaxed text-muted">{s.summary}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 font-semibold transition-[gap] group-hover:gap-3">
-                    En savoir plus
-                    <ArrowRight />
-                  </span>
-                </div>
+                <h2 className="t-h3 mt-5 group-hover:underline decoration-2 underline-offset-4">{s.name}</h2>
+                <p className="t-body mt-2 flex-1">{s.summary}</p>
+                <span className="mt-4 inline-flex items-center gap-2 font-semibold">
+                  Voir le détail
+                  <ArrowRight />
+                </span>
               </Link>
             </li>
           ))}
@@ -47,9 +59,9 @@ export default function ServicesPage() {
 
       <section className="border-t border-line bg-white py-20 sm:py-28">
         <div className="container-site">
-          <h2 className="h-section max-w-2xl text-3xl sm:text-[2.75rem]">Comment nous travaillons</h2>
+          <h2 className="t-h2">Comment se passe un chantier</h2>
           <div className="mt-14">
-            <MethodSteps />
+            <MethodRail />
           </div>
         </div>
       </section>

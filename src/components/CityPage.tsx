@@ -1,14 +1,20 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CITIES, cityByName, getDepartment, type City } from "@/content/cities";
-import { getService } from "@/content/services";
+import { getService, type Faq } from "@/content/services";
 import { PHOTOS } from "@/content/realisations";
-import type { Faq } from "@/content/services";
 import { SITE } from "@/lib/site";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { QuoteForm } from "./QuoteForm";
-import { Commitments, FaqList, ServiceRows } from "./sections";
-import { ArrowRight, Breadcrumbs, CallButton, Check, Eyebrow, JsonLd, QuoteButton } from "./ui";
+import { FaqList, PhotoFigure, ServiceRows } from "./sections";
+import { ArrowRight, Breadcrumbs, CallButton, InlineLinks, JsonLd, QuoteButton } from "./ui";
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** « à Toulouse » → « de Toulouse », « à Albi » → « d'Albi », « au Fauga » → « du Fauga » */
+function ofCity(city: City) {
+  if (city.prep.startsWith("au ")) return city.prep.replace(/^au /, "du ");
+  return /^[AEIOUYÂÉÈ]/i.test(city.name) ? `d'${city.name}` : `de ${city.name}`;
+}
 
 function cityFaqs(city: City): Faq[] {
   const generic: Faq[] =
@@ -16,37 +22,61 @@ function cityFaqs(city: City): Faq[] {
       ? [
           {
             q: `Faites-vous du dépannage électrique ${city.prep} ?`,
-            a: `Oui. ${city.name} fait partie de notre secteur de dépannage, du lundi au jeudi de 8h30 à 18h30 et le vendredi de 8h30 à 16h00. Le coût du déplacement et du diagnostic est annoncé avant l'intervention.`,
+            a: `Oui, ${city.name} est dans mon secteur de dépannage : du lundi au jeudi de 8h30 à 18h30, le vendredi de 8h30 à 16h. Je vous annonce le prix du déplacement et du diagnostic au téléphone, avant de venir.`,
           },
           {
             q: `Le devis est-il gratuit ${city.prep} ?`,
-            a: `Oui, la visite et le devis sont gratuits et sans engagement ${city.prep} comme partout dans notre zone. Chaque poste est détaillé ligne par ligne.`,
+            a: `Oui. Je viens voir, je mesure, et je vous envoie un devis détaillé poste par poste. Il est gratuit et ne vous engage à rien.`,
           },
         ]
       : [
           {
-            q: `Intervenez-vous vraiment ${city.prep} depuis Toulouse ?`,
-            a: `Oui, pour des chantiers planifiés : rénovation, remplacement de tableau, mise aux normes, borne de recharge. Nous fixons une visite technique, puis les travaux sont organisés sur des journées complètes pour limiter les déplacements.`,
+            q: `Venez-vous vraiment ${city.prep} ?`,
+            a: `Oui, pour des chantiers préparés : rénovation, tableau, mise aux normes, borne de recharge. Je passe d'abord faire une visite, puis je groupe les travaux sur des journées complètes pour limiter les allers-retours.`,
           },
           {
-            q: `Assurez-vous le dépannage ${city.prep} ?`,
-            a: `Le dépannage rapide est réservé à Toulouse et au nord de l'agglomération. ${city.prep.charAt(0).toUpperCase() + city.prep.slice(1)}, nous intervenons sur rendez-vous ; appelez-nous pour voir ce qui est possible selon notre planning.`,
+            q: `Faites-vous du dépannage ${city.prep} ?`,
+            a: `Non. Je ne peux pas venir dans l'heure ${city.prep} : pour une panne urgente, un électricien du coin sera plus rapide. Je garde le dépannage pour Toulouse et le nord de l'agglomération.`,
           },
           {
-            q: `Les frais de déplacement sont-ils facturés ?`,
-            a: `La visite et le devis restent gratuits. Si des frais de déplacement s'appliquent aux travaux, ils figurent clairement sur le devis, sans surprise.`,
+            q: "Les frais de déplacement sont-ils facturés ?",
+            a: "La visite et le devis sont gratuits. S'il y a des frais de déplacement pour les travaux, ils sont écrits sur le devis, sur une ligne à part.",
           },
         ];
   return city.faq ? [city.faq, ...generic] : generic;
 }
 
+function Aside({ city }: { city: City }) {
+  const rows: [string, string][] = [
+    ["Dépannage", city.tier === "proche" ? "Oui, aux heures d'ouverture" : "Non, chantiers planifiés uniquement"],
+    ["Travaux", "Rénovation, tableau, mise aux normes, bornes, éclairage"],
+    ["Devis", "Gratuit, détaillé poste par poste"],
+    ["Horaires", "Lun–jeu 8h30–18h30 · ven 8h30–16h"],
+    ["Depuis", `${SITE.address.city} (${SITE.address.postalCode})`],
+  ];
+  return (
+    <dl className="border-t border-ink">
+      {rows.map(([k, v]) => (
+        <div
+          key={k}
+          className={`grid grid-cols-[7.5rem_1fr] gap-4 border-b border-line py-3.5 ${k === "Dépannage" && city.tier === "proche" ? "border-l-2 border-l-ink pl-3" : ""}`}
+        >
+          <dt className="text-[0.95rem] font-medium text-muted">{k}</dt>
+          <dd className="text-[0.95rem] font-medium">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function CityPage({ city }: { city: City }) {
   const dept = getDepartment(city.dept);
-  const services = city.focus.map((s) => getService(s)!);
+  const services = city.focus.map((s) => getService(s)!).filter(Boolean);
   const faqs = cityFaqs(city);
   const index = CITIES.indexOf(city);
-  const photos = [PHOTOS[index % PHOTOS.length], PHOTOS[(index + 4) % PHOTOS.length], PHOTOS[(index + 7) % PHOTOS.length]];
-  const sameDept = CITIES.filter((c) => c.dept === city.dept && c.slug !== city.slug).slice(0, 8);
+  const photos = [0, 4, 8].map((o) => PHOTOS[(index + o) % PHOTOS.length]);
+  const sameDept = CITIES.filter((c) => c.dept === city.dept && c.slug !== city.slug).slice(0, 10);
+  const proche = city.tier === "proche";
 
   return (
     <>
@@ -54,7 +84,7 @@ export function CityPage({ city }: { city: City }) {
         data={[
           serviceSchema({
             name: `Électricien ${city.prep}`,
-            description: `Électricité générale ${city.prep} (${city.postalCode}) : ${services.map((s) => s.shortName.toLowerCase()).join(", ")}.`,
+            description: `Électricité générale ${city.prep} (${city.postalCode}) : ${services.map((s) => s.shortName.toLowerCase()).join(", ")}.`,
             url: `/${city.slug}/`,
             area: city.name,
           }),
@@ -66,31 +96,27 @@ export function CityPage({ city }: { city: City }) {
         <div className="container-site grid gap-12 pt-8 pb-14 lg:grid-cols-12 lg:pb-20">
           <div className="lg:col-span-7">
             <Breadcrumbs crumbs={[{ name: "Zones d'intervention", href: "/zones-intervention/" }, { name: city.name, href: `/${city.slug}/` }]} />
-            <Eyebrow className="mt-12 sm:mt-16">
+            <p className="mt-12 text-[0.95rem] text-body sm:mt-16">
               {dept.name} ({dept.code}) · {city.postalCode}
-            </Eyebrow>
-            <h1 className="h-display mt-6 text-[2.7rem] sm:text-6xl lg:text-[4.6rem] text-balance">Électricien {city.prep}</h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{city.lead}</p>
+            </p>
+            <h1 className="t-display mt-4 lg:!text-[4.5rem]">Électricien {city.prep}</h1>
+            <p className="t-lead mt-7 max-w-2xl">{city.lead}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <QuoteButton variant="signal" />
-              <CallButton variant="outline" />
+              {proche ? (
+                <>
+                  <CallButton variant="signal" label={`Appeler le ${SITE.phone}`} />
+                  <QuoteButton variant="outline" />
+                </>
+              ) : (
+                <>
+                  <QuoteButton variant="signal">Demander une visite</QuoteButton>
+                  <CallButton variant="outline" />
+                </>
+              )}
             </div>
           </div>
-          <aside className="lg:col-span-5 lg:pt-24">
-            <dl className="border border-line">
-              {[
-                ["Dépannage", city.tier === "proche" ? "Oui, aux heures d'ouverture" : "Sur rendez-vous selon planning"],
-                ["Chantiers", "Rénovation, tableau, normes, bornes"],
-                ["Devis", "Gratuit, détaillé ligne par ligne"],
-                ["Garantie", "Décennale"],
-                ["Horaires", "Lun–jeu 8h30–18h30 · Ven 8h30–16h"],
-              ].map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-line px-5 py-4 last:border-b-0">
-                  <dt className="label pt-0.5 text-subtle">{k}</dt>
-                  <dd className="text-[0.95rem] font-medium">{v}</dd>
-                </div>
-              ))}
-            </dl>
+          <aside className="lg:col-span-5 lg:pt-28">
+            <Aside city={city} />
           </aside>
         </div>
       </header>
@@ -98,17 +124,22 @@ export function CityPage({ city }: { city: City }) {
       {/* Contexte local */}
       <section className="py-20 sm:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Eyebrow>Contexte local</Eyebrow>
-            <h2 className="h-section mt-4 text-3xl sm:text-4xl text-balance">L&apos;électricité des logements {city.prep.replace(/^à /, "de ").replace(/^au /, "du ")}</h2>
-          </div>
+          <h2 className="t-h2 lg:col-span-5">Les installations {ofCity(city)}</h2>
           <div className="lg:col-span-7">
-            <p className="text-[1.1rem] leading-relaxed text-steel">{city.local}</p>
+            {(() => {
+              const [first, ...rest] = city.local.split(/(?<=[.:])\s+(?=[A-ZÀ-Ý])/);
+              return (
+                <>
+                  <p className="t-lead">{first}</p>
+                  {rest.length > 0 && <p className="t-body mt-5">{rest.join(" ")}</p>}
+                </>
+              );
+            })()}
             {city.areas && (
-              <>
-                <h3 className="label mt-10 text-subtle">Quartiers desservis</h3>
-                <p className="mt-3 leading-relaxed text-muted">{city.areas.join(" · ")}</p>
-              </>
+              <div className="mt-10">
+                <h3 className="font-semibold">Quartiers où je travaille</h3>
+                <InlineLinks className="mt-2 text-body" links={city.areas.map((a) => ({ label: a }))} />
+              </div>
             )}
           </div>
         </div>
@@ -116,17 +147,14 @@ export function CityPage({ city }: { city: City }) {
 
       {/* Services */}
       <section className="border-t border-line bg-white py-20 sm:py-28">
-        <div className="container-site">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div>
-              <Eyebrow>Prestations</Eyebrow>
-              <h2 className="h-section mt-4 text-3xl sm:text-4xl">Nos services {city.prep}</h2>
-            </div>
-            <Link href="/services/" className="link-underline font-semibold">
+        <div className="container-site grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="t-h2">Ce que je fais {city.prep}</h2>
+            <Link href="/services/" className="link-underline mt-6 inline-block font-semibold">
               Tous les services
             </Link>
           </div>
-          <div className="mt-12">
+          <div className="lg:col-span-8">
             <ServiceRows services={services} citySuffix={city.prep} />
           </div>
         </div>
@@ -135,36 +163,33 @@ export function CityPage({ city }: { city: City }) {
       {/* Organisation */}
       <section className="bg-ink py-20 text-white sm:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Eyebrow className="text-white/50">Organisation</Eyebrow>
-            <h2 className="h-section mt-4 text-3xl text-white sm:text-4xl text-balance">
-              {city.tier === "proche" ? "Proches, donc disponibles." : "Des chantiers organisés pour venir de loin."}
-            </h2>
-          </div>
+          <h2 className="t-h2 text-white lg:col-span-5">
+            {proche ? "Dans mon secteur de dépannage" : `${cap(city.prep)}, je viens pour des chantiers préparés`}
+          </h2>
           <div className="space-y-5 text-[1.07rem] leading-relaxed text-white/70 lg:col-span-7">
-            {city.tier === "proche" ? (
+            {proche ? (
               <>
                 <p>
-                  Notre siège est à Gratentour, au nord de Toulouse. {city.name} fait partie de notre secteur quotidien : nous pouvons y intervenir en dépannage aux horaires d&apos;ouverture et y programmer rapidement une visite pour un devis.
+                  Je suis basé à Gratentour, au nord de Toulouse. {cap(city.prep)}, je peux passer pour une panne aux heures d&apos;ouverture, et
+                  venir voir un projet pour le chiffrer dans la semaine.
                 </p>
-                <p>Pour les travaux, les dates sont fixées avec vous, et vous savez à chaque étape qui intervient et quand.</p>
+                <p>Pour les travaux, c&apos;est moi qui viens, aux dates fixées ensemble.</p>
               </>
             ) : (
               <>
                 <p>
-                  {city.prep.charAt(0).toUpperCase() + city.prep.slice(1)}, nous travaillons sur des chantiers planifiés. Une visite technique permet de tout mesurer et de chiffrer précisément ; les travaux sont ensuite organisés sur des journées complètes pour avancer vite et limiter les allers-retours.
+                  Je commence par une visite : je regarde l&apos;installation, je mesure, je vous pose les bonnes questions. Le devis arrive ensuite,
+                  détaillé poste par poste. Les travaux sont groupés sur des journées complètes, pour avancer sans multiplier les trajets.
                 </p>
-                <p>Le dépannage rapide reste réservé à Toulouse et au nord de l&apos;agglomération : nous préférons vous le dire clairement.</p>
+                <p className="text-white">
+                  Pour une panne urgente {city.prep}, un électricien du coin sera plus rapide que moi : je ne peux pas venir dans l&apos;heure.
+                </p>
               </>
             )}
-            <ul className="space-y-3 border-t border-line-dark pt-6 text-white">
-              {["Visite et devis gratuits", "Planning tenu et chantier propre", "Mise en service expliquée, Consuel si requis"].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <Check className="mt-1 size-4 shrink-0 text-signal" />
-                  {t}
-                </li>
-              ))}
-            </ul>
+            <a href={SITE.phoneHref} className="inline-flex items-center gap-2 pt-4 text-xl font-semibold text-white tabular-nums hover:text-signal">
+              {SITE.phone}
+              <ArrowRight className="size-5" />
+            </a>
           </div>
         </div>
       </section>
@@ -173,90 +198,72 @@ export function CityPage({ city }: { city: City }) {
       <section className="py-20 sm:py-24">
         <div className="container-site">
           <div className="flex items-end justify-between gap-6">
-            <h2 className="h-section text-3xl sm:text-4xl">Exemples de réalisations</h2>
+            <div>
+              <h2 className="t-h2">Quelques chantiers récents</h2>
+              <p className="t-body mt-3">Photos de mes chantiers.</p>
+            </div>
             <Link href="/realisations/" className="link-underline hidden font-semibold sm:inline">
-              Toutes les réalisations
+              Toutes les photos
             </Link>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          <div className="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-3">
             {photos.map((p) => (
-              <figure key={p.src} className="relative aspect-[4/5] overflow-hidden bg-graphite">
-                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
-                <figcaption className="label absolute bottom-0 left-0 bg-ink px-3 py-2 text-white/80">{p.title}</figcaption>
-              </figure>
+              <PhotoFigure key={p.src} src={p.src} alt={p.alt} title={p.title} spec={p.tag} sizes="(min-width: 640px) 33vw, 100vw" />
             ))}
           </div>
-          <div className="mt-16">
-            <Commitments />
-          </div>
+          <Link href="/realisations/" className="link-underline mt-8 inline-block font-semibold sm:hidden">
+            Toutes les photos
+          </Link>
         </div>
       </section>
 
       {/* FAQ */}
       <section className="border-t border-line bg-white py-20 sm:py-24">
         <div className="container-site grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Eyebrow>FAQ</Eyebrow>
-            <h2 className="h-section mt-4 text-3xl sm:text-4xl text-balance">Électricien {city.prep} : vos questions</h2>
-          </div>
+          <h2 className="t-h2 lg:col-span-4">Électricien {city.prep} : vos questions</h2>
           <div className="lg:col-span-8">
-            <FaqList items={faqs} />
+            <FaqList items={faqs} openFirst />
           </div>
         </div>
       </section>
 
       {/* Communes voisines */}
       <section className="border-t border-line py-16">
-        <div className="container-site grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="label text-subtle">Communes voisines</h2>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {city.nearby.map((n) => {
-                const page = cityByName(n);
-                return (
-                  <li key={n}>
-                    {page ? (
-                      <Link href={`/${page.slug}/`} className="inline-block border border-line bg-white px-3.5 py-2 text-[0.95rem] hover:border-ink">
-                        {n}
-                      </Link>
-                    ) : (
-                      <span className="inline-block border border-dashed border-line px-3.5 py-2 text-[0.95rem] text-muted">{n}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          {sameDept.length > 0 && (
+        <div className="container-site grid gap-10 lg:grid-cols-12">
+          <h2 className="t-h3 lg:col-span-4">Autour {ofCity(city)}</h2>
+          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
             <div>
-              <h2 className="label text-subtle">Également en {dept.name}</h2>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {sameDept.map((c) => (
-                  <li key={c.slug}>
-                    <Link href={`/${c.slug}/`} className="inline-block border border-line bg-white px-3.5 py-2 text-[0.95rem] hover:border-ink">
-                      {c.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <p className="font-semibold">Communes voisines</p>
+              <InlineLinks
+                className="mt-2"
+                links={city.nearby.map((n) => {
+                  const page = cityByName(n);
+                  return { label: n, href: page ? `/${page.slug}/` : undefined };
+                })}
+              />
             </div>
-          )}
+            {sameDept.length > 0 && (
+              <div>
+                <p className="font-semibold">Aussi en {dept.name}</p>
+                <InlineLinks className="mt-2" links={sameDept.map((c) => ({ label: c.name, href: `/${c.slug}/` }))} />
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
       {/* Devis */}
-      <section className="border-t border-line bg-white py-20 sm:py-28">
+      <section id="contact" className="border-t border-line bg-paper py-20 sm:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Eyebrow>Devis gratuit</Eyebrow>
-            <h2 className="h-section mt-4 text-3xl sm:text-4xl text-balance">Votre projet {city.prep}</h2>
-            <p className="mt-5 leading-relaxed text-muted">Quelques informations suffisent : nous vous rappelons pour en parler.</p>
+            <h2 className="t-h2">Votre projet {city.prep}</h2>
+            <p className="t-body mt-4">Dites-moi ce qu&apos;il y a à faire {city.prep}, je vous rappelle.</p>
             <a href={SITE.phoneHref} className="mt-8 inline-flex items-center gap-2 text-2xl font-bold tabular-nums hover:text-signal-deep">
               {SITE.phone}
               <ArrowRight className="size-5" />
             </a>
           </div>
-          <div className="lg:col-span-8">
+          <div className="border border-line bg-white p-6 sm:p-10 lg:col-span-8">
             <QuoteForm defaultCity={city.name} />
           </div>
         </div>

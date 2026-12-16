@@ -27,7 +27,7 @@ export default function LegalPage() {
             <br />
             TVA non applicable, article 293 B du CGI
             <br />
-            Téléphone : <a href={SITE.phoneHref}>{SITE.phone}</a> · E-mail : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            Téléphone : <a href={SITE.phoneHref}>{SITE.phone}</a> · E-mail : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </p>
 
           <h2>Hébergement</h2>
@@ -46,10 +46,12 @@ export default function LegalPage() {
           <p>{SITE.name}, joignable à l&apos;adresse {SITE.email}.</p>
           <h3>Données collectées</h3>
           <p>
-            Uniquement les informations que vous saisissez dans le formulaire de demande de devis : nom, téléphone, et si vous les renseignez, e-mail, ville, type de travaux et description du besoin.
+            Uniquement les informations que vous saisissez dans le formulaire de demande de devis : nom, téléphone, et si vous les renseignez, e-mail, commune, type de besoin et message.
           </p>
           <h3>Finalité</h3>
           <p>Vous recontacter au sujet de votre demande et établir un devis. Ces données ne sont ni revendues ni utilisées à des fins publicitaires.</p>
+          <h3>Base légale</h3>
+          <p>Mesures précontractuelles prises à votre demande (article 6.1.b du RGPD) : sans ces informations, je ne peux pas vous rappeler ni établir le devis.</p>
           <h3>Destinataires</h3>
           <p>{SITE.name} et ses prestataires techniques (hébergement du site, service d&apos;envoi d&apos;e-mails), dans la stricte limite de leurs missions.</p>
           <h3>Durée de conservation</h3>
