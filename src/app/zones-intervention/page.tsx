@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CITIES, DEPARTMENTS } from "@/content/cities";
 import { CtaBand } from "@/components/sections";
 import { InlineLinks, PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: "Zones d'intervention – Électricien Toulouse, Occitanie, Béarn | E-CONNEX",
+export const metadata: Metadata = pageMeta({
+  title: "Zones d'intervention : Toulouse, Occitanie, Béarn | E-CONNEX",
   description:
-    "E-CONNEX intervient à Toulouse et dans le nord de l'agglomération (dépannage) et en Occitanie jusqu'à Pau (chantiers planifiés) : Haute-Garonne, Tarn-et-Garonne, Tarn, Gers, Ariège, Aude, Hautes-Pyrénées.",
-  alternates: { canonical: "/zones-intervention/" },
-};
+    "Dépannage à Toulouse et au nord de l'agglomération, chantiers planifiés en Occitanie jusqu'à Pau : Haute-Garonne, Tarn, Gers, Aude, Ariège, Hautes-Pyrénées.",
+  path: "/zones-intervention/",
+});
 
 export default function ZonesPage() {
   const near = CITIES.filter((c) => c.tier === "proche");

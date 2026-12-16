@@ -21,7 +21,7 @@ export const GUIDES: Guide[] = [
     title: "Disjoncteur qui saute : comprendre la cause et savoir quoi faire",
     metaTitle: "Disjoncteur qui saute : causes et que faire | E-CONNEX",
     metaDescription:
-      "Disjoncteur général, différentiel ou divisionnaire qui saute : comment identifier la cause, les bons réflexes à avoir et quand appeler un électricien.",
+      "Disjoncteur général, différentiel ou divisionnaire qui saute : comment trouver la cause, les bons réflexes et quand appeler un électricien.",
     excerpt:
       "Différentiel, disjoncteur divisionnaire ou disjoncteur d'abonné : chacun saute pour une raison différente. Voici comment s'y retrouver.",
     date: "2026-11-11",
@@ -78,9 +78,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "renovation-electrique-signes",
     title: "Maison ancienne : 7 signes qu'il faut revoir l'installation électrique",
-    metaTitle: "Rénovation électrique : 7 signes qu'il est temps | E-CONNEX",
+    metaTitle: "Rénovation électrique : 7 signes qu'il est temps",
     metaDescription:
-      "Fusibles en porcelaine, prises sans terre, multiprises en cascade… Les signes qui montrent qu'une installation électrique ancienne doit être mise en sécurité ou rénovée.",
+      "Fusibles en porcelaine, prises sans terre, multiprises en cascade : les signes qui montrent qu'une installation électrique ancienne doit être rénovée.",
     excerpt:
       "Une installation qui fonctionne n'est pas forcément sûre. Voici les signaux à repérer dans une maison ou un appartement ancien.",
     date: "2026-10-14",
@@ -126,9 +126,9 @@ export const GUIDES: Guide[] = [
   {
     slug: "borne-recharge-copropriete",
     title: "Borne de recharge en copropriété : les étapes, du syndic à la mise en service",
-    metaTitle: "Borne de recharge en copropriété : mode d'emploi | E-CONNEX",
+    metaTitle: "Borne de recharge en copropriété : mode d'emploi",
     metaDescription:
-      "Installer une borne de recharge sur sa place de parking en copropriété : droit à la prise, information du syndic, solution individuelle ou collective, étapes techniques.",
+      "Borne de recharge sur sa place en copropriété : droit à la prise, information du syndic, solution individuelle ou collective et étapes techniques.",
     excerpt:
       "Le droit à la prise permet d'équiper sa place. Voici comment se passe concrètement une installation en copropriété.",
     date: "2026-09-16",

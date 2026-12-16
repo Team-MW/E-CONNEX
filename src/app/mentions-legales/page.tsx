@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Mentions légales et confidentialité | E-CONNEX",
-  description: "Mentions légales, hébergement, propriété intellectuelle et politique de confidentialité du site E-CONNEX.",
-  alternates: { canonical: "/mentions-legales/" },
-  robots: { index: true, follow: true },
-};
+  description:
+    "Mentions légales du site E-CONNEX, électricien à Gratentour : éditeur, hébergement, propriété intellectuelle et traitement des données du formulaire.",
+  path: "/mentions-legales/",
+});
 
 export default function LegalPage() {
   return (

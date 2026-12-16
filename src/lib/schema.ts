@@ -12,10 +12,11 @@ export function businessSchema() {
     name: SITE.name,
     url: absoluteUrl("/"),
     image: absoluteUrl("/images/og.jpg"),
-    logo: absoluteUrl("/icon.svg"),
+    logo: absoluteUrl("/images/logo-512.png"),
+    description:
+      "Électricien à Gratentour, au nord de Toulouse : rénovation électrique, mise aux normes, tableau, dépannage, éclairage, domotique, VMC et bornes de recharge.",
     telephone: SITE.phoneIntl,
     email: SITE.email,
-    priceRange: "Devis gratuit",
     foundingDate: SITE.founded,
     address: {
       "@type": "PostalAddress",
@@ -34,6 +35,18 @@ export function businessSchema() {
     })),
     areaServed: CITIES.map((c) => ({ "@type": "City", name: c.name })),
     ...(SITE.googleMapsUrl ? { sameAs: [SITE.googleMapsUrl] } : {}),
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": absoluteUrl("/#site"),
+    name: SITE.name,
+    url: absoluteUrl("/"),
+    inLanguage: "fr-FR",
+    publisher: { "@id": BUSINESS_ID },
   };
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,12 +19,15 @@ export async function generateMetadata({ params }: PageProps<"/conseils/[slug]">
   const { slug } = await params;
   const g = getGuide(slug);
   if (!g) return {};
-  return {
+  return pageMeta({
     title: g.metaTitle,
     description: g.metaDescription,
-    alternates: { canonical: `/conseils/${g.slug}/` },
-    openGraph: { type: "article", title: g.metaTitle, description: g.metaDescription, url: `/conseils/${g.slug}/`, images: [{ url: g.image }], publishedTime: g.date },
-  };
+    path: `/conseils/${g.slug}/`,
+    image: g.image,
+    imageAlt: g.imageAlt,
+    type: "article",
+    publishedTime: g.date,
+  });
 }
 
 export default async function GuidePage({ params }: PageProps<"/conseils/[slug]">) {

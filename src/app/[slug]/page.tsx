@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SERVICES, getService } from "@/content/services";
-import { CITIES, getCity } from "@/content/cities";
+import { CITIES, getCity, type City } from "@/content/cities";
+import { pageMeta, withBrand } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { CityPage } from "@/components/CityPage";
 import { ServicePage } from "@/components/ServicePage";
 
@@ -11,35 +13,48 @@ export function generateStaticParams() {
   return [...SERVICES.map((s) => ({ slug: s.slug })), ...CITIES.map((c) => ({ slug: c.slug }))];
 }
 
+function lc(s: string) {
+  return /^[A-ZÉ][a-zé]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+}
+
+/** Titre ≤ 60 caractères et description 120–158 caractères, différents pour chaque ville. */
+function cityMeta(city: City) {
+  const head = `Électricien ${city.prep} (${city.postalCode})`;
+  const titles =
+    city.tier === "proche"
+      ? [`${head} : dépannage, rénovation`, `${head} : dépannage`, head]
+      : [`${head} : rénovation, tableau, borne`, `${head} : rénovation, tableau`, `${head} : rénovation`, head];
+  const title = withBrand(titles.find((t) => t.length <= 60) ?? head);
+
+  const focus = city.focus.map((s) => lc(getService(s)!.shortName)).filter((s) => s !== "dépannage");
+  const build = (n: number) =>
+    city.tier === "proche"
+      ? `${head} : dépannage aux heures d'ouverture, ${focus.slice(0, n).join(", ")}. Devis gratuit. Tél. ${SITE.phone}.`
+      : `${head} : chantiers préparés, ${focus.slice(0, n).join(", ")}. Visite et devis gratuits, devis détaillé poste par poste.`;
+  let n = focus.length;
+  let description = build(n);
+  while (description.length > 158 && n > 1) description = build(--n);
+  return { title, description };
+}
+
 export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
   const { slug } = await params;
 
   const service = getService(slug);
   if (service) {
-    return {
+    return pageMeta({
       title: service.metaTitle,
       description: service.metaDescription,
-      alternates: { canonical: `/${service.slug}/` },
-      openGraph: { title: service.metaTitle, description: service.metaDescription, url: `/${service.slug}/`, images: [{ url: service.image ?? "/images/og.jpg" }] },
-    };
+      path: `/${service.slug}/`,
+      image: service.image,
+      imageAlt: service.imageAlt,
+    });
   }
 
   const city = getCity(slug);
   if (city) {
-    const title =
-      city.tier === "proche"
-        ? `Électricien ${city.prep} (${city.postalCode}) – Dépannage, rénovation, tableau | E-CONNEX`
-        : `Électricien ${city.prep} (${city.postalCode}) – Rénovation, tableau, borne | E-CONNEX`;
-    const description =
-      city.tier === "proche"
-        ? `Électricien ${city.prep} : dépannage, rénovation électrique, remplacement de tableau, mise aux normes et borne de recharge. Devis gratuit, garantie décennale. Tél. 07 60 78 14 16.`
-        : `Électricien ${city.prep} pour vos chantiers planifiés : rénovation électrique, tableau, mise aux normes NF C 15-100, borne de recharge. Devis gratuit et détaillé.`;
-    return {
-      title,
-      description,
-      alternates: { canonical: `/${city.slug}/` },
-      openGraph: { title, description, url: `/${city.slug}/` },
-    };
+    const { title, description } = cityMeta(city);
+    return pageMeta({ title, description, path: `/${city.slug}/` });
   }
 
   return {};

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { SERVICES } from "@/content/services";
@@ -6,12 +7,12 @@ import { CtaBand, MethodRail } from "@/components/sections";
 import { ArrowRight, PageHeader } from "@/components/ui";
 import { SchemaBorne } from "@/components/SchemaBorne";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Services d'électricité générale à Toulouse | E-CONNEX",
   description:
-    "Installation neuve, rénovation électrique, mise aux normes NF C 15-100, tableau, dépannage, borne de recharge, éclairage, domotique, VMC et Consuel : tous les services d'E-CONNEX à Toulouse.",
-  alternates: { canonical: "/services/" },
-};
+    "Mes 9 types de travaux à Toulouse : rénovation, mise aux normes, tableau, dépannage, borne de recharge, éclairage LED, domotique, VMC et Consuel.",
+  path: "/services/",
+});
 
 export default function ServicesPage() {
   return (

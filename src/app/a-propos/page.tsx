@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand, PhotoFigure } from "@/components/sections";
 import { ArrowRight, PageHeader } from "@/components/ui";
 import { photo } from "@/content/realisations";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Qui suis-je – E-CONNEX, électricien à Toulouse depuis 2021",
+export const metadata: Metadata = pageMeta({
+  title: "Qui suis-je : électricien à Toulouse depuis 2016 | E-CONNEX",
   description:
-    "E-CONNEX, entreprise individuelle d'électricité créée en 2021 à Gratentour, au nord de Toulouse, par un électricien dans le métier depuis 2016. Un seul interlocuteur, du devis à la mise en service.",
-  alternates: { canonical: "/a-propos/" },
-};
+    "E-CONNEX, entreprise individuelle créée en 2021 à Gratentour par un électricien dans le métier depuis 2016. Un seul interlocuteur, du devis aux travaux.",
+  path: "/a-propos/",
+});
 
 const TIMELINE = [
   { year: "2016", title: "Premiers chantiers", text: "Je commence le métier d'électricien, sur chantier." },

@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { JsonLd } from "@/components/ui";
-import { businessSchema } from "@/lib/schema";
+import { businessSchema, websiteSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 
 // next/font héberge les polices sur le site lui-même : aucune requête vers Google côté visiteur.
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "E-CONNEX, électricien à Toulouse et en Occitanie : installation neuve, rénovation électrique, mise aux normes NF C 15-100, tableau, dépannage et borne de recharge. Devis gratuit, garantie décennale.",
+    "Électricien à Toulouse depuis 2016 : rénovation, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Devis gratuit. Tél. 07 60 78 14 16.",
   applicationName: SITE.name,
   formatDetection: { telephone: false },
   openGraph: {
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="fr" className={`${archivo.variable} ${plexMono.variable}`}>
       <body className="pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
-        <JsonLd data={businessSchema()} />
+        <JsonLd data={[businessSchema(), websiteSchema()]} />
         <Header />
         <main id="contenu">{children}</main>
         <Footer />

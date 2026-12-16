@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { GUIDES } from "@/content/guides";
 import { CtaBand } from "@/components/sections";
 import { ArrowRight, PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: "Conseils d'électricien : dépannage, rénovation, bornes | E-CONNEX",
+export const metadata: Metadata = pageMeta({
+  title: "Conseils d'électricien : pannes, rénovation, bornes",
   description:
-    "Guides pratiques rédigés par un électricien toulousain : disjoncteur qui saute, signes d'une installation à rénover, borne de recharge en copropriété.",
-  alternates: { canonical: "/conseils/" },
-};
+    "Guides pratiques d'un électricien de Toulouse : disjoncteur qui saute, signes d'une installation à rénover, borne de recharge en copropriété.",
+  path: "/conseils/",
+});
 
 export default function GuidesPage() {
   return (

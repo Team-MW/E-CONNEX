@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
@@ -11,6 +13,13 @@ import { SchemaBorne } from "@/components/SchemaBorne";
 import { TableauAnnote } from "@/components/TableauAnnote";
 import { ContactCard, FaqList, MethodRail, RatingPlate, ServiceRows } from "@/components/sections";
 import { ArrowRight, InlineLinks, JsonLd, PhoneIcon } from "@/components/ui";
+
+export const metadata: Metadata = pageMeta({
+  title: "Électricien à Toulouse – E-CONNEX, installé à Gratentour",
+  description:
+    "Électricien à Toulouse depuis 2016 : rénovation, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Devis gratuit. Tél. 07 60 78 14 16.",
+  path: "/",
+});
 
 const AUDIENCES = [
   {

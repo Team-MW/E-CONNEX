@@ -38,9 +38,9 @@ export const SERVICES: Service[] = [
     shortName: "Rénovation électrique",
     keyword: "rénovation électrique",
     h1: "Rénovation électrique et installation neuve à Toulouse",
-    metaTitle: "Rénovation électrique à Toulouse – Installation neuve | E-CONNEX",
+    metaTitle: "Rénovation électrique et installation neuve à Toulouse",
     metaDescription:
-      "Électricien à Toulouse pour installation neuve et rénovation électrique complète : tableau, circuits, prises, éclairage, mise en service et Consuel. Devis gratuit et détaillé.",
+      "Rénovation électrique complète ou installation neuve à Toulouse : plan pièce par pièce, tableau, circuits, mise en service et Consuel. Devis gratuit.",
     summary: "Recâblage complet ou installation neuve, avec un plan des prises et des points lumineux fait pièce par pièce, avec vous.",
     intro:
       "Maison neuve, appartement ancien à recâbler, local professionnel ou parties communes : je fais toute l'installation, du tableau jusqu'à la mise en service, avec l'attestation Consuel quand elle est requise.",
@@ -116,9 +116,9 @@ export const SERVICES: Service[] = [
     shortName: "Mise aux normes",
     keyword: "mise aux normes électrique",
     h1: "Mise aux normes électrique NF C 15-100 à Toulouse",
-    metaTitle: "Mise aux normes électrique NF C 15-100 à Toulouse | E-CONNEX",
+    metaTitle: "Mise aux normes électrique NF C 15-100 à Toulouse",
     metaDescription:
-      "Mise en sécurité et mise aux normes NF C 15-100 à Toulouse : diagnostic, correction des anomalies avant vente ou location, terre, différentiels 30 mA. Devis gratuit.",
+      "Mise en sécurité et mise aux normes NF C 15-100 à Toulouse : terre, différentiels 30 mA, anomalies du diagnostic avant vente ou location. Devis gratuit.",
     summary: "Je vous dis ce qui est dangereux et ce qui peut attendre, puis je corrige en commençant par la sécurité.",
     intro:
       "Vente, location, achat d'un logement ancien ou simple inquiétude : je contrôle votre installation, je vous dis ce qui est dangereux et ce qui peut attendre, puis je corrige les anomalies.",
@@ -187,7 +187,7 @@ export const SERVICES: Service[] = [
     h1: "Remplacement de tableau électrique à Toulouse",
     metaTitle: "Remplacement de tableau électrique à Toulouse | E-CONNEX",
     metaDescription:
-      "Remplacement de tableau électrique à Toulouse : tableau neuf avec différentiels 30 mA, disjoncteurs repérés, parafoudre si besoin. Intervention en général sur une journée.",
+      "Tableau électrique neuf à Toulouse : différentiels 30 mA, un disjoncteur par circuit, repérage écrit sur chaque module. Souvent posé en une journée.",
     summary: "Tableau neuf, différentiels 30 mA, un disjoncteur par circuit et un repérage écrit sur chaque module.",
     intro:
       "Tout part du tableau : c'est là que chaque circuit est protégé. Un tableau vétuste, plein ou qui disjoncte sans arrêt, je le remplace par un tableau dimensionné avec de la place pour vos projets.",
@@ -243,9 +243,9 @@ export const SERVICES: Service[] = [
     shortName: "Dépannage",
     keyword: "dépannage électrique",
     h1: "Dépannage électrique à Toulouse et au nord de l'agglomération",
-    metaTitle: "Dépannage électrique à Toulouse – Panne, disjoncteur | E-CONNEX",
+    metaTitle: "Dépannage électrique à Toulouse : panne, disjoncteur",
     metaDescription:
-      "Électricien pour dépannage à Toulouse : disjoncteur qui saute, panne de courant, prise ou circuit hors service. Recherche de la cause et réparation durable. Prix annoncé avant intervention.",
+      "Disjoncteur qui saute, plus de courant, prise morte : dépannage électrique à Toulouse et au nord de l'agglomération. Prix du déplacement annoncé avant.",
     summary: "Disjoncteur qui saute, pièce sans courant, prise morte : je cherche la cause avant de réparer.",
     intro:
       "Avant de réparer, je cherche pourquoi ça a sauté : défaut d'isolement, humidité, appareil défectueux, circuit surchargé. La réparation tient, et je vous explique ce qui s'est passé.",
@@ -300,9 +300,9 @@ export const SERVICES: Service[] = [
     shortName: "Borne de recharge",
     keyword: "installation borne de recharge",
     h1: "Installation de borne de recharge pour véhicule électrique à Toulouse",
-    metaTitle: "Installation de borne de recharge à Toulouse (IRVE) | E-CONNEX",
+    metaTitle: "Borne de recharge à Toulouse : pose de wallbox | E-CONNEX",
     metaDescription:
-      "Installation de borne de recharge (wallbox) à Toulouse en maison, copropriété et entreprise : étude, ligne dédiée, protections, mise en service. Devis gratuit.",
+      "Pose de borne de recharge à Toulouse en maison, copropriété ou entreprise : étude de l'abonnement et du tableau, ligne dédiée, réglage heures creuses.",
     summary: "Étude de l'abonnement et du tableau, ligne dédiée, pose de la borne et réglage en heures creuses.",
     intro:
       "La borne doit recharger la voiture la nuit sans faire sauter le compteur. Je commence donc par l'abonnement et le tableau, puis je dimensionne la ligne et on choisit la borne ensemble.",
@@ -367,9 +367,9 @@ export const SERVICES: Service[] = [
     shortName: "Éclairage LED",
     keyword: "électricien éclairage LED",
     h1: "Éclairage intérieur et extérieur, prises et interrupteurs à Toulouse",
-    metaTitle: "Éclairage LED, spots et prises à Toulouse – Électricien | E-CONNEX",
+    metaTitle: "Éclairage LED et spots encastrés à Toulouse | E-CONNEX",
     metaDescription:
-      "Spots encastrés, rubans et profilés LED, niches éclairées, éclairage extérieur, prises et va-et-vient : électricien à Toulouse pour particuliers et commerces.",
+      "Spots encastrés, profilés et rubans LED, niches éclairées, éclairage extérieur et de boutique à Toulouse. Électricien pour particuliers et commerces.",
     summary: "Spots, profilés LED encastrés, niches éclairées, façade et jardin, prises et va-et-vient.",
     intro:
       "On décide ensemble où mettre la lumière, à quelle intensité, en blanc chaud ou neutre, et avec quelles commandes. Le tout sur des circuits propres et bien protégés.",
@@ -420,9 +420,9 @@ export const SERVICES: Service[] = [
     shortName: "Domotique",
     keyword: "domotique électricien",
     h1: "Domotique à Toulouse : éclairage, chauffage et volets pilotés",
-    metaTitle: "Domotique à Toulouse – Maison connectée | E-CONNEX",
+    metaTitle: "Domotique à Toulouse : volets, éclairage, chauffage",
     metaDescription:
-      "Installation domotique à Toulouse : pilotage de l'éclairage, du chauffage et des volets roulants, scénarios, gestion d'énergie. Solutions simples et fiables.",
+      "Domotique à Toulouse : volets, éclairage et chauffage pilotés, gestion d'énergie. Des systèmes qui marchent encore avec les interrupteurs. Devis gratuit.",
     summary: "Volets, éclairage et chauffage pilotés, avec des systèmes qui marchent encore si la box ou l'appli lâche.",
     intro:
       "Je pose des systèmes qui continuent de marcher avec les interrupteurs si la box ou l'appli lâche. Le pilotage à distance est un plus, pas une condition.",
@@ -465,9 +465,9 @@ export const SERVICES: Service[] = [
     shortName: "VMC",
     keyword: "installation VMC",
     h1: "Installation et raccordement de VMC à Toulouse",
-    metaTitle: "Installation de VMC à Toulouse – Simple flux, hygro | E-CONNEX",
+    metaTitle: "Installation et remplacement de VMC à Toulouse | E-CONNEX",
     metaDescription:
-      "Pose et raccordement électrique de VMC simple flux et hygroréglable à Toulouse : remplacement de caisson, circuit dédié, bouches d'extraction. Devis gratuit.",
+      "Pose, remplacement et raccordement de VMC simple flux et hygroréglable à Toulouse : caisson, bouches d'extraction, circuit dédié. Devis gratuit.",
     summary: "Pose, remplacement et raccordement de VMC simple flux et hygroréglable, sur circuit dédié.",
     intro:
       "Une VMC qui tourne bien, c'est moins de buée sur les fenêtres et moins de taches noires au plafond de la salle de bains. Je pose ou je remplace la vôtre et je la raccorde sur un circuit protégé.",
@@ -510,9 +510,9 @@ export const SERVICES: Service[] = [
     shortName: "Consuel",
     keyword: "attestation Consuel",
     h1: "Attestation Consuel à Toulouse : préparation et dépôt du dossier",
-    metaTitle: "Attestation Consuel à Toulouse – Mise en service | E-CONNEX",
+    metaTitle: "Attestation Consuel à Toulouse : dossier et mise en service",
     metaDescription:
-      "Attestation de conformité Consuel pour installation neuve ou rénovation totale à Toulouse : préparation du dossier, dépôt, suivi de la visite et mise en service.",
+      "Attestation Consuel à Toulouse pour une installation neuve ou rénovée : je prépare le dossier, je le dépose et je suis la visite jusqu'à la mise en service.",
     summary: "Pour une installation neuve ou entièrement rénovée, je prépare le dossier Consuel, je le dépose et je le suis.",
     intro:
       "L'attestation de conformité visée par le Consuel est nécessaire pour obtenir la mise en service d'une installation neuve ou entièrement rénovée. Je m'en occupe du dossier jusqu'au visa.",

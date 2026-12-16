@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { FAQ_GROUPS } from "@/content/faq";
 import { faqSchema } from "@/lib/schema";
 import { CtaBand, FaqList } from "@/components/sections";
 import { JsonLd, PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: "FAQ électricité – Devis, normes, Consuel, bornes | E-CONNEX Toulouse",
+export const metadata: Metadata = pageMeta({
+  title: "FAQ électricien : devis, normes, Consuel, bornes | E-CONNEX",
   description:
-    "Toutes les réponses sur nos devis, la norme NF C 15-100, l'attestation Consuel, les bornes de recharge, notre zone d'intervention et nos horaires.",
-  alternates: { canonical: "/faq/" },
-};
+    "Réponses d'un électricien de Toulouse : devis, norme NF C 15-100, attestation Consuel, bornes de recharge, zone d'intervention et horaires.",
+  path: "/faq/",
+});
 
 export default function FaqPage() {
   return (

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { QuoteForm } from "@/components/QuoteForm";
 import { ContactCard } from "@/components/sections";
 import { PageHeader } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact et devis gratuit – Électricien Toulouse | E-CONNEX",
+export const metadata: Metadata = pageMeta({
+  title: "Contact et devis gratuit : électricien à Toulouse | E-CONNEX",
   description:
-    "Demandez un devis gratuit à E-CONNEX, électricien à Toulouse : formulaire en ligne, téléphone 07 60 78 14 16 ou e-mail. Rappel aux heures d'ouverture.",
-  alternates: { canonical: "/contact/" },
-};
+    "Demande de devis gratuit pour vos travaux d'électricité à Toulouse et en Occitanie : formulaire, téléphone au 07 60 78 14 16 ou e-mail. Rappel en semaine.",
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   return (

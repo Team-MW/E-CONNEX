@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { BEFORE_AFTER, photo } from "@/content/realisations";
 import { BeforeAfterGallery } from "@/components/BeforeAfterGallery";
 import { PhotoRows } from "@/components/PhotoRows";
 import { CtaBand } from "@/components/sections";
 import { PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: "Réalisations – Électricien à Toulouse, avant / après | E-CONNEX",
+export const metadata: Metadata = pageMeta({
+  title: "Réalisations avant / après : électricien à Toulouse",
   description:
-    "Chantiers réalisés par E-CONNEX : tableaux électriques repérés, éclairages LED encastrés, niches éclairées, éclairage extérieur, boutiques. Photos avant / après.",
-  alternates: { canonical: "/realisations/" },
-};
+    "Photos de mes chantiers d'électricité à Toulouse : comparateurs avant / après, tableaux repérés, éclairage LED encastré, façades éclairées, boutiques.",
+  path: "/realisations/",
+});
 
 const GROUPS = [
   {
