@@ -53,7 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <JsonLd data={[businessSchema(), websiteSchema()]} />
         <Header />
-        <main id="contenu">{children}</main>
+        <main id="contenu" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
         <MobileActionBar />
       </body>

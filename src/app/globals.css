@@ -376,3 +376,24 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Menu mobile : apparition courte */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.menu-panel {
+  animation: menu-in 180ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel {
+    animation: none;
+  }
+}
+
+/* Header collant : les ancres et le retour en haut de page tiennent compte de sa hauteur */
+html {
+  scroll-padding-top: calc(4.5rem + 1px);
+}

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LogoLink } from "./LogoLink";
 
 /** Marque : module de disjoncteur en position « ON ». */
 export function LogoMark({ className = "size-8", dark = false }: { className?: string; dark?: boolean }) {
@@ -13,7 +13,7 @@ export function LogoMark({ className = "size-8", dark = false }: { className?: s
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <Link href="/" className="group flex items-center gap-3" aria-label="E-CONNEX, retour à l'accueil">
+    <LogoLink className="group flex items-center gap-3" label="E-CONNEX, retour à l'accueil">
       <LogoMark dark={dark} />
       <span className="flex flex-col leading-none">
         <span className={`text-[1.15rem] font-extrabold tracking-[-0.02em] ${dark ? "text-white" : "text-ink"}`} style={{ fontStretch: "88%" }}>
@@ -21,6 +21,6 @@ export function Logo({ dark = false }: { dark?: boolean }) {
         </span>
         <span className={`mt-1 text-[0.75rem] ${dark ? "text-white/50" : "text-muted"}`}>Électricien · Toulouse nord</span>
       </span>
-    </Link>
+    </LogoLink>
   );
 }
