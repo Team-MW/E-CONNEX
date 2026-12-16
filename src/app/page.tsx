@@ -59,7 +59,7 @@ export default function HomePage() {
       {/* 1 ——— Hero */}
       <section className="relative overflow-x-clip bg-white">
         <div className="container-site grid lg:min-h-[min(calc(100svh-4.5rem),52rem)] lg:grid-cols-12">
-          <div className="flex flex-col justify-center max-lg:contents lg:col-span-6 lg:py-20 lg:pr-12">
+          <div className="flex flex-col justify-center max-lg:contents lg:col-span-7 lg:py-20 lg:pr-10 xl:col-span-6 xl:pr-12">
             <h1 className="max-lg:pt-10 sm:max-lg:pt-16">
               <span className="t-display block">Électricien à Toulouse</span>
               <span className="mt-4 block text-[clamp(1.35rem,1.1rem+0.8vw,1.9rem)] font-medium leading-tight tracking-[-0.01em] text-body">
@@ -75,9 +75,9 @@ export default function HomePage() {
                 <h2 className="t-h3">Une panne ?</h2>
                 <p className="t-body mt-2 flex-1 !text-[0.98rem]">Dépannage à Toulouse et au nord de l&apos;agglomération, aux heures d&apos;ouverture.</p>
                 <p className="mt-3 text-[0.9rem] text-muted">Lun–jeu 8h30–18h30, ven jusqu&apos;à 16h</p>
-                <a href={SITE.phoneHref} className="btn-signal mt-5 w-full">
+                <a href={SITE.phoneHref} className="btn-signal mt-5 w-full" aria-label={`Appeler le ${SITE.phone}`}>
                   <PhoneIcon />
-                  Appeler le {SITE.phone}
+                  {SITE.phone}
                 </a>
               </div>
               <div className="flex flex-col bg-white p-6">
@@ -91,7 +91,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <figure className="relative -mx-5 aspect-[4/3] max-lg:mt-8 sm:-mx-8 lg:col-span-6 lg:mx-0 lg:mr-[calc((min(100vw,82rem)-100vw)/2-2rem)] lg:aspect-auto">
+          <figure className="relative -mx-5 aspect-[4/3] max-lg:mt-8 sm:-mx-8 sm:aspect-[16/10] lg:col-span-5 xl:col-span-6 lg:mx-0 lg:mr-[calc((min(100vw,82rem)-100vw)/2-2rem)] lg:aspect-auto">
             <Image
               src="/images/realisations/maison-neuve-eclairage-exterieur.webp"
               alt="Maison neuve éclairée de nuit par des spots en sous-face de toit, chantier E-CONNEX"
@@ -193,7 +193,7 @@ export default function HomePage() {
         <ol className="container-site mt-4 grid gap-3 sm:grid-cols-3">
           {LUMIERE.map((l, i) => (
             <li key={l.file} className="flex items-baseline gap-3 text-[0.95rem]">
-              <span className="label text-muted">{i + 1} · Éclairage</span>
+              <span className="label text-muted">{String(i + 1).padStart(2, "0")}</span>
               <span className="font-medium">{l.title}</span>
             </li>
           ))}

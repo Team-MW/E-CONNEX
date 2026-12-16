@@ -90,7 +90,7 @@ export function ServicePage({ service }: { service: Service }) {
           <div className="lg:col-span-5 lg:pt-10">
             {service.visual === "photo" && service.image && (
               <figure>
-                <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
+                <div className="relative aspect-[4/5] overflow-hidden bg-graphite sm:aspect-[16/10] lg:aspect-[4/5]">
                   <Image
                     src={service.image}
                     alt={service.imageAlt ?? ""}

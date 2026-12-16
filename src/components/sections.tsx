@@ -300,9 +300,9 @@ export function RatingPlate() {
     ["Siège", `${SITE.address.city} (${SITE.address.postalCode.slice(0, 2)})`],
   ];
   return (
-    <dl className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1fr_1.6fr_1fr_1fr]">
+    <dl className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 xl:grid-cols-[1fr_1fr_1fr_1.6fr_1fr_1fr]">
       {rows.map(([k, v]) => (
-        <div key={k} className="bg-white px-4 py-4 sm:px-5 lg:py-5">
+        <div key={k} className="bg-white px-4 py-4 sm:px-5 xl:py-5">
           <dt className="label text-muted">{k}</dt>
           <dd className="mt-1.5 text-[0.98rem] font-semibold">{v}</dd>
         </div>

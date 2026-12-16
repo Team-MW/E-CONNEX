@@ -53,10 +53,10 @@ export function BeforeAfterGallery({
 
   return (
     <div>
-      <div className="grid gap-x-6 gap-y-12 lg:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2">
         {rowA.map((it, i) => (
           <figure key={it.id} className="max-sm:-mx-5">
-            <CompareSlider item={it} aspect="4 / 5" hint={i === 0} sizes="(min-width: 1024px) 38rem, 100vw" />
+            <CompareSlider item={it} aspect="4 / 5" hint={i === 0} sizes="(min-width: 1024px) 38rem, (min-width: 640px) 50vw, 100vw" />
             <div className="max-sm:px-5">
               <BeforeAfterCaption item={it} dark={dark} showText={showText} />
             </div>

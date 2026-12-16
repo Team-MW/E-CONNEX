@@ -15,11 +15,11 @@ export function Header() {
         <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
           <Logo />
 
-          <nav aria-label="Navigation principale" className="hidden lg:block">
+          <nav aria-label="Navigation principale" className="hidden xl:block">
             <ul className="flex items-center gap-1">
               {NAV.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="px-3 py-2 text-[0.95rem] font-medium text-steel hover:text-ink">
+                  <Link href={item.href} className="whitespace-nowrap px-3 py-2 text-[0.95rem] font-medium text-steel hover:text-ink">
                     {item.label}
                   </Link>
                 </li>
@@ -28,7 +28,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href={SITE.phoneHref} className="hidden items-center gap-2 px-3 py-2 text-[0.95rem] font-semibold tabular-nums sm:flex">
+            <a href={SITE.phoneHref} className="hidden items-center gap-2 whitespace-nowrap px-3 py-2 text-[0.95rem] font-semibold tabular-nums sm:flex">
               <PhoneIcon />
               {SITE.phone}
             </a>

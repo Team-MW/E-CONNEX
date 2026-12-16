@@ -39,7 +39,7 @@ export function MobileMenu() {
         button.current?.focus();
       }
     };
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    const desktop = window.matchMedia("(min-width: 1280px)");
     const onResize = () => desktop.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     desktop.addEventListener("change", onResize);
@@ -55,7 +55,7 @@ export function MobileMenu() {
   const links = [...NAV, { href: "/contact/", label: "Contact" }];
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         ref={button}
         type="button"
@@ -79,7 +79,7 @@ export function MobileMenu() {
           <div
             ref={panel}
             id="menu-mobile"
-            className="menu-panel fixed inset-x-0 top-[4.5rem] bottom-0 z-[45] flex flex-col overflow-y-auto overscroll-contain border-t border-line bg-white lg:hidden"
+            className="menu-panel fixed inset-x-0 top-[4.5rem] bottom-0 z-[45] flex flex-col overflow-y-auto overscroll-contain border-t border-line bg-white xl:hidden"
           >
             <nav aria-label="Navigation mobile" className="container-site flex-1 py-4">
               <ul className="divide-y divide-line">

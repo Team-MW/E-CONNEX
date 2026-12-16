@@ -13,8 +13,8 @@ const REPERES = [
 
 export function TableauAnnote({ heading = true }: { heading?: boolean }) {
   return (
-    <div className="ta grid gap-12 lg:grid-cols-12 lg:items-center">
-      <figure className="relative aspect-[3/4] overflow-hidden bg-graphite lg:col-span-7">
+    <div className="ta grid gap-10 md:grid-cols-12 md:items-start lg:items-center lg:gap-12">
+      <figure className="relative aspect-[3/4] overflow-hidden bg-graphite md:sticky md:top-24 md:col-span-6 lg:static lg:col-span-7">
         <Image
           src="/images/realisations/tableau-electrique-repere.webp"
           fill
@@ -35,7 +35,7 @@ export function TableauAnnote({ heading = true }: { heading?: boolean }) {
           </a>
         ))}
       </figure>
-      <div className="lg:col-span-5">
+      <div className="md:col-span-6 lg:col-span-5">
         {heading && (
           <>
             <h2 className="t-loud">Un tableau qu&apos;on sait lire</h2>

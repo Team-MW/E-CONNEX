@@ -15,7 +15,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <LogoLink className="group flex items-center gap-3" label="E-CONNEX, retour à l'accueil">
       <LogoMark dark={dark} />
-      <span className="flex flex-col leading-none">
+      <span className="flex flex-col whitespace-nowrap leading-none">
         <span className={`text-[1.15rem] font-extrabold tracking-[-0.02em] ${dark ? "text-white" : "text-ink"}`} style={{ fontStretch: "88%" }}>
           E-CONNEX
         </span>
