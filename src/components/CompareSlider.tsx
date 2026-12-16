@@ -173,15 +173,16 @@ export function CompareSlider({
     <div
       ref={stage}
       className={`ba ${className}`}
+      data-hint={hint ? "" : undefined}
       style={{ aspectRatio: aspect ?? `${item.width} / ${item.height}`, "--p": start } as CSSProperties}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
     >
-      <Image src={item.after} alt={item.afterAlt} fill sizes={sizes} draggable={false} className="ba-img" style={{ objectPosition: item.focus }} />
+      <Image src={item.after} alt={item.afterAlt} fill sizes={sizes} draggable={false} className="ba-img" style={{ objectPosition: item.focus }} {...(item.afterBlur ? { placeholder: "blur", blurDataURL: item.afterBlur } : {})} />
       <div className="ba-before">
-        <Image src={item.before} alt={item.beforeAlt} fill sizes={sizes} draggable={false} className="ba-img" style={{ objectPosition: item.focus }} />
+        <Image src={item.before} alt={item.beforeAlt} fill sizes={sizes} draggable={false} className="ba-img" style={{ objectPosition: item.focus }} {...(item.beforeBlur ? { placeholder: "blur", blurDataURL: item.beforeBlur } : {})} />
       </div>
       <span className="ba-tag ba-tag-before" aria-hidden="true">
         Avant

@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/ui";
 export const metadata: Metadata = pageMeta({
   title: "Réalisations avant / après : électricien à Toulouse",
   description:
-    "Photos de mes chantiers d'électricité à Toulouse : comparateurs avant / après, tableaux repérés, éclairage LED encastré, façades éclairées, boutiques.",
+    "Photos de mes chantiers d’électricité à Toulouse : comparateurs avant / après, tableaux repérés, éclairage LED encastré, façades éclairées, boutiques.",
   path: "/realisations/",
 });
 
@@ -38,7 +38,7 @@ export default function RealisationsPage() {
       <PageHeader
         crumbs={[{ name: "Réalisations", href: "/realisations/" }]}
         title="Mes chantiers, en photos"
-        intro="Toutes les photos de cette page viennent de mes chantiers. Faites glisser les comparateurs pour voir l'avant et l'après."
+        intro="Toutes les photos de cette page viennent de mes chantiers. Faites glisser les comparateurs pour voir l’avant et l’après."
       >
         <nav aria-label="Sur cette page" className="mt-10">
           <p className="leading-loose">

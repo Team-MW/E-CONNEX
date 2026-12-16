@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Électricien à Toulouse depuis 2016 : rénovation, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Devis gratuit. Tél. 07 60 78 14 16.",
+    "Électricien à Toulouse depuis 2016 : rénovation, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Devis gratuit. Tél. 07 60 78 14 16.",
   applicationName: SITE.name,
   formatDetection: { telephone: false },
   openGraph: {

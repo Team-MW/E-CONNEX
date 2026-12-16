@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { blurProps } from "@/content/blur";
 import { SERVICES, type Block, type Faq, type Service } from "@/content/services";
 import { ArrowRight, CallButton, PhoneIcon, QuoteButton } from "./ui";
 
@@ -27,7 +28,7 @@ export function FaqList({ items, dark = false, openFirst = false }: { items: Faq
 /* ——— Bandeau d'appel à l'action (papier, boutons jaunes) ——— */
 export function CtaBand({
   title = "Une panne, des travaux à prévoir ? Appelez-moi",
-  text = "Du lundi au jeudi de 8h30 à 18h30, le vendredi jusqu'à 16h. Le devis est gratuit.",
+  text = "Du lundi au jeudi de 8h30 à 18h30, le vendredi jusqu’à 16h. Le devis est gratuit.",
 }: {
   title?: string;
   text?: string;
@@ -75,24 +76,24 @@ export function ServiceRows({ services = SERVICES, citySuffix }: { services?: Se
 /* ——— Déroulé d'un chantier ——— */
 export const METHOD = [
   {
-    title: "Vous m'appelez",
-    text: "Ou vous m'écrivez avec le formulaire. Je vous pose quelques questions sur le logement, et on fixe une visite si besoin.",
+    title: "Vous m’appelez",
+    text: "Ou vous m’écrivez avec le formulaire. Je vous pose quelques questions sur le logement, et on fixe une visite si besoin.",
     get: "un rappel et une date de visite",
   },
   {
     title: "Je passe voir",
-    text: "J'ouvre le tableau, je regarde par où passer les câbles, je prends les mesures. Le devis suit, gratuit, poste par poste.",
+    text: "J’ouvre le tableau, je regarde par où passer les câbles, je prends les mesures. Le devis suit, gratuit, poste par poste.",
     get: "un devis détaillé ligne par ligne",
   },
   {
     title: "Les travaux",
-    text: "Aux dates fixées ensemble. Je protège les sols et je range chaque soir. Si j'ouvre un mur et trouve un problème imprévu, je vous appelle avant de toucher au devis.",
+    text: "Aux dates fixées ensemble. Je protège les sols et je range chaque soir. Si j’ouvre un mur et trouve un problème imprévu, je vous appelle avant de toucher au devis.",
     get: "un chantier propre, sans supplément non validé",
   },
   {
     title: "La mise en service",
-    text: "J'essaie chaque circuit, j'étiquette le tableau et je vous montre comment couper et réarmer. Si le Consuel est obligatoire, je monte le dossier et je le dépose.",
-    get: "un tableau repéré, et l'attestation Consuel si elle est requise",
+    text: "J’essaie chaque circuit, j’étiquette le tableau et je vous montre comment couper et réarmer. Si le Consuel est obligatoire, je monte le dossier et je le dépose.",
+    get: "un tableau repéré, et l’attestation Consuel si elle est requise",
   },
 ];
 
@@ -235,7 +236,7 @@ export function PhotoFigure({
   return (
     <figure className={className}>
       <div className={`relative overflow-hidden bg-graphite ${aspect}`}>
-        <Image src={src} alt={alt} fill sizes={sizes} preload={preload} fetchPriority={preload ? "high" : undefined} className={`object-cover ${imgClassName}`} />
+        <Image src={src} alt={alt} fill sizes={sizes} preload={preload} fetchPriority={preload ? "high" : undefined} className={`object-cover ${imgClassName}`} {...blurProps(src)} />
       </div>
       {(title || spec) && (
         <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

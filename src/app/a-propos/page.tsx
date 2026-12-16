@@ -14,22 +14,22 @@ export const metadata: Metadata = pageMeta({
 });
 
 const TIMELINE = [
-  { year: "2016", title: "Premiers chantiers", text: "Je commence le métier d'électricien, sur chantier." },
+  { year: "2016", title: "Premiers chantiers", text: "Je commence le métier d’électricien, sur chantier." },
   {
     year: "2021",
     title: "Je me mets à mon compte",
     text: "En octobre 2021, je crée E-CONNEX, entreprise individuelle installée à Gratentour.",
   },
   {
-    year: "Aujourd'hui",
+    year: "Aujourd’hui",
     title: "Du dépannage aux chantiers complets",
-    text: "Dépannage autour de Toulouse, et chantiers préparés jusqu'à Pau : rénovations, tableaux, bornes de recharge, éclairage.",
+    text: "Dépannage autour de Toulouse, et chantiers préparés jusqu’à Pau : rénovations, tableaux, bornes de recharge, éclairage.",
   },
 ];
 
 const WAYS = [
   {
-    title: "Un tableau qu'on peut lire",
+    title: "Un tableau qu’on peut lire",
     text: "Des étiquettes écrites à la main sur chaque disjoncteur, des fils regroupés par circuit, de la place libre pour ajouter un circuit plus tard.",
     image: { src: "/images/realisations/ab-fils-apres.webp", alt: "Fils regroupés par circuit et repérés avant fermeture de la cloison" },
   },
@@ -70,12 +70,12 @@ export default function AboutPage() {
       <PageHeader
         crumbs={[{ name: "Qui suis-je", href: "/a-propos/" }]}
         title="Un seul interlocuteur, du devis à la mise en service"
-        intro="E-CONNEX est une entreprise individuelle installée à Gratentour, au nord de Toulouse. Je viens voir, je chiffre et je fais les travaux : vous parlez à la même personne du premier appel jusqu'aux explications devant le tableau."
+        intro="E-CONNEX est une entreprise individuelle installée à Gratentour, au nord de Toulouse. Je viens voir, je chiffre et je fais les travaux : vous parlez à la même personne du premier appel jusqu’aux explications devant le tableau."
         aside={
           // À remplacer par un portrait du dirigeant quand il sera fourni.
           <PhotoFigure
             src={photo("tableau-electrique-repere").src}
-            alt="Gros plan sur les étiquettes écrites à la main d'un tableau électrique"
+            alt="Gros plan sur les étiquettes écrites à la main d’un tableau électrique"
             title="Repérage à la main, circuit par circuit"
             imgClassName="object-[45%_38%]"
             preload

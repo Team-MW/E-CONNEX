@@ -2,7 +2,7 @@ export const SITE = {
   name: "E-CONNEX",
   legalName: "E-CONNEX (EI)",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://e-connex.fr",
-  phone: "07 60 78 14 16",
+  phone: "07 60 78 14 16",
   phoneHref: "tel:+33760781416",
   phoneIntl: "+33760781416",
   email: "contact@e-connex.fr",
@@ -14,7 +14,7 @@ export const SITE = {
     country: "FR",
   },
   geo: { lat: 43.7225, lng: 1.4325 },
-  siret: "904 133 063 00019",
+  siret: "904 133 063 00019",
   rcs: "RCS Toulouse 904 133 063",
   owner: "Kiyim Karim",
   founded: "2021-10",
@@ -22,7 +22,7 @@ export const SITE = {
   googleReviewUrl: "https://g.page/r/CTxIqhIyePI1EBM/review",
   siretCheckUrl: "https://annuaire-entreprises.data.gouv.fr/entreprise/904133063",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=52+rue+de+la+Plaine+31150+Gratentour",
-  enedisDepannage: { label: "09 72 67 50 31", href: "tel:+33972675031" }, // à vérifier sur enedis.fr avant mise en ligne
+  enedisDepannage: { label: "09 72 67 50 31", href: "tel:+33972675031" }, // à vérifier sur enedis.fr avant mise en ligne
 
   // ——— À compléter par le dirigeant : rien n'est affiché tant que c'est vide ———
   googleMapsUrl: "", // lien de la fiche Google Business (pas le lien « laisser un avis »)

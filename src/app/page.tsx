@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
+import { blurProps } from "@/content/blur";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { faqSchema } from "@/lib/schema";
@@ -17,14 +18,14 @@ import { ArrowRight, InlineLinks, JsonLd, PhoneIcon } from "@/components/ui";
 export const metadata: Metadata = pageMeta({
   title: "Électricien à Toulouse – E-CONNEX, installé à Gratentour",
   description:
-    "Électricien à Toulouse depuis 2016 : rénovation, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Devis gratuit. Tél. 07 60 78 14 16.",
+    "Électricien à Toulouse depuis 2016 : rénovation, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Devis gratuit. Tél. 07 60 78 14 16.",
   path: "/",
 });
 
 const AUDIENCES = [
   {
     title: "Particuliers",
-    text: "Un tableau à fusibles dans une maison des années 70, un diagnostic de vente plein d'anomalies, une voiture électrique qui arrive au garage.",
+    text: "Un tableau à fusibles dans une maison des années 70, un diagnostic de vente plein d’anomalies, une voiture électrique qui arrive au garage.",
     href: "/renovation-electrique-toulouse/",
     cta: "Rénovation électrique",
   },
@@ -67,14 +68,14 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="t-lead mt-6 max-w-[34rem]">
-              Rénovation complète, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Je suis électricien depuis 2016 et j&apos;ai créé E-CONNEX en 2021.
+              Rénovation complète, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Je suis électricien depuis 2016 et j’ai créé E-CONNEX en 2021.
             </p>
 
             <div className="mt-10 grid gap-px border border-line bg-line max-lg:order-1 max-lg:mb-10 sm:grid-cols-2">
               <div className="flex flex-col bg-white p-6">
                 <h2 className="t-h3">Une panne ?</h2>
-                <p className="t-body mt-2 flex-1 !text-[0.98rem]">Dépannage à Toulouse et au nord de l&apos;agglomération, aux heures d&apos;ouverture.</p>
-                <p className="mt-3 text-[0.9rem] text-muted">Lun–jeu 8h30–18h30, ven jusqu&apos;à 16h</p>
+                <p className="t-body mt-2 flex-1 !text-[0.98rem]">Dépannage à Toulouse et au nord de l’agglomération, aux heures d’ouverture.</p>
+                <p className="mt-3 text-[0.9rem] text-muted">Lun–jeu 8h30–18h30, ven jusqu’à 16h</p>
                 <a href={SITE.phoneHref} className="btn-signal mt-5 w-full" aria-label={`Appeler le ${SITE.phone}`}>
                   <PhoneIcon />
                   {SITE.phone}
@@ -99,8 +100,7 @@ export default function HomePage() {
               preload
               fetchPriority="high"
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[38%_45%]"
-            />
+              className="object-cover object-[38%_45%]" {...blurProps("/images/realisations/maison-neuve-eclairage-exterieur.webp")} />
             <figcaption className="label absolute bottom-0 right-0 bg-white px-3 py-2 text-ink">Maison neuve · spots en sous-face de toit</figcaption>
           </figure>
         </div>
@@ -141,7 +141,7 @@ export default function HomePage() {
           <div className="self-start lg:sticky lg:top-28 lg:col-span-4">
             <h2 className="t-h2">Les travaux que je fais</h2>
             <p className="t-body mt-4">
-              Maisons, appartements, boutiques, parties communes. Avant de partir, j&apos;essaie chaque circuit et je vous montre le tableau : quel disjoncteur coupe quoi, comment le réarmer.
+              Maisons, appartements, boutiques, parties communes. Avant de partir, j’essaie chaque circuit et je vous montre le tableau : quel disjoncteur coupe quoi, comment le réarmer.
             </p>
             <Link href="/services/" className="link-underline mt-6 inline-block font-semibold">
               Tous les services
@@ -185,7 +185,7 @@ export default function HomePage() {
             const p = photo(l.file);
             return (
               <div key={l.file} className={`relative overflow-hidden bg-graphite ${l.cls}`}>
-                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" {...blurProps(p.src)} />
               </div>
             );
           })}
@@ -206,11 +206,11 @@ export default function HomePage() {
           <div className="lg:col-span-5">
             <h2 className="t-h2">Borne de recharge : je commence par le tableau</h2>
             <p className="t-body mt-5">
-              Avant de choisir la borne, je regarde la puissance de votre abonnement, la place libre au tableau et la distance jusqu&apos;au garage. Ensuite : ligne dédiée, protections, pose, et réglage de la charge en heures creuses avec vous.
+              Avant de choisir la borne, je regarde la puissance de votre abonnement, la place libre au tableau et la distance jusqu’au garage. Ensuite : ligne dédiée, protections, pose, et réglage de la charge en heures creuses avec vous.
             </p>
             <ul className="dash-list mt-6 space-y-2.5">
               <li>Puissance adaptée à votre abonnement</li>
-              <li>Délestage si l&apos;abonnement est juste, pour éviter d&apos;en changer</li>
+              <li>Délestage si l’abonnement est juste, pour éviter d’en changer</li>
               <li>Dossier technique pour le syndic en copropriété</li>
             </ul>
             <Link href="/borne-recharge-toulouse/" className="btn-outline mt-8">
@@ -236,9 +236,9 @@ export default function HomePage() {
       <section className="border-t border-line bg-paper">
         <div className="container-site grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-4">
-            <h2 className="t-h2">Où j&apos;interviens</h2>
+            <h2 className="t-h2">Où j’interviens</h2>
             <p className="t-body mt-4">
-              Je suis installé à Gratentour, au nord de Toulouse. Je dépanne à Toulouse et dans les communes du nord de l&apos;agglomération. Plus loin, jusqu&apos;à Pau, je viens pour des chantiers préparés à l&apos;avance : visite, devis, puis des journées complètes sur place.
+              Je suis installé à Gratentour, au nord de Toulouse. Je dépanne à Toulouse et dans les communes du nord de l’agglomération. Plus loin, jusqu’à Pau, je viens pour des chantiers préparés à l’avance : visite, devis, puis des journées complètes sur place.
             </p>
             <Link href="/zones-intervention/" className="btn-outline mt-8">
               Toutes les zones
@@ -246,7 +246,7 @@ export default function HomePage() {
           </div>
           <div className="lg:col-span-8">
             <h3 className="t-h3">Dépannage et travaux</h3>
-            <p className="text-muted">Toulouse et nord de l&apos;agglomération</p>
+            <p className="text-muted">Toulouse et nord de l’agglomération</p>
             <ul className="mt-4 columns-2 gap-8 sm:columns-3">
               {near.map((c) => (
                 <li key={c.slug}>
@@ -257,7 +257,7 @@ export default function HomePage() {
               ))}
             </ul>
             <h3 className="t-h3 mt-12">Chantiers planifiés</h3>
-            <p className="text-muted">Occitanie, jusqu&apos;à Pau</p>
+            <p className="text-muted">Occitanie, jusqu’à Pau</p>
             <dl className="mt-4 grid gap-x-8 sm:grid-cols-2">
               {DEPARTMENTS.map((d) => {
                 const list = far.filter((c) => c.dept === d.code);
@@ -303,13 +303,13 @@ export default function HomePage() {
       <section id="contact" className="scroll-mt-20 border-t border-line bg-paper">
         <div className="container-site grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-7">
-            <h2 className="t-h2">Dites-moi ce qu&apos;il y a à faire</h2>
+            <h2 className="t-h2">Dites-moi ce qu’il y a à faire</h2>
             <p className="t-body mt-4 max-w-2xl">
-              Quelques lignes suffisent : l&apos;année du logement, ce qui ne va pas, ce que vous voulez ajouter. Je vous rappelle pour en parler, et le devis est gratuit. Une photo de votre tableau envoyée à{" "}
+              Quelques lignes suffisent : l’année du logement, ce qui ne va pas, ce que vous voulez ajouter. Je vous rappelle pour en parler, et le devis est gratuit. Une photo de votre tableau envoyée à{" "}
               <a href={`mailto:${SITE.email}`} className="link-underline text-ink">
                 {SITE.email}
               </a>{" "}
-              m&apos;aide à préparer la visite.
+              m’aide à préparer la visite.
             </p>
             <div className="mt-10 border border-line bg-white p-6 sm:p-10">
               <QuoteForm />

@@ -25,7 +25,19 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+    /* Pas de saut de mise en page quand le menu bloque le défilement */
+    scrollbar-gutter: stable;
+  }
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+  img {
+    -webkit-user-drag: none;
   }
   body {
     @apply bg-paper text-ink font-sans antialiased;
@@ -98,6 +110,8 @@
 }
 
 @utility btn {
+  -webkit-user-select: none;
+  user-select: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -107,7 +121,10 @@
   font-size: 0.95rem;
   font-weight: 600;
   white-space: nowrap;
-  transition: background-color 150ms, border-color 150ms, color 150ms;
+  transition: background-color 150ms, border-color 150ms, color 150ms, translate 100ms;
+  &:active {
+    translate: 0 1px;
+  }
 }
 
 @utility link-underline {
@@ -281,6 +298,15 @@
     text-transform: uppercase;
     transition: opacity 300ms;
   }
+  /* Le mode d'emploi n'apparaît que sur le premier comparateur, ou au survol */
+  .ba:not([data-hint]) .ba-help {
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    .ba:not([data-used]):hover .ba-help {
+      opacity: 1;
+    }
+  }
   .ba[data-used] .ba-help {
     opacity: 0;
   }
@@ -396,4 +422,34 @@
 /* Header collant : les ancres et le retour en haut de page tiennent compte de sa hauteur */
 html {
   scroll-padding-top: calc(4.5rem + 1px);
+}
+
+/* Impression : la page seule, sans navigation */
+@media print {
+  header.sticky,
+  .action-bar,
+  .menu-panel,
+  footer nav,
+  .ba-knob,
+  .ba-help,
+  form {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    padding: 0 !important;
+  }
+  .bg-ink,
+  .bg-graphite {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .bg-ink *,
+  .bg-graphite * {
+    color: #000 !important;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
+import { blurProps } from "@/content/blur";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDES, getGuide } from "@/content/guides";
@@ -69,7 +70,7 @@ export default async function GuidePage({ params }: PageProps<"/conseils/[slug]"
       <div className="container-site grid gap-14 py-16 sm:py-20 lg:grid-cols-12">
         <article className="prose-site lg:col-span-8">
           <figure className="relative mb-12 aspect-[16/9] overflow-hidden bg-graphite">
-            <Image src={g.image} alt={g.imageAlt} fill preload fetchPriority="high" sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+            <Image src={g.image} alt={g.imageAlt} fill preload fetchPriority="high" sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" {...blurProps(g.image)} />
           </figure>
           {g.sections.map((s) => (
             <section key={s.heading}>

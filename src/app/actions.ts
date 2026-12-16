@@ -61,10 +61,10 @@ export async function sendQuoteRequest(_prev: QuoteState, formData: FormData): P
       console.info("[devis] Nouvelle demande (RESEND_API_KEY absent, e-mail non envoyé) :", Object.fromEntries(rows));
       return { status: "success" };
     }
-    console.error("[devis] RESEND_API_KEY manquant : la demande n'a pas pu être transmise.");
+    console.error("[devis] RESEND_API_KEY manquant : la demande n’a pas pu être transmise.");
     return {
       status: "error",
-      message: `L'envoi n'a pas fonctionné. Appelez-moi au ${SITE.phone} ou écrivez à ${SITE.email}.`,
+      message: `L’envoi n’a pas fonctionné. Appelez-moi au ${SITE.phone} ou écrivez à ${SITE.email}.`,
     };
   }
 
@@ -86,10 +86,10 @@ export async function sendQuoteRequest(_prev: QuoteState, formData: FormData): P
     });
     if (!res.ok) throw new Error(`Resend ${res.status}`);
   } catch (err) {
-    console.error("[devis] Échec d'envoi", err);
+    console.error("[devis] Échec d’envoi", err);
     return {
       status: "error",
-      message: `L'envoi n'a pas fonctionné. Appelez-moi au ${SITE.phone} ou écrivez à ${SITE.email}.`,
+      message: `L’envoi n’a pas fonctionné. Appelez-moi au ${SITE.phone} ou écrivez à ${SITE.email}.`,
     };
   }
 

@@ -29,7 +29,7 @@ function cityMeta(city: City) {
   const focus = city.focus.map((s) => lc(getService(s)!.shortName)).filter((s) => s !== "dépannage");
   const build = (n: number) =>
     city.tier === "proche"
-      ? `${head} : dépannage aux heures d'ouverture, ${focus.slice(0, n).join(", ")}. Devis gratuit. Tél. ${SITE.phone}.`
+      ? `${head} : dépannage aux heures d’ouverture, ${focus.slice(0, n).join(", ")}. Devis gratuit. Tél. ${SITE.phone}.`
       : `${head} : chantiers préparés, ${focus.slice(0, n).join(", ")}. Visite et devis gratuits, devis détaillé poste par poste.`;
   let n = focus.length;
   let description = build(n);

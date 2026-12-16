@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { blurProps } from "@/content/blur";
 import { getService, type Service } from "@/content/services";
 import { CITIES } from "@/content/cities";
 import { BEFORE_AFTER } from "@/content/realisations";
@@ -27,12 +28,12 @@ function Facts({ facts }: { facts: [string, string][] }) {
 function AvantDappeler() {
   return (
     <div className="border border-ink bg-white p-6 sm:p-8">
-      <p className="t-h3">Avant d&apos;appeler</p>
+      <p className="t-h3">Avant d’appeler</p>
       <ol className="mt-5 space-y-4">
         <li className="grid grid-cols-[2rem_1fr] gap-2">
           <span className="label pt-1">01</span>
           <span className="t-body !text-[0.98rem]">
-            Les voisins ont-ils du courant ? Sinon, c&apos;est le réseau : appelez le dépannage Enedis,{" "}
+            Les voisins ont-ils du courant ? Sinon, c’est le réseau : appelez le dépannage Enedis,{" "}
             <a href={SITE.enedisDepannage.href} className="link-underline whitespace-nowrap font-semibold text-ink">
               {SITE.enedisDepannage.label}
             </a>{" "}
@@ -98,8 +99,7 @@ export function ServicePage({ service }: { service: Service }) {
                     preload
                     fetchPriority="high"
                     sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="object-cover"
-                  />
+                    className="object-cover" {...blurProps(service.image)} />
                 </div>
                 {service.imageSpec && <figcaption className="label mt-3 text-muted">{service.imageSpec}</figcaption>}
               </figure>
@@ -107,7 +107,7 @@ export function ServicePage({ service }: { service: Service }) {
             {service.visual === "borne" && (
               <figure className="border border-line bg-paper p-6 sm:p-8">
                 <SchemaBorne className="w-full text-ink" legend />
-                <figcaption className="label mt-5 text-muted">Raccordement type d&apos;une borne en maison</figcaption>
+                <figcaption className="label mt-5 text-muted">Raccordement type d’une borne en maison</figcaption>
               </figure>
             )}
             {service.visual === "fiche" && isDepannage && <AvantDappeler />}
@@ -131,7 +131,7 @@ export function ServicePage({ service }: { service: Service }) {
       {isTableau && (
         <section className="border-t border-line bg-white py-20 sm:py-24">
           <div className="container-site">
-            <h2 className="t-h2 mb-12">Un tableau qu&apos;on sait lire</h2>
+            <h2 className="t-h2 mb-12">Un tableau qu’on sait lire</h2>
             <TableauAnnote heading={false} />
           </div>
         </section>
@@ -185,7 +185,7 @@ export function ServicePage({ service }: { service: Service }) {
       {(near.length > 0 || far.length > 0) && (
         <section className="border-t border-line py-16">
           <div className="container-site grid gap-10 lg:grid-cols-12">
-            <h2 className="t-h3 lg:col-span-4">{service.shortName} : où j&apos;interviens</h2>
+            <h2 className="t-h3 lg:col-span-4">{service.shortName} : où j’interviens</h2>
             <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
               {near.length > 0 && (
                 <div>

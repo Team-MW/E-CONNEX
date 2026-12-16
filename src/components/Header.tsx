@@ -1,10 +1,14 @@
 import Link from "next/link";
-import { NAV, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
+import { SERVICES } from "@/content/services";
+import { CITIES } from "@/content/cities";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
+import { NavLinks } from "./NavLinks";
 import { PhoneIcon } from "./ui";
 
 export function Header() {
+  const sections = { services: SERVICES.map((s) => s.slug), cities: CITIES.map((c) => c.slug) };
   return (
     <>
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-signal focus:px-4 focus:py-2 focus:font-semibold">
@@ -16,15 +20,7 @@ export function Header() {
           <Logo />
 
           <nav aria-label="Navigation principale" className="hidden xl:block">
-            <ul className="flex items-center gap-1">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="whitespace-nowrap px-3 py-2 text-[0.95rem] font-medium text-steel hover:text-ink">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <NavLinks sections={sections} />
           </nav>
 
           <div className="flex items-center gap-2">
@@ -38,7 +34,7 @@ export function Header() {
             <Link href="/contact/" className="btn-signal hidden h-10 px-4 text-sm md:inline-flex">
               Devis gratuit
             </Link>
-            <MobileMenu />
+            <MobileMenu sections={sections} />
           </div>
         </div>
       </header>

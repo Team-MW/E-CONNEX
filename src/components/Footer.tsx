@@ -50,7 +50,7 @@ export function Footer() {
         <div className="lg:col-span-4">
           <Logo dark />
           <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed">
-            Électricité générale du bâtiment, domestique et tertiaire. Installé à Gratentour, au nord de Toulouse. Dépannage autour de Toulouse, chantiers jusqu&apos;à Pau.
+            Électricité générale du bâtiment, domestique et tertiaire. Installé à Gratentour, au nord de Toulouse. Dépannage autour de Toulouse, chantiers jusqu’à Pau.
           </p>
           <div className="mt-8 space-y-2 text-[0.95rem]">
             <a href={`mailto:${SITE.email}`} className="block hover:text-white">
@@ -80,7 +80,7 @@ export function Footer() {
               </li>
             ))}
           </FooterList>
-          <FooterList title="Zones d'intervention">
+          <FooterList title="Zones d’intervention">
             {cities.map((c) => (
               <li key={c.slug}>
                 <Link href={`/${c.slug}/`} className="hover:text-white">
@@ -117,7 +117,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line-dark">
-        <div className="container-site flex flex-col gap-3 py-6 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-site flex flex-col gap-3 py-6 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © E-CONNEX (EI) · SIRET {SITE.siret} ·{" "}
             <a href={SITE.siretCheckUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">

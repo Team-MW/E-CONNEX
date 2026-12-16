@@ -32,15 +32,15 @@ function cityFaqs(city: City): Faq[] {
       : [
           {
             q: `Venez-vous vraiment ${city.prep} ?`,
-            a: `Oui, pour des chantiers préparés : rénovation, tableau, mise aux normes, borne de recharge. Je passe d'abord faire une visite, puis je groupe les travaux sur des journées complètes pour limiter les allers-retours.`,
+            a: `Oui, pour des chantiers préparés : rénovation, tableau, mise aux normes, borne de recharge. Je passe d’abord faire une visite, puis je groupe les travaux sur des journées complètes pour limiter les allers-retours.`,
           },
           {
             q: `Faites-vous du dépannage ${city.prep} ?`,
-            a: `Non. Je ne peux pas venir dans l'heure ${city.prep} : pour une panne urgente, un électricien du coin sera plus rapide. Je garde le dépannage pour Toulouse et le nord de l'agglomération.`,
+            a: `Non. Je ne peux pas venir dans l’heure ${city.prep} : pour une panne urgente, un électricien du coin sera plus rapide. Je garde le dépannage pour Toulouse et le nord de l’agglomération.`,
           },
           {
             q: "Les frais de déplacement sont-ils facturés ?",
-            a: "La visite et le devis sont gratuits. S'il y a des frais de déplacement pour les travaux, ils sont écrits sur le devis, sur une ligne à part.",
+            a: "La visite et le devis sont gratuits. S’il y a des frais de déplacement pour les travaux, ils sont écrits sur le devis, sur une ligne à part.",
           },
         ];
   return city.faq ? [city.faq, ...generic] : generic;
@@ -48,7 +48,7 @@ function cityFaqs(city: City): Faq[] {
 
 function Aside({ city }: { city: City }) {
   const rows: [string, string][] = [
-    ["Dépannage", city.tier === "proche" ? "Oui, aux heures d'ouverture" : "Non, chantiers planifiés uniquement"],
+    ["Dépannage", city.tier === "proche" ? "Oui, aux heures d’ouverture" : "Non, chantiers planifiés uniquement"],
     ["Travaux", "Rénovation, tableau, mise aux normes, bornes, éclairage"],
     ["Devis", "Gratuit, détaillé poste par poste"],
     ["Horaires", "Lun–jeu 8h30–18h30 · ven 8h30–16h"],
@@ -95,7 +95,7 @@ export function CityPage({ city }: { city: City }) {
       <header className="border-b border-line bg-white">
         <div className="container-site grid gap-12 pt-8 pb-14 lg:grid-cols-12 lg:pb-20">
           <div className="lg:col-span-7">
-            <Breadcrumbs crumbs={[{ name: "Zones d'intervention", href: "/zones-intervention/" }, { name: city.name, href: `/${city.slug}/` }]} />
+            <Breadcrumbs crumbs={[{ name: "Zones d’intervention", href: "/zones-intervention/" }, { name: city.name, href: `/${city.slug}/` }]} />
             <p className="mt-12 text-[0.95rem] text-body sm:mt-16">
               {dept.name} ({dept.code}) · {city.postalCode}
             </p>
@@ -170,19 +170,19 @@ export function CityPage({ city }: { city: City }) {
             {proche ? (
               <>
                 <p>
-                  Je suis basé à Gratentour, au nord de Toulouse. {cap(city.prep)}, je peux passer pour une panne aux heures d&apos;ouverture, et
+                  Je suis basé à Gratentour, au nord de Toulouse. {cap(city.prep)}, je peux passer pour une panne aux heures d’ouverture, et
                   venir voir un projet pour le chiffrer dans la semaine.
                 </p>
-                <p>Pour les travaux, c&apos;est moi qui viens, aux dates fixées ensemble.</p>
+                <p>Pour les travaux, c’est moi qui viens, aux dates fixées ensemble.</p>
               </>
             ) : (
               <>
                 <p>
-                  Je commence par une visite : je regarde l&apos;installation, je mesure, je vous pose les bonnes questions. Le devis arrive ensuite,
+                  Je commence par une visite : je regarde l’installation, je mesure, je vous pose les bonnes questions. Le devis arrive ensuite,
                   détaillé poste par poste. Les travaux sont groupés sur des journées complètes, pour avancer sans multiplier les trajets.
                 </p>
                 <p className="text-white">
-                  Pour une panne urgente {city.prep}, un électricien du coin sera plus rapide que moi : je ne peux pas venir dans l&apos;heure.
+                  Pour une panne urgente {city.prep}, un électricien du coin sera plus rapide que moi : je ne peux pas venir dans l’heure.
                 </p>
               </>
             )}
@@ -257,7 +257,7 @@ export function CityPage({ city }: { city: City }) {
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="t-h2">Votre projet {city.prep}</h2>
-            <p className="t-body mt-4">Dites-moi ce qu&apos;il y a à faire {city.prep}, je vous rappelle.</p>
+            <p className="t-body mt-4">Dites-moi ce qu’il y a à faire {city.prep}, je vous rappelle.</p>
             <a href={SITE.phoneHref} className="mt-8 inline-flex items-center gap-2 text-2xl font-bold tabular-nums hover:text-signal-deep">
               {SITE.phone}
               <ArrowRight className="size-5" />

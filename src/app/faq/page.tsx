@@ -8,7 +8,7 @@ import { JsonLd, PageHeader } from "@/components/ui";
 export const metadata: Metadata = pageMeta({
   title: "FAQ électricien : devis, normes, Consuel, bornes | E-CONNEX",
   description:
-    "Réponses d'un électricien de Toulouse : devis, norme NF C 15-100, attestation Consuel, bornes de recharge, zone d'intervention et horaires.",
+    "Réponses d’un électricien de Toulouse : devis, norme NF C 15-100, attestation Consuel, bornes de recharge, zone d’intervention et horaires.",
   path: "/faq/",
 });
 
@@ -19,7 +19,7 @@ export default function FaqPage() {
       <PageHeader
         crumbs={[{ name: "FAQ", href: "/faq/" }]}
         title="Questions fréquentes"
-        intro="Devis, normes, Consuel, bornes, secteur d'intervention. Votre question n'y est pas ? Appelez-moi au 07 60 78 14 16."
+        intro="Devis, normes, Consuel, bornes, secteur d’intervention. Votre question n’y est pas ? Appelez-moi au 07 60 78 14 16."
       />
 
       <section className="py-20 sm:py-28">

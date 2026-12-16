@@ -43,14 +43,14 @@ export const SERVICES: Service[] = [
       "Rénovation électrique complète ou installation neuve à Toulouse : plan pièce par pièce, tableau, circuits, mise en service et Consuel. Devis gratuit.",
     summary: "Recâblage complet ou installation neuve, avec un plan des prises et des points lumineux fait pièce par pièce, avec vous.",
     intro:
-      "Maison neuve, appartement ancien à recâbler, local professionnel ou parties communes : je fais toute l'installation, du tableau jusqu'à la mise en service, avec l'attestation Consuel quand elle est requise.",
+      "Maison neuve, appartement ancien à recâbler, local professionnel ou parties communes : je fais toute l’installation, du tableau jusqu’à la mise en service, avec l’attestation Consuel quand elle est requise.",
     visual: "photo",
     image: "/images/realisations/tableau-electrique-maison-neuve.webp",
     imageAlt: "Tableau électrique de maison neuve, rangées de disjoncteurs étiquetés",
     imageSpec: "Tableau · maison neuve",
     facts: [
       ["Pour", "Maisons, appartements, locaux, parties communes"],
-      ["Norme", "NF C 15-100"],
+      ["Norme", "NF C 15-100"],
       ["Consuel", "Dossier préparé et déposé si requis"],
       ["Devis", "Gratuit, après visite"],
     ],
@@ -77,10 +77,10 @@ export const SERVICES: Service[] = [
         type: "steps",
         heading: "Comment se passe une rénovation complète",
         steps: [
-          { title: "Diagnostic de l'existant", text: "État des câbles, de la terre, du tableau et des protections. Ce qui peut être gardé est gardé." },
-          { title: "Plan et devis détaillé", text: "Circuits, prises, points lumineux, emplacement du tableau et de la GTL. Chaque poste est chiffré ligne par ligne, sans frais d'étude." },
-          { title: "Travaux", text: "Saignées ou goulottes selon le mur, tirage des câbles, tableau avec interrupteurs différentiels 30 mA, liaison à la terre. Chantier protégé et rangé chaque soir." },
-          { title: "Essais et mise en service", text: "Contrôles d'isolement et de continuité, repérage du tableau, explications, puis dépôt de l'attestation Consuel lorsqu'elle est nécessaire." },
+          { title: "Diagnostic de l’existant", text: "État des câbles, de la terre, du tableau et des protections. Ce qui peut être gardé est gardé." },
+          { title: "Plan et devis détaillé", text: "Circuits, prises, points lumineux, emplacement du tableau et de la GTL. Chaque poste est chiffré ligne par ligne, sans frais d’étude." },
+          { title: "Travaux", text: "Saignées ou goulottes selon le mur, tirage des câbles, tableau avec interrupteurs différentiels 30 mA, liaison à la terre. Chantier protégé et rangé chaque soir." },
+          { title: "Essais et mise en service", text: "Contrôles d’isolement et de continuité, repérage du tableau, explications, puis dépôt de l’attestation Consuel lorsqu’elle est nécessaire." },
         ],
       },
       {
@@ -91,57 +91,57 @@ export const SERVICES: Service[] = [
           "des fusibles à broche ou en porcelaine à la place de disjoncteurs ;",
           "des prises sans terre, surtout dans les chambres et le séjour ;",
           "trop peu de circuits, donc des multiprises en cascade et des circuits surchargés ;",
-          "aucun interrupteur différentiel 30 mA, qui protège pourtant les personnes.",
+          "aucun interrupteur différentiel 30 mA, qui protège pourtant les personnes.",
         ],
-        outro: "Ces points augmentent le risque d'électrisation et d'incendie. Une rénovation remet l'installation au niveau de la norme NF C 15-100 actuelle.",
+        outro: "Ces points augmentent le risque d’électrisation et d’incendie. Une rénovation remet l’installation au niveau de la norme NF C 15-100 actuelle.",
       },
       {
         type: "callout",
         heading: "Prévoir les circuits de demain",
-        text: "Une rénovation, c'est le moment de prévoir une ligne pour une future borne de recharge, des prises USB, des volets roulants motorisés ou un éclairage extérieur. Ajouter ces circuits plus tard coûte bien plus cher.",
+        text: "Une rénovation, c’est le moment de prévoir une ligne pour une future borne de recharge, des prises USB, des volets roulants motorisés ou un éclairage extérieur. Ajouter ces circuits plus tard coûte bien plus cher.",
       },
     ],
     faqs: [
-      { q: "Faut-il quitter le logement pendant les travaux ?", a: "Pas forcément. En avançant pièce par pièce, on peut garder une partie du logement alimentée. On en parle dès la visite pour trouver l'organisation la moins contraignante." },
-      { q: "Combien de temps dure une rénovation électrique ?", a: "Ça dépend de la surface, de l'état de l'existant et du type de mur (placo, brique, pierre). La durée est écrite sur le devis, après la visite." },
+      { q: "Faut-il quitter le logement pendant les travaux ?", a: "Pas forcément. En avançant pièce par pièce, on peut garder une partie du logement alimentée. On en parle dès la visite pour trouver l’organisation la moins contraignante." },
+      { q: "Combien de temps dure une rénovation électrique ?", a: "Ça dépend de la surface, de l’état de l’existant et du type de mur (placo, brique, pierre). La durée est écrite sur le devis, après la visite." },
       { q: "Intervenez-vous en copropriété ?", a: "Oui, dans les appartements comme dans les parties communes. Pour les parties communes, je travaille avec le syndic ou le conseil syndical." },
-      { q: "L'attestation Consuel est-elle comprise ?", a: "Quand elle est obligatoire (installation neuve, ou rénovation totale avec mise hors tension par le gestionnaire de réseau), je prépare et je dépose le dossier. Son coût figure sur le devis." },
+      { q: "L’attestation Consuel est-elle comprise ?", a: "Quand elle est obligatoire (installation neuve, ou rénovation totale avec mise hors tension par le gestionnaire de réseau), je prépare et je dépose le dossier. Son coût figure sur le devis." },
     ],
     related: ["tableau-electrique-toulouse", "mise-aux-normes-electrique-toulouse", "attestation-consuel-toulouse"],
     cta: "Un projet de rénovation électrique ? Parlons-en",
   },
   {
     slug: "mise-aux-normes-electrique-toulouse",
-    name: "Mise aux normes NF C 15-100",
+    name: "Mise aux normes NF C 15-100",
     shortName: "Mise aux normes",
     keyword: "mise aux normes électrique",
-    h1: "Mise aux normes électrique NF C 15-100 à Toulouse",
-    metaTitle: "Mise aux normes électrique NF C 15-100 à Toulouse",
+    h1: "Mise aux normes électrique NF C 15-100 à Toulouse",
+    metaTitle: "Mise aux normes électrique NF C 15-100 à Toulouse",
     metaDescription:
-      "Mise en sécurité et mise aux normes NF C 15-100 à Toulouse : terre, différentiels 30 mA, anomalies du diagnostic avant vente ou location. Devis gratuit.",
+      "Mise en sécurité et mise aux normes NF C 15-100 à Toulouse : terre, différentiels 30 mA, anomalies du diagnostic avant vente ou location. Devis gratuit.",
     summary: "Je vous dis ce qui est dangereux et ce qui peut attendre, puis je corrige en commençant par la sécurité.",
     intro:
-      "Vente, location, achat d'un logement ancien ou simple inquiétude : je contrôle votre installation, je vous dis ce qui est dangereux et ce qui peut attendre, puis je corrige les anomalies.",
+      "Vente, location, achat d’un logement ancien ou simple inquiétude : je contrôle votre installation, je vous dis ce qui est dangereux et ce qui peut attendre, puis je corrige les anomalies.",
     visual: "photo",
     image: "/images/realisations/tableau-electrique-gestion-energie.webp",
-    imageAlt: "Tableau électrique avec interrupteurs différentiels 30 mA et module de gestion d'énergie",
-    imageSpec: "Tableau · différentiels 30 mA",
+    imageAlt: "Tableau électrique avec interrupteurs différentiels 30 mA et module de gestion d’énergie",
+    imageSpec: "Tableau · différentiels 30 mA",
     facts: [
       ["Pour", "Vente, location, achat, inquiétude"],
-      ["Priorité", "Sécurité des personnes d'abord"],
+      ["Priorité", "Sécurité des personnes d’abord"],
       ["Devis", "Sécurité et confort séparés"],
-      ["Norme", "NF C 15-100"],
+      ["Norme", "NF C 15-100"],
     ],
     blocks: [
       {
         type: "list",
         heading: "Les signes qui doivent vous alerter",
         items: [
-          "fusibles en porcelaine ou tableau sans interrupteur différentiel 30 mA ;",
+          "fusibles en porcelaine ou tableau sans interrupteur différentiel 30 mA ;",
           "prises sans terre, ou qui chauffent quand un appareil est branché ;",
           "disjoncteur qui saute souvent, multiprises branchées en cascade ;",
           "prises ou interrupteurs trop proches de la douche ou de la baignoire ;",
-          "fils apparents, boîtiers abîmés, odeur de brûlé près d'une prise ou du tableau.",
+          "fils apparents, boîtiers abîmés, odeur de brûlé près d’une prise ou du tableau.",
         ],
       },
       {
@@ -149,9 +149,9 @@ export const SERVICES: Service[] = [
         heading: "Ce que je contrôle",
         cards: [
           { title: "Terre et liaisons", text: "Présence et valeur de la prise de terre, liaison équipotentielle de la salle de bains." },
-          { title: "Protection des personnes", text: "Présence et bon fonctionnement des interrupteurs différentiels 30 mA." },
-          { title: "Calibres et sections", text: "Chaque disjoncteur doit correspondre à la section du câble qu'il protège." },
-          { title: "Pièces d'eau", text: "Respect des volumes de sécurité autour de la douche, de la baignoire et des lavabos." },
+          { title: "Protection des personnes", text: "Présence et bon fonctionnement des interrupteurs différentiels 30 mA." },
+          { title: "Calibres et sections", text: "Chaque disjoncteur doit correspondre à la section du câble qu’il protège." },
+          { title: "Pièces d’eau", text: "Respect des volumes de sécurité autour de la douche, de la baignoire et des lavabos." },
           { title: "Nombre de circuits", text: "Nombre de prises par circuit, circuits spécialisés pour les gros appareils." },
           { title: "Matériel", text: "État des prises, interrupteurs, boîtes de dérivation et conducteurs visibles." },
         ],
@@ -160,24 +160,24 @@ export const SERVICES: Service[] = [
         type: "text",
         heading: "Mise en sécurité ou mise en conformité complète",
         paragraphs: [
-          "Après le diagnostic, le devis sépare deux niveaux. La mise en sécurité regroupe ce qui protège les personnes et évite l'incendie : c'est la priorité. La mise en conformité complète ajoute ce qui améliore le confort et l'usage, et peut être programmée plus tard.",
+          "Après le diagnostic, le devis sépare deux niveaux. La mise en sécurité regroupe ce qui protège les personnes et évite l’incendie : c’est la priorité. La mise en conformité complète ajoute ce qui améliore le confort et l’usage, et peut être programmée plus tard.",
           "Vous choisissez en sachant ce que vous payez et pourquoi.",
         ],
       },
       {
         type: "callout",
         heading: "Vente ou location",
-        text: "Le diagnostic électrique est obligatoire quand l'installation a plus de 15 ans. Si le rapport signale des anomalies, je peux les corriger et vous remettre une facture détaillée des travaux.",
+        text: "Le diagnostic électrique est obligatoire quand l’installation a plus de 15 ans. Si le rapport signale des anomalies, je peux les corriger et vous remettre une facture détaillée des travaux.",
         tone: "info",
       },
     ],
     faqs: [
-      { q: "La mise aux normes est-elle obligatoire ?", a: "Il n'existe pas d'obligation générale de remettre un logement existant aux normes actuelles. En revanche, une installation dangereuse doit être mise en sécurité, et un bailleur doit louer un logement décent, ce qui suppose une installation électrique sans danger." },
-      { q: "Le diagnostic est-il payant ?", a: "La visite et le devis sont gratuits. Le diagnostic immobilier officiel (vente ou location) doit être fait par un diagnostiqueur certifié ; j'interviens ensuite pour corriger les anomalies." },
-      { q: "Faut-il tout refaire ?", a: "Rarement. Souvent, un tableau neuf, une terre correcte et la reprise de quelques circuits suffisent à rendre l'installation sûre." },
+      { q: "La mise aux normes est-elle obligatoire ?", a: "Il n’existe pas d’obligation générale de remettre un logement existant aux normes actuelles. En revanche, une installation dangereuse doit être mise en sécurité, et un bailleur doit louer un logement décent, ce qui suppose une installation électrique sans danger." },
+      { q: "Le diagnostic est-il payant ?", a: "La visite et le devis sont gratuits. Le diagnostic immobilier officiel (vente ou location) doit être fait par un diagnostiqueur certifié ; j’interviens ensuite pour corriger les anomalies." },
+      { q: "Faut-il tout refaire ?", a: "Rarement. Souvent, un tableau neuf, une terre correcte et la reprise de quelques circuits suffisent à rendre l’installation sûre." },
     ],
     related: ["tableau-electrique-toulouse", "renovation-electrique-toulouse", "depannage-electrique-toulouse"],
-    cta: "Un diagnostic plein d'anomalies ? Parlons-en",
+    cta: "Un diagnostic plein d’anomalies ? Parlons-en",
   },
   {
     slug: "tableau-electrique-toulouse",
@@ -187,10 +187,10 @@ export const SERVICES: Service[] = [
     h1: "Remplacement de tableau électrique à Toulouse",
     metaTitle: "Remplacement de tableau électrique à Toulouse | E-CONNEX",
     metaDescription:
-      "Tableau électrique neuf à Toulouse : différentiels 30 mA, un disjoncteur par circuit, repérage écrit sur chaque module. Souvent posé en une journée.",
-    summary: "Tableau neuf, différentiels 30 mA, un disjoncteur par circuit et un repérage écrit sur chaque module.",
+      "Tableau électrique neuf à Toulouse : différentiels 30 mA, un disjoncteur par circuit, repérage écrit sur chaque module. Souvent posé en une journée.",
+    summary: "Tableau neuf, différentiels 30 mA, un disjoncteur par circuit et un repérage écrit sur chaque module.",
     intro:
-      "Tout part du tableau : c'est là que chaque circuit est protégé. Un tableau vétuste, plein ou qui disjoncte sans arrêt, je le remplace par un tableau dimensionné avec de la place pour vos projets.",
+      "Tout part du tableau : c’est là que chaque circuit est protégé. Un tableau vétuste, plein ou qui disjoncte sans arrêt, je le remplace par un tableau dimensionné avec de la place pour vos projets.",
     visual: "photo",
     image: "/images/realisations/tableau-electrique-repere.webp",
     imageAlt: "Tableau électrique Legrand dont chaque disjoncteur est étiqueté par pièce",
@@ -207,7 +207,7 @@ export const SERVICES: Service[] = [
         heading: "Quand faut-il remplacer son tableau",
         items: [
           "il contient encore des fusibles à cartouche ou en porcelaine ;",
-          "il n'y a pas d'interrupteur différentiel 30 mA ;",
+          "il n’y a pas d’interrupteur différentiel 30 mA ;",
           "le disjoncteur saute dès que plusieurs appareils fonctionnent ;",
           "le tableau chauffe, grésille ou sent le brûlé ;",
           "vous ajoutez une cuisine, une pompe à chaleur, une climatisation ou une borne de recharge.",
@@ -217,8 +217,8 @@ export const SERVICES: Service[] = [
         type: "steps",
         heading: "Comment se passe le remplacement",
         steps: [
-          { title: "Diagnostic", text: "Je repère chaque circuit et je contrôle la terre et les câbles d'arrivée." },
-          { title: "Pose du tableau neuf", text: "Coffret dimensionné avec des emplacements libres, interrupteurs différentiels 30 mA, un disjoncteur par circuit, parafoudre selon la situation." },
+          { title: "Diagnostic", text: "Je repère chaque circuit et je contrôle la terre et les câbles d’arrivée." },
+          { title: "Pose du tableau neuf", text: "Coffret dimensionné avec des emplacements libres, interrupteurs différentiels 30 mA, un disjoncteur par circuit, parafoudre selon la situation." },
           { title: "Repérage et explications", text: "Chaque disjoncteur est étiqueté (cuisine, chambres, chauffe-eau…). Je vous montre comment couper un circuit et réarmer après un déclenchement." },
         ],
       },
@@ -230,8 +230,8 @@ export const SERVICES: Service[] = [
       },
     ],
     faqs: [
-      { q: "Combien de temps dure le remplacement d'un tableau ?", a: "Pour un logement standard, en général dans la journée. La coupure de courant est limitée au temps des travaux sur le tableau." },
-      { q: "Mon disjoncteur saute souvent : faut-il changer le tableau ?", a: "Pas toujours. Ça peut venir d'un appareil défectueux ou d'un circuit surchargé. Je cherche la cause avant de proposer un remplacement." },
+      { q: "Combien de temps dure le remplacement d’un tableau ?", a: "Pour un logement standard, en général dans la journée. La coupure de courant est limitée au temps des travaux sur le tableau." },
+      { q: "Mon disjoncteur saute souvent : faut-il changer le tableau ?", a: "Pas toujours. Ça peut venir d’un appareil défectueux ou d’un circuit surchargé. Je cherche la cause avant de proposer un remplacement." },
       { q: "Le nouveau tableau est-il garanti ?", a: "Oui. Le matériel a la garantie du fabricant et mes travaux sont couverts par mon assurance décennale." },
     ],
     related: ["mise-aux-normes-electrique-toulouse", "depannage-electrique-toulouse", "borne-recharge-toulouse"],
@@ -242,19 +242,19 @@ export const SERVICES: Service[] = [
     name: "Dépannage électrique",
     shortName: "Dépannage",
     keyword: "dépannage électrique",
-    h1: "Dépannage électrique à Toulouse et au nord de l'agglomération",
+    h1: "Dépannage électrique à Toulouse et au nord de l’agglomération",
     metaTitle: "Dépannage électrique à Toulouse : panne, disjoncteur",
     metaDescription:
-      "Disjoncteur qui saute, plus de courant, prise morte : dépannage électrique à Toulouse et au nord de l'agglomération. Prix du déplacement annoncé avant.",
+      "Disjoncteur qui saute, plus de courant, prise morte : dépannage électrique à Toulouse et au nord de l’agglomération. Prix du déplacement annoncé avant.",
     summary: "Disjoncteur qui saute, pièce sans courant, prise morte : je cherche la cause avant de réparer.",
     intro:
-      "Avant de réparer, je cherche pourquoi ça a sauté : défaut d'isolement, humidité, appareil défectueux, circuit surchargé. La réparation tient, et je vous explique ce qui s'est passé.",
+      "Avant de réparer, je cherche pourquoi ça a sauté : défaut d’isolement, humidité, appareil défectueux, circuit surchargé. La réparation tient, et je vous explique ce qui s’est passé.",
     visual: "fiche",
     facts: [
-      ["Secteur", "Toulouse et nord de l'agglomération"],
+      ["Secteur", "Toulouse et nord de l’agglomération"],
       ["Horaires", "Lun–jeu 8h30–18h30 · ven 8h30–16h"],
       ["Prix", "Déplacement annoncé avant de venir"],
-      ["Installations", "Toutes, même posées par d'autres"],
+      ["Installations", "Toutes, même posées par d’autres"],
     ],
     blocks: [
       {
@@ -272,24 +272,24 @@ export const SERVICES: Service[] = [
         type: "steps",
         heading: "Comment je dépanne",
         steps: [
-          { title: "Au téléphone", text: "Quelques questions permettent souvent de savoir quel circuit est en cause et si c'est urgent." },
-          { title: "Trouver la cause", text: "Mesures d'isolement, contrôle des connexions et des protections : je ne me contente pas de réarmer." },
-          { title: "Réparer", text: "Réparation propre et explication de ce qui s'est passé. Si d'autres travaux sont utiles, ils sont proposés à part, sur un devis séparé." },
+          { title: "Au téléphone", text: "Quelques questions permettent souvent de savoir quel circuit est en cause et si c’est urgent." },
+          { title: "Trouver la cause", text: "Mesures d’isolement, contrôle des connexions et des protections : je ne me contente pas de réarmer." },
+          { title: "Réparer", text: "Réparation propre et explication de ce qui s’est passé. Si d’autres travaux sont utiles, ils sont proposés à part, sur un devis séparé." },
         ],
       },
       {
         type: "text",
         heading: "Horaires et secteur",
         paragraphs: [
-          "Je dépanne du lundi au jeudi de 8h30 à 18h30 et le vendredi de 8h30 à 16h00, à Toulouse et dans le nord de l'agglomération (Gratentour, Castelginest, Saint-Alban, Bruguières, Fenouillet, Aucamville…).",
-          "Je ne fais pas d'astreinte la nuit ni le week-end.",
+          "Je dépanne du lundi au jeudi de 8h30 à 18h30 et le vendredi de 8h30 à 16h00, à Toulouse et dans le nord de l’agglomération (Gratentour, Castelginest, Saint-Alban, Bruguières, Fenouillet, Aucamville…).",
+          "Je ne fais pas d’astreinte la nuit ni le week-end.",
         ],
       },
     ],
     faqs: [
       { q: "Intervenez-vous le week-end ?", a: "Non. Je dépanne du lundi au vendredi aux horaires indiqués. En cas de danger en dehors de ces horaires, coupez le disjoncteur général et appelez les secours si nécessaire." },
-      { q: "Le prix est-il annoncé à l'avance ?", a: "Oui. Le prix du déplacement et du diagnostic vous est donné au téléphone, avant de venir. Si une réparation plus importante est nécessaire, vous recevez un devis avant tout travaux." },
-      { q: "Dépannez-vous des installations que vous n'avez pas posées ?", a: "Oui, j'interviens sur toutes les installations, quelle que soit l'entreprise qui les a faites." },
+      { q: "Le prix est-il annoncé à l’avance ?", a: "Oui. Le prix du déplacement et du diagnostic vous est donné au téléphone, avant de venir. Si une réparation plus importante est nécessaire, vous recevez un devis avant tout travaux." },
+      { q: "Dépannez-vous des installations que vous n’avez pas posées ?", a: "Oui, j’interviens sur toutes les installations, quelle que soit l’entreprise qui les a faites." },
     ],
     related: ["tableau-electrique-toulouse", "mise-aux-normes-electrique-toulouse", "renovation-electrique-toulouse"],
     cta: "Un disjoncteur qui saute ? Appelez-moi",
@@ -302,15 +302,15 @@ export const SERVICES: Service[] = [
     h1: "Installation de borne de recharge pour véhicule électrique à Toulouse",
     metaTitle: "Borne de recharge à Toulouse : pose de wallbox | E-CONNEX",
     metaDescription:
-      "Pose de borne de recharge à Toulouse en maison, copropriété ou entreprise : étude de l'abonnement et du tableau, ligne dédiée, réglage heures creuses.",
-    summary: "Étude de l'abonnement et du tableau, ligne dédiée, pose de la borne et réglage en heures creuses.",
+      "Pose de borne de recharge à Toulouse en maison, copropriété ou entreprise : étude de l’abonnement et du tableau, ligne dédiée, réglage heures creuses.",
+    summary: "Étude de l’abonnement et du tableau, ligne dédiée, pose de la borne et réglage en heures creuses.",
     intro:
-      "La borne doit recharger la voiture la nuit sans faire sauter le compteur. Je commence donc par l'abonnement et le tableau, puis je dimensionne la ligne et on choisit la borne ensemble.",
+      "La borne doit recharger la voiture la nuit sans faire sauter le compteur. Je commence donc par l’abonnement et le tableau, puis je dimensionne la ligne et on choisit la borne ensemble.",
     visual: "borne",
     facts: [
       ["Pour", "Maison, copropriété, entreprise"],
-      ["Puissance", "Souvent 7,4 kW en monophasé"],
-      ["Abonnement", "Délestage pour éviter d'en changer"],
+      ["Puissance", "Souvent 7,4 kW en monophasé"],
+      ["Abonnement", "Délestage pour éviter d’en changer"],
       ["Copropriété", "Dossier technique pour le syndic"],
     ],
     blocks: [
@@ -318,7 +318,7 @@ export const SERVICES: Service[] = [
         type: "text",
         heading: "Pourquoi pas une simple prise",
         paragraphs: [
-          "Une prise domestique n'est pas faite pour délivrer une forte puissance pendant des heures, toutes les nuits. La recharge est lente et la prise peut chauffer. Une borne sur une ligne dédiée recharge plusieurs fois plus vite et protège votre installation.",
+          "Une prise domestique n’est pas faite pour délivrer une forte puissance pendant des heures, toutes les nuits. La recharge est lente et la prise peut chauffer. Une borne sur une ligne dédiée recharge plusieurs fois plus vite et protège votre installation.",
         ],
       },
       {
@@ -326,7 +326,7 @@ export const SERVICES: Service[] = [
         heading: "Pour qui",
         cards: [
           { title: "Maison individuelle", text: "Borne dans le garage, sous un carport ou dehors, au plus près de la place de stationnement." },
-          { title: "Copropriété", text: "Borne individuelle sur votre place, ou étude d'une installation collective pour tout le parking." },
+          { title: "Copropriété", text: "Borne individuelle sur votre place, ou étude d’une installation collective pour tout le parking." },
           { title: "Entreprise", text: "Recharge de la flotte, des véhicules des salariés ou des clients, avec gestion de la puissance." },
         ],
       },
@@ -334,8 +334,8 @@ export const SERVICES: Service[] = [
         type: "steps",
         heading: "Une installation en trois étapes",
         steps: [
-          { title: "Étude", text: "Puissance de l'abonnement, place libre au tableau, distance jusqu'au point de charge, type de véhicule. On choisit monophasé ou triphasé." },
-          { title: "Ligne dédiée et protections", text: "Câble dimensionné, protections adaptées, mise à niveau du tableau s'il est ancien ou plein." },
+          { title: "Étude", text: "Puissance de l’abonnement, place libre au tableau, distance jusqu’au point de charge, type de véhicule. On choisit monophasé ou triphasé." },
+          { title: "Ligne dédiée et protections", text: "Câble dimensionné, protections adaptées, mise à niveau du tableau s’il est ancien ou plein." },
           { title: "Pose et mise en service", text: "Fixation, raccordement, essais avec votre véhicule. Je vous montre comment programmer la charge, par exemple en heures creuses." },
         ],
       },
@@ -343,19 +343,19 @@ export const SERVICES: Service[] = [
         type: "text",
         heading: "Copropriété : le droit à la prise",
         paragraphs: [
-          "En copropriété, un copropriétaire ou un locataire peut faire installer une borne sur sa place de stationnement. Le syndic doit être informé avant et ne peut s'y opposer que pour un motif sérieux et légitime. Je vous aide à préparer le dossier technique à lui transmettre.",
+          "En copropriété, un copropriétaire ou un locataire peut faire installer une borne sur sa place de stationnement. Le syndic doit être informé avant et ne peut s’y opposer que pour un motif sérieux et légitime. Je vous aide à préparer le dossier technique à lui transmettre.",
         ],
       },
       {
         type: "callout",
         heading: "Aides financières",
-        text: "Selon la période, le type de logement et votre situation, des aides peuvent exister pour l'installation d'une borne. Elles changent souvent : je vous fournis les documents nécessaires pour faire vos demandes.",
+        text: "Selon la période, le type de logement et votre situation, des aides peuvent exister pour l’installation d’une borne. Elles changent souvent : je vous fournis les documents nécessaires pour faire vos demandes.",
         tone: "info",
       },
     ],
     faqs: [
-      { q: "Quelle puissance de borne choisir ?", a: "Pour la plupart des maisons, une borne de 7,4 kW en monophasé suffit pour recharger pendant la nuit. Je vérifie que votre abonnement et votre tableau le permettent." },
-      { q: "Faut-il augmenter son abonnement ?", a: "Pas toujours. Un délesteur ou une charge programmée en heures creuses permet souvent de garder l'abonnement actuel." },
+      { q: "Quelle puissance de borne choisir ?", a: "Pour la plupart des maisons, une borne de 7,4 kW en monophasé suffit pour recharger pendant la nuit. Je vérifie que votre abonnement et votre tableau le permettent." },
+      { q: "Faut-il augmenter son abonnement ?", a: "Pas toujours. Un délesteur ou une charge programmée en heures creuses permet souvent de garder l’abonnement actuel." },
       { q: "Installez-vous des bornes pour les entreprises ?", a: "Oui : parkings de salariés, places clients et flottes de véhicules, avec gestion de la puissance disponible." },
     ],
     related: ["tableau-electrique-toulouse", "renovation-electrique-toulouse", "domotique-toulouse"],
@@ -386,11 +386,11 @@ export const SERVICES: Service[] = [
     blocks: [
       {
         type: "cards",
-        heading: "Ce que j'installe",
+        heading: "Ce que j’installe",
         cards: [
-          { title: "Spots encastrés", text: "Plafonds, couloirs, cuisines : une implantation régulière, sans zone d'ombre." },
+          { title: "Spots encastrés", text: "Plafonds, couloirs, cuisines : une implantation régulière, sans zone d’ombre." },
           { title: "Profilés et rubans LED", text: "Lignes de lumière encastrées dans le placo, éclairage indirect, niches et étagères." },
-          { title: "Éclairage extérieur", text: "Spots en sous-face de toit, appliques, balisage d'allée, détecteurs de présence." },
+          { title: "Éclairage extérieur", text: "Spots en sous-face de toit, appliques, balisage d’allée, détecteurs de présence." },
           { title: "Prises et commandes", text: "Prises en plus, prises USB, va-et-vient, variateurs, interrupteurs connectés." },
         ],
       },
@@ -398,7 +398,7 @@ export const SERVICES: Service[] = [
         type: "text",
         heading: "Pour les commerces",
         paragraphs: [
-          "En boutique, on éclaire d'abord les produits : ambiance, accentuation, étagères, avec des circuits séparés pour piloter chaque zone. Les travaux peuvent se faire hors des horaires d'ouverture quand c'est nécessaire.",
+          "En boutique, on éclaire d’abord les produits : ambiance, accentuation, étagères, avec des circuits séparés pour piloter chaque zone. Les travaux peuvent se faire hors des horaires d’ouverture quand c’est nécessaire.",
         ],
       },
       {
@@ -409,10 +409,10 @@ export const SERVICES: Service[] = [
     ],
     faqs: [
       { q: "Peut-on ajouter des spots sans refaire tout le plafond ?", a: "Dans un plafond en plaques de plâtre, oui, la plupart du temps. Dans une dalle béton, il faut souvent passer par un faux plafond. Je regarde la solution la plus propre pendant la visite." },
-      { q: "Quelle température de couleur choisir ?", a: "Un blanc chaud (2700 à 3000 K) pour les pièces de vie et les chambres, un blanc neutre (3500 à 4000 K) pour la cuisine, la salle de bains ou un atelier. Je vous conseille selon l'usage." },
+      { q: "Quelle température de couleur choisir ?", a: "Un blanc chaud (2700 à 3000 K) pour les pièces de vie et les chambres, un blanc neutre (3500 à 4000 K) pour la cuisine, la salle de bains ou un atelier. Je vous conseille selon l’usage." },
     ],
     related: ["renovation-electrique-toulouse", "domotique-toulouse", "tableau-electrique-toulouse"],
-    cta: "Un projet d'éclairage ? Parlons-en",
+    cta: "Un projet d’éclairage ? Parlons-en",
   },
   {
     slug: "domotique-toulouse",
@@ -422,10 +422,10 @@ export const SERVICES: Service[] = [
     h1: "Domotique à Toulouse : éclairage, chauffage et volets pilotés",
     metaTitle: "Domotique à Toulouse : volets, éclairage, chauffage",
     metaDescription:
-      "Domotique à Toulouse : volets, éclairage et chauffage pilotés, gestion d'énergie. Des systèmes qui marchent encore avec les interrupteurs. Devis gratuit.",
-    summary: "Volets, éclairage et chauffage pilotés, avec des systèmes qui marchent encore si la box ou l'appli lâche.",
+      "Domotique à Toulouse : volets, éclairage et chauffage pilotés, gestion d’énergie. Des systèmes qui marchent encore avec les interrupteurs. Devis gratuit.",
+    summary: "Volets, éclairage et chauffage pilotés, avec des systèmes qui marchent encore si la box ou l’appli lâche.",
     intro:
-      "Je pose des systèmes qui continuent de marcher avec les interrupteurs si la box ou l'appli lâche. Le pilotage à distance est un plus, pas une condition.",
+      "Je pose des systèmes qui continuent de marcher avec les interrupteurs si la box ou l’appli lâche. Le pilotage à distance est un plus, pas une condition.",
     visual: "fiche",
     facts: [
       ["Volets", "Centralisation, programmation"],
@@ -436,25 +436,25 @@ export const SERVICES: Service[] = [
     blocks: [
       {
         type: "cards",
-        heading: "Ce que l'on peut automatiser",
+        heading: "Ce que l’on peut automatiser",
         cards: [
-          { title: "Volets roulants", text: "Centralisation, ouverture programmée, fermeture générale d'un seul geste." },
+          { title: "Volets roulants", text: "Centralisation, ouverture programmée, fermeture générale d’un seul geste." },
           { title: "Éclairage", text: "Scénarios, variation, détecteurs de présence, extinction générale en sortant." },
           { title: "Chauffage", text: "Programmation par zone, pilotage à distance des radiateurs ou du plancher chauffant." },
-          { title: "Gestion d'énergie", text: "Délestage, suivi des consommations, charge du véhicule en heures creuses." },
+          { title: "Gestion d’énergie", text: "Délestage, suivi des consommations, charge du véhicule en heures creuses." },
         ],
       },
       {
         type: "text",
         heading: "Neuf ou existant",
         paragraphs: [
-          "En construction ou en rénovation complète, on prévoit le câblage dès le départ. Dans un logement existant, des modules sans fil permettent d'ajouter des fonctions sans saignées. Je vous conseille selon votre installation et votre budget.",
+          "En construction ou en rénovation complète, on prévoit le câblage dès le départ. Dans un logement existant, des modules sans fil permettent d’ajouter des fonctions sans saignées. Je vous conseille selon votre installation et votre budget.",
         ],
       },
     ],
     faqs: [
       { q: "Que se passe-t-il si internet est coupé ?", a: "Les systèmes que je pose gardent un fonctionnement local : les interrupteurs et les programmations continuent de marcher. Seul le pilotage à distance est indisponible." },
-      { q: "Peut-on commencer petit ?", a: "Oui. Beaucoup de gens commencent par les volets ou le chauffage, puis complètent plus tard. Je choisis un système qui permet d'évoluer." },
+      { q: "Peut-on commencer petit ?", a: "Oui. Beaucoup de gens commencent par les volets ou le chauffage, puis complètent plus tard. Je choisis un système qui permet d’évoluer." },
     ],
     related: ["eclairage-led-toulouse", "borne-recharge-toulouse", "renovation-electrique-toulouse"],
     cta: "Un projet de domotique ? Parlons-en",
@@ -467,16 +467,16 @@ export const SERVICES: Service[] = [
     h1: "Installation et raccordement de VMC à Toulouse",
     metaTitle: "Installation et remplacement de VMC à Toulouse | E-CONNEX",
     metaDescription:
-      "Pose, remplacement et raccordement de VMC simple flux et hygroréglable à Toulouse : caisson, bouches d'extraction, circuit dédié. Devis gratuit.",
+      "Pose, remplacement et raccordement de VMC simple flux et hygroréglable à Toulouse : caisson, bouches d’extraction, circuit dédié. Devis gratuit.",
     summary: "Pose, remplacement et raccordement de VMC simple flux et hygroréglable, sur circuit dédié.",
     intro:
-      "Une VMC qui tourne bien, c'est moins de buée sur les fenêtres et moins de taches noires au plafond de la salle de bains. Je pose ou je remplace la vôtre et je la raccorde sur un circuit protégé.",
+      "Une VMC qui tourne bien, c’est moins de buée sur les fenêtres et moins de taches noires au plafond de la salle de bains. Je pose ou je remplace la vôtre et je la raccorde sur un circuit protégé.",
     visual: "fiche",
     facts: [
       ["Types", "Simple flux, hygroréglable"],
       ["Circuit", "Dédié, sans interrupteur"],
       ["Travaux", "Pose ou remplacement de caisson"],
-      ["Accès", "Prévu pour l'entretien"],
+      ["Accès", "Prévu pour l’entretien"],
     ],
     blocks: [
       {
@@ -484,22 +484,22 @@ export const SERVICES: Service[] = [
         heading: "Quand intervenir",
         items: [
           "buée qui reste sur les fenêtres, traces de moisissure dans la salle de bains ;",
-          "caisson bruyant ou à l'arrêt ;",
+          "caisson bruyant ou à l’arrêt ;",
           "rénovation de salle de bains ou de cuisine ;",
-          "construction neuve ou création d'une pièce d'eau.",
+          "construction neuve ou création d’une pièce d’eau.",
         ],
       },
       {
         type: "text",
-        heading: "Ce que comprend l'installation",
+        heading: "Ce que comprend l’installation",
         paragraphs: [
-          "Pose du caisson dans les combles ou un faux plafond, gaines vers les pièces humides, bouches d'extraction adaptées, entrées d'air dans les pièces sèches, puis raccordement sur un circuit dédié au tableau, avec un accès pour l'entretien.",
+          "Pose du caisson dans les combles ou un faux plafond, gaines vers les pièces humides, bouches d’extraction adaptées, entrées d’air dans les pièces sèches, puis raccordement sur un circuit dédié au tableau, avec un accès pour l’entretien.",
         ],
       },
     ],
     faqs: [
-      { q: "Simple flux ou hygroréglable ?", a: "La VMC hygroréglable adapte le débit à l'humidité et fait perdre moins de chaleur. C'est le choix le plus courant en rénovation. Je vous conseille selon le logement." },
-      { q: "Peut-on arrêter la VMC ?", a: "Non, une VMC doit tourner en continu. C'est pour ça qu'elle est raccordée sur un circuit dédié, sans interrupteur." },
+      { q: "Simple flux ou hygroréglable ?", a: "La VMC hygroréglable adapte le débit à l’humidité et fait perdre moins de chaleur. C’est le choix le plus courant en rénovation. Je vous conseille selon le logement." },
+      { q: "Peut-on arrêter la VMC ?", a: "Non, une VMC doit tourner en continu. C’est pour ça qu’elle est raccordée sur un circuit dédié, sans interrupteur." },
     ],
     related: ["renovation-electrique-toulouse", "mise-aux-normes-electrique-toulouse", "domotique-toulouse"],
     cta: "Une VMC à poser ou remplacer ? Parlons-en",
@@ -512,10 +512,10 @@ export const SERVICES: Service[] = [
     h1: "Attestation Consuel à Toulouse : préparation et dépôt du dossier",
     metaTitle: "Attestation Consuel à Toulouse : dossier et mise en service",
     metaDescription:
-      "Attestation Consuel à Toulouse pour une installation neuve ou rénovée : je prépare le dossier, je le dépose et je suis la visite jusqu'à la mise en service.",
+      "Attestation Consuel à Toulouse pour une installation neuve ou rénovée : je prépare le dossier, je le dépose et je suis la visite jusqu’à la mise en service.",
     summary: "Pour une installation neuve ou entièrement rénovée, je prépare le dossier Consuel, je le dépose et je le suis.",
     intro:
-      "L'attestation de conformité visée par le Consuel est nécessaire pour obtenir la mise en service d'une installation neuve ou entièrement rénovée. Je m'en occupe du dossier jusqu'au visa.",
+      "L’attestation de conformité visée par le Consuel est nécessaire pour obtenir la mise en service d’une installation neuve ou entièrement rénovée. Je m’en occupe du dossier jusqu’au visa.",
     visual: "photo",
     image: "/images/realisations/facade-eclairage-nuit.webp",
     imageAlt: "Façade de maison neuve éclairée de nuit, côté garage",
@@ -529,9 +529,9 @@ export const SERVICES: Service[] = [
     blocks: [
       {
         type: "text",
-        heading: "Qu'est-ce que le Consuel",
+        heading: "Qu’est-ce que le Consuel",
         paragraphs: [
-          "Le Consuel (Comité national pour la sécurité des usagers de l'électricité) vise les attestations de conformité des installations électriques. Sans cette attestation, le gestionnaire de réseau ne met pas en service une installation neuve.",
+          "Le Consuel (Comité national pour la sécurité des usagers de l’électricité) vise les attestations de conformité des installations électriques. Sans cette attestation, le gestionnaire de réseau ne met pas en service une installation neuve.",
         ],
       },
       {
@@ -539,7 +539,7 @@ export const SERVICES: Service[] = [
         heading: "Quand est-elle obligatoire",
         items: [
           "construction neuve (maison, local, bâtiment) ;",
-          "rénovation totale d'une installation ayant nécessité une mise hors tension par le gestionnaire de réseau ;",
+          "rénovation totale d’une installation ayant nécessité une mise hors tension par le gestionnaire de réseau ;",
           "certaines installations de production, comme le photovoltaïque raccordé au réseau.",
         ],
       },
@@ -547,14 +547,14 @@ export const SERVICES: Service[] = [
         type: "steps",
         heading: "Ce que je prends en charge",
         steps: [
-          { title: "Dossier technique", text: "Schémas, liste des circuits et des protections, choix du bon formulaire d'attestation." },
-          { title: "Dépôt et visite", text: "Dépôt de l'attestation et présence lors de la visite de contrôle si le Consuel en programme une." },
+          { title: "Dossier technique", text: "Schémas, liste des circuits et des protections, choix du bon formulaire d’attestation." },
+          { title: "Dépôt et visite", text: "Dépôt de l’attestation et présence lors de la visite de contrôle si le Consuel en programme une." },
           { title: "Levée des réserves", text: "Si le contrôleur relève un point, je le corrige rapidement pour obtenir le visa." },
         ],
       },
     ],
     faqs: [
-      { q: "Combien de temps faut-il pour obtenir le Consuel ?", a: "Ça dépend de la charge du Consuel et d'une éventuelle visite. Je dépose le dossier dès la fin des travaux pour ne pas retarder la mise en service." },
+      { q: "Combien de temps faut-il pour obtenir le Consuel ?", a: "Ça dépend de la charge du Consuel et d’une éventuelle visite. Je dépose le dossier dès la fin des travaux pour ne pas retarder la mise en service." },
       { q: "Le Consuel est-il nécessaire pour un simple changement de tableau ?", a: "Non, pas dans la plupart des cas. Il est requis pour les installations neuves et les rénovations totales avec mise hors tension par le gestionnaire de réseau." },
     ],
     related: ["renovation-electrique-toulouse", "tableau-electrique-toulouse", "mise-aux-normes-electrique-toulouse"],

@@ -59,7 +59,7 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
     <>
       <JsonLd data={breadcrumbSchema(all)} />
-      <nav aria-label="Fil d'Ariane" className="text-[0.85rem] text-muted">
+      <nav aria-label="Fil d’Ariane" className="text-[0.85rem] text-muted">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
           {all.map((c, i) => (
             <li key={c.href} className="flex items-center gap-2">

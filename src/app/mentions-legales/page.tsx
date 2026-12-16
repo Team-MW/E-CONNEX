@@ -39,12 +39,12 @@ export default function LegalPage() {
 
           <h2>Propriété intellectuelle</h2>
           <p>
-            L&apos;ensemble des textes, photographies, logos et éléments graphiques de ce site sont la propriété d&apos;{SITE.name}. Toute reproduction, totale ou partielle, sans autorisation écrite préalable est interdite.
+            L’ensemble des textes, photographies, logos et éléments graphiques de ce site sont la propriété d’{SITE.name}. Toute reproduction, totale ou partielle, sans autorisation écrite préalable est interdite.
           </p>
 
           <h2 id="confidentialite" className="scroll-mt-28">Confidentialité et données personnelles</h2>
           <h3>Responsable du traitement</h3>
-          <p>{SITE.name}, joignable à l&apos;adresse {SITE.email}.</p>
+          <p>{SITE.name}, joignable à l’adresse {SITE.email}.</p>
           <h3>Données collectées</h3>
           <p>
             Uniquement les informations que vous saisissez dans le formulaire de demande de devis : nom, téléphone, et si vous les renseignez, e-mail, commune, type de besoin et message.
@@ -54,19 +54,19 @@ export default function LegalPage() {
           <h3>Base légale</h3>
           <p>Mesures précontractuelles prises à votre demande (article 6.1.b du RGPD) : sans ces informations, je ne peux pas vous rappeler ni établir le devis.</p>
           <h3>Destinataires</h3>
-          <p>{SITE.name} et ses prestataires techniques (hébergement du site, service d&apos;envoi d&apos;e-mails), dans la stricte limite de leurs missions.</p>
+          <p>{SITE.name} et ses prestataires techniques (hébergement du site, service d’envoi d’e-mails), dans la stricte limite de leurs missions.</p>
           <h3>Durée de conservation</h3>
           <p>
-            Trois ans après le dernier échange si aucun devis n&apos;est signé. En cas de travaux, les documents commerciaux sont conservés pendant la durée légale.
+            Trois ans après le dernier échange si aucun devis n’est signé. En cas de travaux, les documents commerciaux sont conservés pendant la durée légale.
           </p>
           <h3>Vos droits</h3>
           <p>
-            Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement, d&apos;opposition et de limitation du traitement de vos données. Pour l&apos;exercer, écrivez à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Vous pouvez également adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).
+            Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition et de limitation du traitement de vos données. Pour l’exercer, écrivez à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Vous pouvez également adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).
           </p>
 
           <h2>Cookies</h2>
           <p>
-            Ce site n&apos;utilise ni cookie publicitaire ni outil de mesure d&apos;audience. Les polices de caractères sont hébergées sur le site lui-même : aucune donnée n&apos;est transmise à un service tiers lors de votre visite.
+            Ce site n’utilise ni cookie publicitaire ni outil de mesure d’audience. Les polices de caractères sont hébergées sur le site lui-même : aucune donnée n’est transmise à un service tiers lors de votre visite.
           </p>
         </article>
       </div>

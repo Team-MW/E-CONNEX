@@ -59,6 +59,7 @@ export function PhotoRows({ groups }: { groups: Group[] }) {
                           fill
                           sizes="(min-width: 1024px) 40vw, 50vw"
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                          {...(p.blur ? { placeholder: "blur" as const, blurDataURL: p.blur } : {})}
                         />
                       </div>
                     </button>

@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { NAV, SITE } from "@/lib/site";
+import { currentSection, type NavSections } from "@/lib/nav-current";
 import { PhoneIcon } from "./ui";
 
 /**
  * Menu mobile. Le panneau est rendu dans <body> (portail) : le header a un backdrop-filter,
  * qui ferait sinon du header le repère des éléments en position fixe.
  */
-export function MobileMenu() {
+export function MobileMenu({ sections }: { sections: NavSections }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const button = useRef<HTMLButtonElement>(null);
@@ -84,7 +85,7 @@ export function MobileMenu() {
             <nav aria-label="Navigation mobile" className="container-site flex-1 py-4">
               <ul className="divide-y divide-line">
                 {links.map((item) => {
-                  const current = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+                  const current = currentSection(pathname, sections) === item.href;
                   return (
                     <li key={item.href}>
                       <Link

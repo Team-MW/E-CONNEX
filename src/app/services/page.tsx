@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
+import { blurProps } from "@/content/blur";
 import Link from "next/link";
 import { SERVICES } from "@/content/services";
 import { CtaBand, MethodRail } from "@/components/sections";
@@ -8,7 +9,7 @@ import { ArrowRight, PageHeader } from "@/components/ui";
 import { SchemaBorne } from "@/components/SchemaBorne";
 
 export const metadata: Metadata = pageMeta({
-  title: "Services d'électricité générale à Toulouse | E-CONNEX",
+  title: "Services d’électricité générale à Toulouse | E-CONNEX",
   description:
     "Mes 9 types de travaux à Toulouse : rénovation, mise aux normes, tableau, dépannage, borne de recharge, éclairage LED, domotique, VMC et Consuel.",
   path: "/services/",
@@ -30,7 +31,7 @@ export default function ServicesPage() {
               <Link href={`/${s.slug}/`} className="group flex h-full flex-col">
                 <div className="relative aspect-[4/3] overflow-hidden border border-line bg-white">
                   {s.image ? (
-                    <Image src={s.image} alt={s.imageAlt ?? ""} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                    <Image src={s.image} alt={s.imageAlt ?? ""} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" {...blurProps(s.image)} />
                   ) : s.visual === "borne" ? (
                     <div className="grid h-full place-items-center bg-paper p-6">
                       <SchemaBorne className="w-full text-ink" />

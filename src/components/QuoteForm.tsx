@@ -21,7 +21,7 @@ export function QuoteForm({ defaultType, defaultCity }: { defaultType?: string; 
       <div role="status" className="border-l-[3px] border-ok bg-white py-2 pl-6">
         <p className="t-h3">Demande reçue</p>
         <p className="t-body mt-3">
-          Je vous rappelle aux heures d&apos;ouverture. Si c&apos;est urgent, appelez le{" "}
+          Je vous rappelle aux heures d’ouverture. Si c’est urgent, appelez le{" "}
           <a href={SITE.phoneHref} className="link-underline whitespace-nowrap font-semibold text-ink">
             {SITE.phone}
           </a>
@@ -67,7 +67,7 @@ export function QuoteForm({ defaultType, defaultCity }: { defaultType?: string; 
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="message" className="text-sm font-semibold">
-          Ce qu&apos;il y a à faire <span className="font-normal text-subtle">(facultatif)</span>
+          Ce qu’il y a à faire <span className="font-normal text-subtle">(facultatif)</span>
         </label>
         <textarea
           id="message"
