@@ -1,0 +1,116 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { GUIDES, getGuide } from "@/content/guides";
+import { getService } from "@/content/services";
+import { absoluteUrl, SITE } from "@/lib/site";
+import { BUSINESS_ID } from "@/lib/schema";
+import { CtaBand } from "@/components/sections";
+import { ArrowRight, Breadcrumbs, Eyebrow, JsonLd } from "@/components/ui";
+import { formatDate } from "@/lib/format";
+
+export function generateStaticParams() {
+  return GUIDES.map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/conseils/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const g = getGuide(slug);
+  if (!g) return {};
+  return {
+    title: g.metaTitle,
+    description: g.metaDescription,
+    alternates: { canonical: `/conseils/${g.slug}/` },
+    openGraph: { type: "article", title: g.metaTitle, description: g.metaDescription, url: `/conseils/${g.slug}/`, images: [{ url: g.image }], publishedTime: g.date },
+  };
+}
+
+export default async function GuidePage({ params }: PageProps<"/conseils/[slug]">) {
+  const { slug } = await params;
+  const g = getGuide(slug);
+  if (!g) notFound();
+  const service = getService(g.relatedService)!;
+  const others = GUIDES.filter((o) => o.slug !== g.slug);
+
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: g.title,
+          description: g.metaDescription,
+          image: absoluteUrl(g.image),
+          datePublished: g.date,
+          author: { "@type": "Organization", name: SITE.name, url: absoluteUrl("/") },
+          publisher: { "@id": BUSINESS_ID },
+          mainEntityOfPage: absoluteUrl(`/conseils/${g.slug}/`),
+        }}
+      />
+
+      <header className="border-b border-line bg-white">
+        <div className="container-site pt-8 pb-14 sm:pb-20">
+          <Breadcrumbs crumbs={[{ name: "Conseils", href: "/conseils/" }, { name: g.category, href: `/conseils/${g.slug}/` }]} />
+          <div className="mt-12 max-w-4xl sm:mt-16">
+            <Eyebrow>
+              {g.category} · {g.readingMinutes} min de lecture · <time dateTime={g.date}>{formatDate(g.date)}</time>
+            </Eyebrow>
+            <h1 className="h-display mt-6 text-[2.4rem] sm:text-6xl text-balance">{g.title}</h1>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">{g.excerpt}</p>
+          </div>
+        </div>
+      </header>
+
+      <div className="container-site grid gap-14 py-16 sm:py-20 lg:grid-cols-12">
+        <article className="prose-site lg:col-span-8">
+          <figure className="relative mb-12 aspect-[16/9] overflow-hidden bg-graphite">
+            <Image src={g.image} alt={g.imageAlt} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+          </figure>
+          {g.sections.map((s) => (
+            <section key={s.heading}>
+              <h2>{s.heading}</h2>
+              {s.paragraphs?.slice(0, s.list ? 1 : undefined).map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+              {s.list && (
+                <ul>
+                  {s.list.map((li) => (
+                    <li key={li}>{li}</li>
+                  ))}
+                </ul>
+              )}
+              {s.list && s.paragraphs?.slice(1).map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+            </section>
+          ))}
+        </article>
+
+        <aside className="lg:col-span-4">
+          <div className="sticky top-28 space-y-6">
+            <div className="bg-ink p-7 text-white">
+              <p className="label text-signal">Service associé</p>
+              <h2 className="mt-3 text-2xl font-semibold">{service.name}</h2>
+              <p className="mt-3 text-white/65">{service.summary}</p>
+              <Link href={`/${service.slug}/`} className="btn-signal mt-6 w-full">
+                Découvrir
+                <ArrowRight />
+              </Link>
+            </div>
+            <div className="border border-line bg-white p-7">
+              <p className="label text-subtle">À lire aussi</p>
+              <ul className="mt-4 space-y-4">
+                {others.map((o) => (
+                  <li key={o.slug}>
+                    <Link href={`/conseils/${o.slug}/`} className="font-semibold leading-snug hover:underline">
+                      {o.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <CtaBand />
+    </>
+  );
+}
