@@ -1,26 +1,22 @@
+import Image from "next/image";
 import { LogoLink } from "./LogoLink";
 
-/** Marque : module de disjoncteur en position « ON ». */
-export function LogoMark({ className = "size-8", dark = false }: { className?: string; dark?: boolean }) {
+/**
+ * Logo E-CONNEX complet (marque + nom + mention), texte vectorisé.
+ * Fichiers générés par logo-e-connex/source/generer-logo.py : ne pas éditer à la main.
+ */
+export function Logo({ dark = false, className = "h-10 w-auto sm:h-11" }: { dark?: boolean; className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <rect width="32" height="32" fill={dark ? "#ffffff" : "#0e1013"} />
-      <rect x="11" y="6" width="10" height="20" fill="none" stroke={dark ? "#0e1013" : "#ffffff"} strokeOpacity="0.35" strokeWidth="1.5" />
-      <rect x="13" y="8" width="6" height="9" fill="#ffc31f" />
-    </svg>
-  );
-}
-
-export function Logo({ dark = false }: { dark?: boolean }) {
-  return (
-    <LogoLink className="group flex items-center gap-3" label="E-CONNEX, retour à l’accueil">
-      <LogoMark dark={dark} />
-      <span className="flex flex-col whitespace-nowrap leading-none">
-        <span className={`text-[1.15rem] font-extrabold tracking-[-0.02em] ${dark ? "text-white" : "text-ink"}`} style={{ fontStretch: "88%" }}>
-          E-CONNEX
-        </span>
-        <span className={`mt-1 text-[0.75rem] ${dark ? "text-white/50" : "text-muted"}`}>Électricien · Toulouse nord</span>
-      </span>
+    <LogoLink className="inline-flex shrink-0 items-center" label="E-CONNEX, électricien à Toulouse : retour à l’accueil">
+      <Image
+        src={dark ? "/images/logo-e-connex-blanc.svg" : "/images/logo-e-connex.svg"}
+        alt=""
+        width={801}
+        height={200}
+        unoptimized
+        loading="eager"
+        className={className}
+      />
     </LogoLink>
   );
 }

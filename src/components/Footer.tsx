@@ -2,8 +2,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { SERVICES } from "@/content/services";
 import { CITIES } from "@/content/cities";
-import Image from "next/image";
-import { LogoLink } from "./LogoLink";
+import { Logo } from "./Logo";
 
 const FOOTER_CITIES = [
   "electricien-toulouse",
@@ -49,9 +48,7 @@ export function Footer() {
       </div>
       <div className="container-site grid gap-12 py-14 sm:py-16 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <LogoLink className="inline-block" label="E-CONNEX, retour à l’accueil">
-            <Image src="/images/logo-e-connex-blanc.svg" alt="" width={814} height={200} unoptimized className="h-12 w-auto sm:h-14" />
-          </LogoLink>
+          <Logo dark className="h-12 w-auto sm:h-14" />
           <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed">
             Électricité générale du bâtiment, domestique et tertiaire. Installé à Gratentour, au nord de Toulouse. Dépannage autour de Toulouse, chantiers jusqu’à Pau.
           </p>
