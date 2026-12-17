@@ -58,67 +58,68 @@ export default function HomePage() {
       <JsonLd data={faqSchema(HOME_FAQ)} />
 
       {/* 1 ——— Hero */}
-      <section className="relative overflow-x-clip bg-white">
-        <div className="container-site grid lg:min-h-[min(calc(100svh-4.5rem),52rem)] lg:grid-cols-12">
-          <div className="flex flex-col justify-center max-lg:contents lg:col-span-7 lg:py-20 lg:pr-10 xl:col-span-6 xl:pr-12">
-            <p className="label flex items-center gap-3 text-muted max-lg:pt-10 sm:max-lg:pt-16">
+      <section className="relative isolate overflow-hidden bg-ink text-white">
+        <Image
+          src="/images/realisations/maison-neuve-eclairage-exterieur.webp"
+          alt="Maison neuve éclairée de nuit par des spots en sous-face de toit, chantier E-CONNEX"
+          fill
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+          className="-z-20 object-cover object-[62%_22%] lg:object-[80%_24%]"
+          {...blurProps("/images/realisations/maison-neuve-eclairage-exterieur.webp")}
+        />
+        {/* Voile : texte lisible à gauche (desktop) ou en bas (mobile), maison visible à droite / en haut */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#0e1013_0%,rgba(14,16,19,0.92)_50%,rgba(14,16,19,0.4)_80%,rgba(14,16,19,0.15)_100%)] lg:bg-[linear-gradient(90deg,#0e1013_0%,rgba(14,16,19,0.9)_30%,rgba(14,16,19,0.55)_52%,rgba(14,16,19,0)_78%)]"
+        />
+
+        <div className="container-site flex min-h-[min(calc(100svh-8.5rem),46rem)] flex-col justify-end pb-12 pt-48 sm:pb-16 lg:min-h-[min(calc(100svh-4.5rem),50rem)] lg:justify-center lg:py-24">
+          <div className="max-w-[40rem]">
+            <p className="label flex items-center gap-3 text-white/70">
               <span aria-hidden="true" className="inline-block h-3 w-2 bg-signal" />
               Électricité générale du bâtiment
             </p>
             <h1 className="mt-5 lg:mt-6">
               <span className="t-display block">Électricien à Toulouse</span>
-              <span className="mt-4 block text-[clamp(1.35rem,1.1rem+0.8vw,1.9rem)] font-medium leading-tight tracking-[-0.01em] text-balance text-body">
+              <span className="mt-4 block text-balance text-[clamp(1.3rem,1.05rem+0.8vw,1.8rem)] font-medium leading-tight tracking-[-0.01em] text-white/85">
                 installé à Gratentour, au nord de la ville
               </span>
             </h1>
-            <p className="t-lead mt-6 max-w-[34rem]">
-              Rénovation complète, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Je suis électricien depuis 2016 et j’ai créé E-CONNEX en 2021.
+            <p className="mt-6 max-w-[33rem] text-[1.05rem] leading-relaxed text-white/70 sm:text-[1.12rem]">
+              Rénovation, tableau, mise aux normes, dépannage, éclairage et bornes de recharge. Électricien depuis 2016, à mon compte depuis 2021.
             </p>
 
-            <div className="mt-10 grid gap-px border border-line bg-line max-lg:order-1 max-lg:mb-10 sm:grid-cols-2">
-              <div className="flex flex-col bg-white p-6">
-                <h2 className="t-h3">Une panne ?</h2>
-                <p className="t-body mt-2 flex-1 !text-[0.98rem]">Dépannage à Toulouse et au nord de l’agglomération, aux heures d’ouverture.</p>
-                <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-3 font-mono text-[0.8rem] text-muted">
-                  <span className="whitespace-nowrap">Lun–jeu 8h30–18h30</span>
-                  <span className="whitespace-nowrap">Ven 8h30–16h</span>
-                </p>
-                <a href={SITE.phoneHref} className="btn-signal mt-5 w-full" aria-label={`Appeler le ${SITE.phone}`}>
-                  <PhoneIcon />
-                  {SITE.phone}
-                </a>
-              </div>
-              <div className="flex flex-col bg-white p-6">
-                <h2 className="t-h3">Un projet ?</h2>
-                <p className="t-body mt-2 flex-1 !text-[0.98rem]">Rénovation, tableau, borne, éclairage : je viens voir et je chiffre. Visite et devis gratuits.</p>
-                <Link href="/contact/" className="btn-ink mt-5 w-full">
-                  Décrire mon projet
-                  <ArrowRight />
-                </Link>
-              </div>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact/" className="btn-signal sm:px-7">
+                Demander un devis gratuit
+                <ArrowRight />
+              </Link>
+              <a href={SITE.phoneHref} className="btn-outline-light border-white/40 bg-ink/30 backdrop-blur-sm sm:px-7" aria-label={`Appeler le ${SITE.phone}`}>
+                <PhoneIcon />
+                {SITE.phone}
+              </a>
             </div>
+            <p className="mt-5 text-[0.9rem] leading-relaxed text-white/55">
+              Dépannage à Toulouse et au nord de l’agglomération ·{" "}
+              <span className="whitespace-nowrap">lun–jeu 8h30–18h30</span>, <span className="whitespace-nowrap">ven 8h30–16h</span>
+            </p>
           </div>
+        </div>
 
-          <figure className="relative -mx-5 aspect-[4/3] max-lg:mt-8 sm:-mx-8 sm:aspect-[16/10] lg:col-span-5 xl:col-span-6 lg:mx-0 lg:mr-[calc((min(100vw,82rem)-100vw)/2-2rem)] lg:aspect-auto">
-            <Image
-              src="/images/realisations/maison-neuve-eclairage-exterieur.webp"
-              alt="Maison neuve éclairée de nuit par des spots en sous-face de toit, chantier E-CONNEX"
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[38%_45%]" {...blurProps("/images/realisations/maison-neuve-eclairage-exterieur.webp")} />
-            <figcaption className="label absolute bottom-0 right-0 bg-white px-3 py-2 text-ink">Maison neuve · spots en sous-face de toit</figcaption>
-          </figure>
-        </div>
-        <div className="border-y border-line bg-white">
-          <div className="container-site !px-0 sm:!px-8">
-            <div className="border-x border-line">
-              <RatingPlate />
-            </div>
+        <p className="label absolute bottom-0 right-0 hidden bg-ink/70 px-3 py-2 text-white/70 backdrop-blur-sm lg:block">
+          Chantier E-CONNEX · maison neuve, spots en sous-face de toit
+        </p>
+      </section>
+
+      <div className="border-b border-line bg-white">
+        <div className="container-site !px-0 sm:!px-8">
+          <div className="border-x border-line">
+            <RatingPlate />
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 2 ——— Avant / après */}
       <section id="avant-apres" aria-labelledby="aa-titre" className="bg-ink py-24 text-white lg:py-36">
