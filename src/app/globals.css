@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette vert profond : fonds verts, texte clair, accent vert (#252e2b) */
-  --color-paper: #222b28; /* fond de page */
-  --color-surface: #27312d; /* cartes, sections « claires » d’avant */
-  --color-night: #1a211f; /* sections sombres : hero, avant/après, pied de page */
+  /* Palette bleu nuit : fonds bleu nuit, texte clair, accent bleu néon (#2ad4ff) */
+  --color-paper: #0b1322; /* fond de page */
+  --color-surface: #111c2f; /* cartes, sections « claires » d’avant */
+  --color-night: #060b15; /* sections sombres : hero, avant/après, pied de page */
   --color-white: #ffffff;
-  --color-ink: #eef1ed; /* texte principal et filets forts */
-  --color-graphite: #1d2522;
-  --color-steel: #c3cbc6;
-  --color-body: #c3cbc6;
-  --color-muted: #9da8a2;
-  --color-subtle: #7c8782;
-  --color-line: #36433e;
-  --color-line-dark: #303c37;
+  --color-ink: #eaf1fb; /* texte principal et filets forts */
+  --color-graphite: #0d1728;
+  --color-steel: #b8c5d8;
+  --color-body: #b8c5d8;
+  --color-muted: #8a9bb5;
+  --color-subtle: #7487a5;
+  --color-line: #22324d;
+  --color-line-dark: #1c2a42;
   --color-signal: #2ad4ff; /* accent bleu néon : boutons, repères */
   --color-signal-deep: #8ae9ff;
   --color-ok: #6fcf9c;
@@ -241,7 +241,7 @@
     width: 2px;
     translate: -1px 0;
     background: #fff;
-    box-shadow: 0 0 0 1px rgb(26 33 31 / 0.25);
+    box-shadow: 0 0 0 1px rgb(6 11 21 / 0.25);
     pointer-events: none;
   }
   .ba-knob {
@@ -298,7 +298,7 @@
     translate: -50% 0;
     padding: 0.4rem 0.65rem;
     white-space: nowrap;
-    background: rgb(26 33 31 / 0.75);
+    background: rgb(6 11 21 / 0.75);
     color: #fff;
     pointer-events: none;
     font: 500 0.7rem/1 var(--font-mono);
@@ -370,7 +370,7 @@
     @apply m-0 h-dvh max-h-none w-screen max-w-none bg-night/95 p-0 text-white;
   }
   .lightbox::backdrop {
-    background: rgb(26 33 31 / 0.9);
+    background: rgb(6 11 21 / 0.9);
   }
 }
 

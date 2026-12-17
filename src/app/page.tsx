@@ -73,7 +73,7 @@ export default function HomePage() {
         {/* Voile : texte lisible à gauche (desktop) ou en bas (mobile), maison visible à droite / en haut */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#1a211f_0%,rgba(26,33,31,0.92)_50%,rgba(26,33,31,0.4)_80%,rgba(26,33,31,0.15)_100%)] lg:bg-[linear-gradient(90deg,#1a211f_0%,rgba(26,33,31,0.9)_30%,rgba(26,33,31,0.55)_52%,rgba(26,33,31,0)_78%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#060b15_0%,rgba(6,11,21,0.92)_50%,rgba(6,11,21,0.4)_80%,rgba(6,11,21,0.15)_100%)] lg:bg-[linear-gradient(90deg,#060b15_0%,rgba(6,11,21,0.9)_30%,rgba(6,11,21,0.55)_52%,rgba(6,11,21,0)_78%)]"
         />
 
         <div className="container-site flex min-h-[min(calc(100svh-8.5rem),46rem)] flex-col justify-end pb-12 pt-48 sm:pb-16 lg:min-h-[min(calc(100svh-4.5rem),50rem)] lg:justify-center lg:py-24">

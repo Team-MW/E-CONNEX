@@ -196,15 +196,15 @@ function HouseSvg({ on }: { on: boolean }) {
       <circle cx="892" cy="206" r="18" fill="#e9e4d6" opacity="0.9" mask="url(#ml-moon)" />
 
       {/* Arbres */}
-      <rect x="146" y="480" width="8" height="22" fill="#0d1110" />
-      <ellipse cx="150" cy="402" rx="34" ry="92" fill="#141a17" />
+      <rect x="146" y="480" width="8" height="22" fill="#080d18" />
+      <ellipse cx="150" cy="402" rx="34" ry="92" fill="#101827" />
       <g data-l style={delayOf("c5")}>
         <ellipse cx="150" cy="402" rx="34" ry="92" fill="url(#ml-tree-up)" />
       </g>
-      <rect x="198" y="486" width="6" height="16" fill="#0d1110" />
-      <ellipse cx="201" cy="438" rx="22" ry="60" fill="#121815" />
-      <rect x="902" y="450" width="10" height="52" fill="#0d1110" />
-      <circle cx="907" cy="408" r="58" fill="#141a17" />
+      <rect x="198" y="486" width="6" height="16" fill="#080d18" />
+      <ellipse cx="201" cy="438" rx="22" ry="60" fill="#0e1524" />
+      <rect x="902" y="450" width="10" height="52" fill="#080d18" />
+      <circle cx="907" cy="408" r="58" fill="#101827" />
 
       {/* Sol */}
       <rect x="0" y="500" width="1000" height="100" fill="#0f1317" />

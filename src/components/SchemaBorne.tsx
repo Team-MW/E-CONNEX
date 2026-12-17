@@ -1,6 +1,6 @@
 /** Schéma de raccordement d'une borne : compteur → tableau (protection dédiée) → ligne dédiée → borne. */
 export function SchemaBorne({ className = "", legend = false }: { className?: string; legend?: boolean }) {
-  const box = { fill: "#1d2522", stroke: "currentColor", strokeWidth: 1.5 } as const;
+  const box = { fill: "#0d1728", stroke: "currentColor", strokeWidth: 1.5 } as const;
   const t = "font-mono uppercase";
   const txt = { fill: "currentColor", letterSpacing: "0.06em" } as const;
   const svg = (
