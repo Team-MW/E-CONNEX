@@ -63,7 +63,7 @@ export default function RealisationsPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-white py-20 sm:py-28">
+      <section className="border-t border-line bg-surface py-20 sm:py-28">
         <div className="container-site">
           <PhotoRows groups={GROUPS} />
         </div>

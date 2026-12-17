@@ -32,13 +32,13 @@ export function MobileActionBar() {
     <div
       data-hidden={hidden || undefined}
       inert={hidden}
-      className="action-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 bg-ink pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="action-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 bg-night pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <a href={SITE.phoneHref} className="flex h-14 items-center justify-center gap-2 font-semibold text-white">
         <PhoneIcon />
         Appeler
       </a>
-      <Link href="/contact/" className="flex h-14 items-center justify-center bg-signal font-semibold text-ink">
+      <Link href="/contact/" className="flex h-14 items-center justify-center border-l border-white/25 bg-signal font-semibold text-white">
         Devis gratuit
       </Link>
     </div>

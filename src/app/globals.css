@@ -1,20 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f4f2ed;
+  /* Palette vert profond : fonds verts, texte clair, accent vert (#252e2b) */
+  --color-paper: #222b28; /* fond de page */
+  --color-surface: #27312d; /* cartes, sections « claires » d’avant */
+  --color-night: #1a211f; /* sections sombres : hero, avant/après, pied de page */
   --color-white: #ffffff;
-  --color-ink: #0e1013;
-  --color-graphite: #181b20;
-  --color-steel: #2a2f37;
-  --color-body: #3b4049;
-  --color-muted: #5a606a;
-  --color-subtle: #8a909a;
-  --color-line: #e3e0d8;
-  --color-line-dark: #2c3038;
-  --color-signal: #ffc31f;
-  --color-signal-deep: #e0a800;
-  --color-ok: #1f7a4d;
-  --color-danger: #b3261e;
+  --color-ink: #eef1ed; /* texte principal et filets forts */
+  --color-graphite: #1d2522;
+  --color-steel: #c3cbc6;
+  --color-body: #c3cbc6;
+  --color-muted: #9da8a2;
+  --color-subtle: #7c8782;
+  --color-line: #36433e;
+  --color-line-dark: #303c37;
+  --color-signal: #252e2b; /* accent : boutons, repères */
+  --color-signal-deep: #303c38;
+  --color-ok: #6fcf9c;
+  --color-danger: #ff8f80;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
@@ -43,16 +46,16 @@
     @apply bg-paper text-ink font-sans antialiased;
   }
   ::selection {
-    background: var(--color-signal);
-    color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-night);
   }
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
-  .bg-ink :focus-visible,
+  .bg-night :focus-visible,
   .bg-graphite :focus-visible {
-    outline-color: var(--color-signal);
+    outline-color: var(--color-white);
   }
   summary::-webkit-details-marker {
     display: none;
@@ -149,10 +152,10 @@
   }
 
   .btn-signal {
-    @apply btn bg-signal text-ink hover:bg-signal-deep;
+    @apply btn border border-white/35 bg-signal text-white hover:border-white/70 hover:bg-signal-deep;
   }
   .btn-ink {
-    @apply btn bg-ink text-white hover:bg-steel;
+    @apply btn bg-night text-white hover:bg-graphite;
   }
   .btn-outline {
     @apply btn border border-ink/25 text-ink hover:border-ink;
@@ -167,7 +170,7 @@
   }
   .dash-list > li::before {
     content: "";
-    @apply absolute left-0 top-[0.8em] h-px w-3 bg-ink;
+    @apply absolute left-0 top-[0.8em] h-px w-3 bg-night;
   }
 
   /* Texte éditorial (articles, mentions) */
@@ -191,7 +194,7 @@
   }
   .prose-site ul li::before {
     content: "";
-    @apply absolute left-0 top-[0.8em] h-px w-3 bg-ink;
+    @apply absolute left-0 top-[0.8em] h-px w-3 bg-night;
   }
   .prose-site a {
     @apply link-underline text-ink;
@@ -233,7 +236,7 @@
     width: 2px;
     translate: -1px 0;
     background: #fff;
-    box-shadow: 0 0 0 1px rgb(14 16 19 / 0.25);
+    box-shadow: 0 0 0 1px rgb(26 33 31 / 0.25);
     pointer-events: none;
   }
   .ba-knob {
@@ -273,14 +276,14 @@
   }
   .ba-tag-before {
     left: 0.75rem;
-    background: var(--color-ink);
+    background: var(--color-night);
     color: #fff;
     opacity: clamp(0, (var(--p) - 12) / 10, 1);
   }
   .ba-tag-after {
     right: 0.75rem;
     background: #fff;
-    color: var(--color-ink);
+    color: var(--color-night);
     opacity: clamp(0, (88 - var(--p)) / 10, 1);
   }
   .ba-help {
@@ -290,7 +293,7 @@
     translate: -50% 0;
     padding: 0.4rem 0.65rem;
     white-space: nowrap;
-    background: rgb(14 16 19 / 0.75);
+    background: rgb(26 33 31 / 0.75);
     color: #fff;
     pointer-events: none;
     font: 500 0.7rem/1 var(--font-mono);
@@ -357,10 +360,10 @@
 
   /* ——— Visionneuse ——— */
   .lightbox {
-    @apply m-0 h-dvh max-h-none w-screen max-w-none bg-ink/95 p-0 text-white;
+    @apply m-0 h-dvh max-h-none w-screen max-w-none bg-night/95 p-0 text-white;
   }
   .lightbox::backdrop {
-    background: rgb(14 16 19 / 0.9);
+    background: rgb(26 33 31 / 0.9);
   }
 }
 
@@ -426,6 +429,19 @@ html {
 
 /* Impression : la page seule, sans navigation */
 @media print {
+  :root {
+    --color-paper: #ffffff;
+    --color-surface: #ffffff;
+    --color-night: #ffffff;
+    --color-ink: #0e1013;
+    --color-graphite: #ffffff;
+    --color-steel: #2a2f37;
+    --color-body: #3b4049;
+    --color-muted: #5a606a;
+    --color-subtle: #8a909a;
+    --color-line: #e3e0d8;
+    --color-line-dark: #e3e0d8;
+  }
   header.sticky,
   .action-bar,
   .menu-panel,
@@ -439,12 +455,12 @@ html {
     background: #fff;
     padding: 0 !important;
   }
-  .bg-ink,
+  .bg-night,
   .bg-graphite {
     background: #fff !important;
     color: #000 !important;
   }
-  .bg-ink *,
+  .bg-night *,
   .bg-graphite * {
     color: #000 !important;
   }
@@ -468,8 +484,8 @@ html {
   transition: background-color 0.2s, box-shadow 0.2s;
 }
 .maison[data-on="true"] [data-led] {
-  background: var(--color-signal);
-  box-shadow: 0 0 10px rgb(255 195 31 / 0.6);
+  background: var(--color-white);
+  box-shadow: 0 0 10px rgb(255 255 255 / 0.55);
   transition: background-color 0.3s var(--d, 0ms), box-shadow 0.3s var(--d, 0ms);
 }
 @media (prefers-reduced-motion: reduce) {

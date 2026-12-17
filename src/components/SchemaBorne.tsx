@@ -1,6 +1,6 @@
 /** Schéma de raccordement d'une borne : compteur → tableau (protection dédiée) → ligne dédiée → borne. */
 export function SchemaBorne({ className = "", legend = false }: { className?: string; legend?: boolean }) {
-  const box = { fill: "#fff", stroke: "currentColor", strokeWidth: 1.5 } as const;
+  const box = { fill: "#1d2522", stroke: "currentColor", strokeWidth: 1.5 } as const;
   const t = "font-mono uppercase";
   const txt = { fill: "currentColor", letterSpacing: "0.06em" } as const;
   const svg = (
@@ -21,7 +21,7 @@ export function SchemaBorne({ className = "", legend = false }: { className?: st
       {[0, 1, 2, 3, 4].map((i) => (
         <rect key={i} x={194 + i * 16} y="96" width="12" height="48" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" />
       ))}
-      <rect x="276" y="96" width="32" height="48" fill="#ffc31f" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="276" y="96" width="32" height="48" fill="#252e2b" stroke="currentColor" strokeWidth="1.5" />
       <text x="250" y="70" textAnchor="middle" fontSize="12" className={t} {...txt}>
         Protection dédiée
       </text>

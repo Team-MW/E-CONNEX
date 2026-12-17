@@ -96,7 +96,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-white py-20 sm:py-28">
+      <section className="border-t border-line bg-surface py-20 sm:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <h2 className="t-h2 lg:col-span-4">Mon parcours</h2>
           <ol className="lg:col-span-8">

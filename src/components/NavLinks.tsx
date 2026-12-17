@@ -17,7 +17,7 @@ export function NavLinks({ sections }: { sections: NavSections }) {
             <Link
               href={item.href}
               aria-current={current ? "page" : undefined}
-              className="relative whitespace-nowrap px-3 py-2 text-[0.95rem] font-medium text-steel transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-ink after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-[current=page]:after:bg-signal"
+              className="relative whitespace-nowrap px-3 py-2 text-[0.95rem] font-medium text-steel transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-night after:transition-transform hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-[current=page]:after:bg-ink"
             >
               {item.label}
             </Link>

@@ -15,9 +15,9 @@ export function Header() {
         Aller au contenu
       </a>
 
-      <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      <header className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
         <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
-          <Logo />
+          <Logo dark />
 
           <nav aria-label="Navigation principale" className="hidden xl:block">
             <NavLinks sections={sections} />

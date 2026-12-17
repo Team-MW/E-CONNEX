@@ -31,7 +31,7 @@ export default function ContactPage() {
       />
       <section id="contact" className="bg-paper py-16 sm:py-24">
         <div className="container-site grid gap-12 lg:grid-cols-12">
-          <div className="border border-line bg-white p-6 sm:p-10 lg:col-span-7">
+          <div className="border border-line bg-surface p-6 sm:p-10 lg:col-span-7">
             <JotformDevis />
           </div>
           <div className="lg:col-span-5">

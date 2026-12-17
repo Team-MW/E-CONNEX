@@ -47,7 +47,7 @@ export default function ZonesPage() {
             <p className="t-body mt-4 max-w-xl">
               Rénovation, tableau, mise aux normes, bornes : je passe faire une visite, j’envoie le devis, puis je viens sur des journées complètes.
             </p>
-            <p className="mt-6 border-l-[3px] border-ink bg-white px-5 py-4 font-semibold">
+            <p className="mt-6 border-l-[3px] border-ink bg-surface px-5 py-4 font-semibold">
               Ici, je ne fais pas de dépannage rapide : je ne pourrais pas tenir le délai.
             </p>
             <dl className="mt-10">
@@ -71,7 +71,7 @@ export default function ZonesPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-white py-16">
+      <section className="border-t border-line bg-surface py-16">
         <div className="container-site max-w-3xl">
           <h2 className="t-h3">Votre commune n’est pas dans la liste ?</h2>
           <p className="t-body mt-3">

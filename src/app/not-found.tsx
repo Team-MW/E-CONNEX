@@ -4,7 +4,7 @@ import { ArrowRight } from "@/components/ui";
 
 export default function NotFound() {
   return (
-    <section className="bg-white">
+    <section className="bg-surface">
       <div className="container-site py-24 sm:py-32">
         <p className="label text-muted">Erreur 404</p>
         <h1 className="t-display mt-6 max-w-3xl">Cette page n’existe pas ou a été déplacée</h1>

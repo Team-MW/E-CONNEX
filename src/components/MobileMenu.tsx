@@ -63,7 +63,7 @@ export function MobileMenu({ sections }: { sections: NavSections }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="menu-mobile"
-        className={`grid size-10 place-items-center border transition-colors ${open ? "border-ink bg-ink text-white" : "border-line"}`}
+        className={`grid size-10 place-items-center border transition-colors ${open ? "border-ink bg-night text-white" : "border-line"}`}
       >
         <span className="sr-only">{open ? "Fermer le menu" : "Ouvrir le menu"}</span>
         <svg viewBox="0 0 20 20" className="size-5" aria-hidden="true">
@@ -80,7 +80,7 @@ export function MobileMenu({ sections }: { sections: NavSections }) {
           <div
             ref={panel}
             id="menu-mobile"
-            className="menu-panel fixed inset-x-0 top-[4.5rem] bottom-0 z-[45] flex flex-col overflow-y-auto overscroll-contain border-t border-line bg-white xl:hidden"
+            className="menu-panel fixed inset-x-0 top-[4.5rem] bottom-0 z-[45] flex flex-col overflow-y-auto overscroll-contain border-t border-line bg-surface xl:hidden"
           >
             <nav aria-label="Navigation mobile" className="container-site flex-1 py-4">
               <ul className="divide-y divide-line">
@@ -95,7 +95,7 @@ export function MobileMenu({ sections }: { sections: NavSections }) {
                         className="flex items-center justify-between py-4 text-[1.35rem] font-semibold tracking-[-0.01em] aria-[current=page]:text-ink"
                       >
                         <span className="flex items-center gap-3">
-                          {current && <span aria-hidden="true" className="size-2 bg-signal" />}
+                          {current && <span aria-hidden="true" className="size-2 bg-signal ring-1 ring-white/70" />}
                           {item.label}
                         </span>
                         <svg viewBox="0 0 16 16" className="size-4 text-subtle" aria-hidden="true">

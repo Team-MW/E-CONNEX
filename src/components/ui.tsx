@@ -109,7 +109,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="border-b border-line bg-white">
+    <header className="border-b border-line bg-surface">
       <div className="container-site pt-8 pb-14 sm:pb-20">
         <Breadcrumbs crumbs={crumbs} />
         <div className={`mt-12 sm:mt-16 ${aside ? "grid gap-12 lg:grid-cols-12 lg:items-end" : ""}`}>

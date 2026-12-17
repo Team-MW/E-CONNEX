@@ -63,7 +63,7 @@ export function ServiceRows({ services = SERVICES, citySuffix }: { services?: Se
               </span>
               <span className="t-body mt-2 hidden max-w-[38rem] sm:block">{s.summary}</span>
             </span>
-            <span className="flex size-11 items-center justify-center border border-ink/20 transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+            <span className="flex size-11 items-center justify-center border border-ink/20 transition-colors group-hover:border-ink group-hover:bg-night group-hover:text-white">
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </span>
           </Link>
@@ -102,7 +102,7 @@ export function MethodRail() {
     <ol className="mt-12 grid gap-10 border-l border-ink/20 pl-6 lg:grid-cols-4 lg:gap-8 lg:border-l-0 lg:border-t lg:pl-0">
       {METHOD.map((m, i) => (
         <li key={m.title} className="relative lg:pt-8">
-          <span aria-hidden="true" className="absolute -left-[29px] top-3 size-2.5 bg-ink lg:-top-[5px] lg:left-0" />
+          <span aria-hidden="true" className="absolute -left-[29px] top-3 size-2.5 bg-night lg:-top-[5px] lg:left-0" />
           <span aria-hidden="true" className="t-display block !text-[3.5rem] text-ink/15 lg:!text-[4.5rem]">
             {String(i + 1).padStart(2, "0")}
           </span>
@@ -164,7 +164,7 @@ export function ContentBlocks({ blocks }: { blocks: Block[] }) {
                 <ol className="border-l border-ink/20 lg:col-span-7">
                   {b.steps.map((s, i) => (
                     <li key={s.title} className="relative pb-10 pl-8 last:pb-0">
-                      <span aria-hidden="true" className="absolute -left-[5px] top-2 size-2.5 bg-ink" />
+                      <span aria-hidden="true" className="absolute -left-[5px] top-2 size-2.5 bg-night" />
                       <p className="font-mono text-sm text-muted">{String(i + 1).padStart(2, "0")}</p>
                       <h3 className="t-h3 mt-1">{s.title}</h3>
                       <p className="t-body mt-2">{s.text}</p>
@@ -194,9 +194,9 @@ export function ContentBlocks({ blocks }: { blocks: Block[] }) {
             return (
               <aside
                 key={b.heading}
-                className={`grid gap-4 border-l-[3px] p-7 sm:grid-cols-12 sm:p-10 ${b.tone === "warning" ? "border-signal bg-ink text-white" : "border-ink bg-white"}`}
+                className={`grid gap-4 border-l-[3px] p-7 sm:grid-cols-12 sm:p-10 ${b.tone === "warning" ? "border-white bg-night text-white" : "border-ink bg-surface"}`}
               >
-                <p className={`text-[0.95rem] font-semibold sm:col-span-3 ${b.tone === "warning" ? "text-signal" : "text-ink"}`}>
+                <p className={`text-[0.95rem] font-semibold sm:col-span-3 ${b.tone === "warning" ? "text-white" : "text-ink"}`}>
                   {b.tone === "warning" ? "Important" : "À savoir"}
                 </p>
                 <div className="sm:col-span-9">
@@ -251,9 +251,9 @@ export function PhotoFigure({
 /* ——— Me joindre ——— */
 export function ContactCard({ extra }: { extra?: React.ReactNode }) {
   return (
-    <div className="bg-ink p-8 text-white sm:p-10">
+    <div className="bg-night p-8 text-white sm:p-10">
       <p className="t-h3">Me joindre</p>
-      <a href={SITE.phoneHref} className="mt-6 flex items-center gap-3 text-3xl font-bold tabular-nums hover:text-signal sm:text-4xl">
+      <a href={SITE.phoneHref} className="mt-6 flex items-center gap-3 text-3xl font-bold tabular-nums hover:text-muted sm:text-4xl">
         <PhoneIcon className="size-6" />
         {SITE.phone}
       </a>
@@ -303,7 +303,7 @@ export function RatingPlate() {
   return (
     <dl className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 xl:grid-cols-[1fr_1fr_1fr_1.6fr_1fr_1fr]">
       {rows.map(([k, v]) => (
-        <div key={k} className="bg-white px-4 py-4 sm:px-5 xl:py-5">
+        <div key={k} className="bg-surface px-4 py-4 sm:px-5 xl:py-5">
           <dt className="label text-muted">{k}</dt>
           <dd className="mt-1.5 text-[0.98rem] font-semibold">{v}</dd>
         </div>

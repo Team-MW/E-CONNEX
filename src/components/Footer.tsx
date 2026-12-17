@@ -36,12 +36,12 @@ export function Footer() {
   const cities = FOOTER_CITIES.map((s) => CITIES.find((c) => c.slug === s)!);
 
   return (
-    <footer className="bg-ink text-white/70">
+    <footer className="bg-night text-white/70">
       <div className="container-site border-b border-line-dark pt-16 pb-12 sm:pt-20">
         <p className="text-[0.95rem] text-white/50">Du lundi au vendredi, en direct</p>
         <a
           href={SITE.phoneHref}
-          className="t-display mt-3 block whitespace-nowrap !text-[clamp(2.6rem,1rem+7.5vw,8.5rem)] text-white tabular-nums transition-colors hover:text-signal"
+          className="t-display mt-3 block whitespace-nowrap !text-[clamp(2.6rem,1rem+7.5vw,8.5rem)] text-white tabular-nums transition-colors hover:text-muted"
         >
           {SITE.phone}
         </a>
@@ -89,7 +89,7 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <Link href="/zones-intervention/" className="text-white hover:text-signal">
+              <Link href="/zones-intervention/" className="text-white hover:text-muted">
                 Toutes les communes →
               </Link>
             </li>

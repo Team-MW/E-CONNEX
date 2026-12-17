@@ -29,7 +29,7 @@ export default function ServicesPage() {
           {SERVICES.map((s) => (
             <li key={s.slug}>
               <Link href={`/${s.slug}/`} className="group flex h-full flex-col">
-                <div className="relative aspect-[4/3] overflow-hidden border border-line bg-white">
+                <div className="relative aspect-[4/3] overflow-hidden border border-line bg-surface">
                   {s.image ? (
                     <Image src={s.image} alt={s.imageAlt ?? ""} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" {...blurProps(s.image)} />
                   ) : s.visual === "borne" ? (
@@ -37,7 +37,7 @@ export default function ServicesPage() {
                       <SchemaBorne className="w-full text-ink" />
                     </div>
                   ) : (
-                    <dl className="flex h-full flex-col justify-center bg-white px-6">
+                    <dl className="flex h-full flex-col justify-center bg-surface px-6">
                       {s.facts.slice(0, 4).map(([k, val]) => (
                         <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 border-b border-line py-2.5 last:border-b-0">
                           <dt className="text-[0.9rem] text-muted">{k}</dt>
@@ -59,7 +59,7 @@ export default function ServicesPage() {
         </ul>
       </section>
 
-      <section className="border-t border-line bg-white py-20 sm:py-28">
+      <section className="border-t border-line bg-surface py-20 sm:py-28">
         <div className="container-site">
           <h2 className="t-h2">Comment se passe un chantier</h2>
           <div className="mt-14">

@@ -27,7 +27,7 @@ function Facts({ facts }: { facts: [string, string][] }) {
 
 function AvantDappeler() {
   return (
-    <div className="border border-ink bg-white p-6 sm:p-8">
+    <div className="border border-ink bg-surface p-6 sm:p-8">
       <p className="t-h3">Avant d’appeler</p>
       <ol className="mt-5 space-y-4">
         <li className="grid grid-cols-[2rem_1fr] gap-2">
@@ -73,7 +73,7 @@ export function ServicePage({ service }: { service: Service }) {
         ]}
       />
 
-      <header className="border-b border-line bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="container-site grid gap-12 pt-8 pb-14 lg:grid-cols-12 lg:pb-20">
           <div className="lg:col-span-7">
             <Breadcrumbs crumbs={[{ name: "Services", href: "/services/" }, { name: service.shortName, href: `/${service.slug}/` }]} />
@@ -129,7 +129,7 @@ export function ServicePage({ service }: { service: Service }) {
       </div>
 
       {isTableau && (
-        <section className="border-t border-line bg-white py-20 sm:py-24">
+        <section className="border-t border-line bg-surface py-20 sm:py-24">
           <div className="container-site">
             <h2 className="t-h2 mb-12">Un tableau qu’on sait lire</h2>
             <TableauAnnote heading={false} />
@@ -171,7 +171,7 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       )}
 
-      <section className="border-t border-line bg-white py-20 sm:py-24">
+      <section className="border-t border-line bg-surface py-20 sm:py-24">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="t-h2">Vos questions</h2>
@@ -204,7 +204,7 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       )}
 
-      <section className="border-t border-line bg-white py-20 sm:py-24">
+      <section className="border-t border-line bg-surface py-20 sm:py-24">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <h2 className="t-h2 lg:col-span-4">Services associés</h2>
           <div className="lg:col-span-8">

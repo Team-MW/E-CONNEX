@@ -92,7 +92,7 @@ export function CityPage({ city }: { city: City }) {
         ]}
       />
 
-      <header className="border-b border-line bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="container-site grid gap-12 pt-8 pb-14 lg:grid-cols-12 lg:pb-20">
           <div className="lg:col-span-7">
             <Breadcrumbs crumbs={[{ name: "Zones d’intervention", href: "/zones-intervention/" }, { name: city.name, href: `/${city.slug}/` }]} />
@@ -146,7 +146,7 @@ export function CityPage({ city }: { city: City }) {
       </section>
 
       {/* Services */}
-      <section className="border-t border-line bg-white py-20 sm:py-28">
+      <section className="border-t border-line bg-surface py-20 sm:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="t-h2">Ce que je fais {city.prep}</h2>
@@ -161,7 +161,7 @@ export function CityPage({ city }: { city: City }) {
       </section>
 
       {/* Organisation */}
-      <section className="bg-ink py-20 text-white sm:py-28">
+      <section className="bg-night py-20 text-white sm:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <h2 className="t-h2 text-white lg:col-span-5">
             {proche ? "Dans mon secteur de dépannage" : `${cap(city.prep)}, je viens pour des chantiers préparés`}
@@ -186,7 +186,7 @@ export function CityPage({ city }: { city: City }) {
                 </p>
               </>
             )}
-            <a href={SITE.phoneHref} className="inline-flex items-center gap-2 pt-4 text-xl font-semibold text-white tabular-nums hover:text-signal">
+            <a href={SITE.phoneHref} className="inline-flex items-center gap-2 pt-4 text-xl font-semibold text-white tabular-nums hover:text-muted">
               {SITE.phone}
               <ArrowRight className="size-5" />
             </a>
@@ -218,7 +218,7 @@ export function CityPage({ city }: { city: City }) {
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-line bg-white py-20 sm:py-24">
+      <section className="border-t border-line bg-surface py-20 sm:py-24">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <h2 className="t-h2 lg:col-span-4">Électricien {city.prep} : vos questions</h2>
           <div className="lg:col-span-8">
@@ -258,12 +258,12 @@ export function CityPage({ city }: { city: City }) {
           <div className="lg:col-span-4">
             <h2 className="t-h2">Votre projet {city.prep}</h2>
             <p className="t-body mt-4">Dites-moi ce qu’il y a à faire {city.prep}, je vous rappelle.</p>
-            <a href={SITE.phoneHref} className="mt-8 inline-flex items-center gap-2 text-2xl font-bold tabular-nums hover:text-signal-deep">
+            <a href={SITE.phoneHref} className="mt-8 inline-flex items-center gap-2 text-2xl font-bold tabular-nums hover:text-muted">
               {SITE.phone}
               <ArrowRight className="size-5" />
             </a>
           </div>
-          <div className="border border-line bg-white p-6 sm:p-10 lg:col-span-8">
+          <div className="border border-line bg-surface p-6 sm:p-10 lg:col-span-8">
             <JotformDevis />
           </div>
         </div>

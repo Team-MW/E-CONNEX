@@ -64,7 +64,7 @@ export function MaisonLumiere() {
     >
       <div className="lg:col-span-4 lg:row-start-1">
         <p className="label flex items-center gap-3 text-white/60">
-          <span aria-hidden="true" className="inline-block h-3 w-2 bg-signal" />
+          <span aria-hidden="true" className="inline-block h-3 w-2 bg-signal ring-1 ring-white/70" />
           Éclairage intérieur et extérieur
         </p>
         <h2 id="lumiere-titre" className="t-h2 mt-5">
@@ -97,7 +97,7 @@ export function MaisonLumiere() {
             <span className="absolute inset-x-[0.9rem] inset-y-3 border-2 border-[#626466]" />
             <span
               className={`absolute left-[1.4rem] right-[1.4rem] h-9 transition-[top,background-color,box-shadow] duration-300 ease-out motion-reduce:transition-none ${
-                on ? "top-[1.1rem] bg-signal shadow-[0_0_22px_rgba(255,195,31,0.55)]" : "top-[3.6rem] bg-[#8a909a] group-hover:bg-[#a3a9b2]"
+                on ? "top-[1.1rem] bg-white shadow-[0_0_22px_rgba(255,255,255,0.45)]" : "top-[3.6rem] bg-[#8a909a] group-hover:bg-[#a3a9b2]"
               }`}
             />
             <span className="absolute -right-5 top-2 font-mono text-[0.7rem] text-white/45">I</span>

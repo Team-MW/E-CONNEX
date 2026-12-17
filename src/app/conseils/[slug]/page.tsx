@@ -58,7 +58,7 @@ export default async function GuidePage({ params }: PageProps<"/conseils/[slug]"
         }}
       />
 
-      <header className="border-b border-line bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="container-site pt-8 pb-14 sm:pb-20">
           <Breadcrumbs crumbs={[{ name: "Conseils", href: "/conseils/" }, { name: g.category, href: `/conseils/${g.slug}/` }]} />
           <div className="mt-12 max-w-4xl sm:mt-16">
@@ -94,7 +94,7 @@ export default async function GuidePage({ params }: PageProps<"/conseils/[slug]"
 
         <aside className="lg:col-span-4">
           <div className="sticky top-28 space-y-6">
-            <div className="border border-ink bg-white p-7">
+            <div className="border border-ink bg-surface p-7">
               <p className="text-[0.9rem] font-semibold text-muted">Service associé</p>
               <h2 className="t-h3 mt-2">{service.name}</h2>
               <p className="t-body mt-3 !text-[0.98rem]">{service.summary}</p>
@@ -103,7 +103,7 @@ export default async function GuidePage({ params }: PageProps<"/conseils/[slug]"
                 <ArrowRight />
               </Link>
             </div>
-            <div className="border border-line bg-white p-7">
+            <div className="border border-line bg-surface p-7">
               <p className="text-[0.9rem] font-semibold text-muted">À lire aussi</p>
               <ul className="mt-4 space-y-4">
                 {others.map((o) => (

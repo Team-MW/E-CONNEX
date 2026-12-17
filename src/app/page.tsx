@@ -59,7 +59,7 @@ export default function HomePage() {
       <JsonLd data={faqSchema(HOME_FAQ)} />
 
       {/* 1 ——— Hero */}
-      <section className="relative isolate overflow-hidden bg-ink text-white">
+      <section className="relative isolate overflow-hidden bg-night text-white">
         <Image
           src="/images/realisations/maison-neuve-eclairage-exterieur.webp"
           alt="Maison neuve éclairée de nuit par des spots en sous-face de toit, chantier E-CONNEX"
@@ -73,13 +73,13 @@ export default function HomePage() {
         {/* Voile : texte lisible à gauche (desktop) ou en bas (mobile), maison visible à droite / en haut */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#0e1013_0%,rgba(14,16,19,0.92)_50%,rgba(14,16,19,0.4)_80%,rgba(14,16,19,0.15)_100%)] lg:bg-[linear-gradient(90deg,#0e1013_0%,rgba(14,16,19,0.9)_30%,rgba(14,16,19,0.55)_52%,rgba(14,16,19,0)_78%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#1a211f_0%,rgba(26,33,31,0.92)_50%,rgba(26,33,31,0.4)_80%,rgba(26,33,31,0.15)_100%)] lg:bg-[linear-gradient(90deg,#1a211f_0%,rgba(26,33,31,0.9)_30%,rgba(26,33,31,0.55)_52%,rgba(26,33,31,0)_78%)]"
         />
 
         <div className="container-site flex min-h-[min(calc(100svh-8.5rem),46rem)] flex-col justify-end pb-12 pt-48 sm:pb-16 lg:min-h-[min(calc(100svh-4.5rem),50rem)] lg:justify-center lg:py-24">
           <div className="max-w-[40rem]">
             <p className="label flex items-center gap-3 text-white/70">
-              <span aria-hidden="true" className="inline-block h-3 w-2 bg-signal" />
+              <span aria-hidden="true" className="inline-block h-3 w-2 bg-signal ring-1 ring-white/70" />
               Électricité générale du bâtiment
             </p>
             <h1 className="mt-5 lg:mt-6">
@@ -97,7 +97,7 @@ export default function HomePage() {
                 Demander un devis gratuit
                 <ArrowRight />
               </Link>
-              <a href={SITE.phoneHref} className="btn-outline-light border-white/40 bg-ink/30 backdrop-blur-sm sm:px-7" aria-label={`Appeler le ${SITE.phone}`}>
+              <a href={SITE.phoneHref} className="btn-outline-light border-white/40 bg-night/30 backdrop-blur-sm sm:px-7" aria-label={`Appeler le ${SITE.phone}`}>
                 <PhoneIcon />
                 {SITE.phone}
               </a>
@@ -109,12 +109,12 @@ export default function HomePage() {
           </div>
         </div>
 
-        <p className="label absolute bottom-0 right-0 hidden bg-ink/70 px-3 py-2 text-white/70 backdrop-blur-sm lg:block">
+        <p className="label absolute bottom-0 right-0 hidden bg-night/70 px-3 py-2 text-white/70 backdrop-blur-sm lg:block">
           Chantier E-CONNEX · maison neuve, spots en sous-face de toit
         </p>
       </section>
 
-      <div className="border-b border-line bg-white">
+      <div className="border-b border-line bg-surface">
         <div className="container-site !px-0 sm:!px-8">
           <div className="border-x border-line">
             <RatingPlate />
@@ -123,7 +123,7 @@ export default function HomePage() {
       </div>
 
       {/* 2 ——— Avant / après */}
-      <section id="avant-apres" aria-labelledby="aa-titre" className="bg-ink py-24 text-white lg:py-36">
+      <section id="avant-apres" aria-labelledby="aa-titre" className="bg-night py-24 text-white lg:py-36">
         <div className="container-site">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <h2 id="aa-titre" className="t-loud lg:col-span-7">
@@ -175,21 +175,21 @@ export default function HomePage() {
       </section>
 
       {/* 4 ——— Maison éclairée (interactif) */}
-      <section aria-labelledby="lumiere-titre" className="bg-ink py-20 text-white lg:py-28">
+      <section aria-labelledby="lumiere-titre" className="bg-night py-20 text-white lg:py-28">
         <div className="container-site">
           <MaisonLumiere />
         </div>
       </section>
 
       {/* 4 bis ——— Un tableau qu'on sait lire */}
-      <section className="border-t border-line bg-white py-20 lg:py-28">
+      <section className="border-t border-line bg-surface py-20 lg:py-28">
         <div className="container-site">
           <TableauAnnote />
         </div>
       </section>
 
       {/* 5 ——— Côté lumière */}
-      <section className="bg-white pb-20 lg:pb-28">
+      <section className="bg-surface pb-20 lg:pb-28">
         <div className="container-site flex items-end justify-between gap-6 border-t border-line pt-16">
           <h2 className="t-h2">Côté lumière</h2>
           <Link href="/realisations/" className="link-underline hidden font-semibold sm:inline">
@@ -234,14 +234,14 @@ export default function HomePage() {
               <ArrowRight />
             </Link>
           </div>
-          <figure className="border border-line bg-white p-6 sm:p-10 lg:col-span-7 lg:col-start-6">
+          <figure className="border border-line bg-surface p-6 sm:p-10 lg:col-span-7 lg:col-start-6">
             <SchemaBorne className="w-full text-ink" legend />
           </figure>
         </div>
       </section>
 
       {/* 7 ——— Comment se passe un chantier */}
-      <section id="methode" className="scroll-mt-20 border-t border-line bg-white py-20 lg:py-28">
+      <section id="methode" className="scroll-mt-20 border-t border-line bg-surface py-20 lg:py-28">
         <div className="container-site">
           <h2 className="t-h2">Comment se passe un chantier</h2>
           <MethodRail />
@@ -296,12 +296,12 @@ export default function HomePage() {
       </section>
 
       {/* 9 ——— FAQ */}
-      <section className="border-t border-line bg-white">
+      <section className="border-t border-line bg-surface">
         <div className="container-site grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
           <div className="self-start lg:sticky lg:top-28 lg:col-span-4">
             <h2 className="t-h2">Questions fréquentes</h2>
             <p className="mt-8 font-semibold">Une autre question ?</p>
-            <a href={SITE.phoneHref} className="mt-1 block text-3xl font-semibold tabular-nums hover:text-signal-deep">
+            <a href={SITE.phoneHref} className="mt-1 block text-3xl font-semibold tabular-nums hover:text-muted">
               {SITE.phone}
             </a>
             <p className="label mt-2 text-muted">Lun–jeu 8h30–18h30 · Ven 8h30–16h</p>
@@ -327,7 +327,7 @@ export default function HomePage() {
               </a>{" "}
               m’aide à préparer la visite.
             </p>
-            <div className="mt-10 border border-line bg-white p-6 sm:p-10">
+            <div className="mt-10 border border-line bg-surface p-6 sm:p-10">
               <JotformDevis />
             </div>
           </div>
