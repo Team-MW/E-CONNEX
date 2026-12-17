@@ -12,6 +12,7 @@ import { BeforeAfterGallery } from "@/components/BeforeAfterGallery";
 import { QuoteForm } from "@/components/QuoteForm";
 import { SchemaBorne } from "@/components/SchemaBorne";
 import { TableauAnnote } from "@/components/TableauAnnote";
+import { MaisonLumiere } from "@/components/MaisonLumiere";
 import { ContactCard, FaqList, MethodRail, RatingPlate, ServiceRows } from "@/components/sections";
 import { ArrowRight, InlineLinks, JsonLd, PhoneIcon } from "@/components/ui";
 
@@ -177,6 +178,13 @@ export default function HomePage() {
       <section className="border-t border-line bg-white py-20 lg:py-28">
         <div className="container-site">
           <TableauAnnote />
+        </div>
+      </section>
+
+      {/* 4 bis ——— Maison éclairée (interactif) */}
+      <section aria-labelledby="lumiere-titre" className="bg-ink py-20 text-white lg:py-28">
+        <div className="container-site">
+          <MaisonLumiere />
         </div>
       </section>
 

@@ -453,3 +453,30 @@ html {
     font-size: 0.8em;
   }
 }
+
+/* ——— Maison éclairée (accueil) : chaque circuit s'allume avec son délai (--d), tout s'éteint d'un coup ——— */
+.maison [data-l] {
+  opacity: 0;
+  transition: opacity 0.35s ease-in;
+}
+.maison[data-on="true"] [data-l] {
+  opacity: 1;
+  transition: opacity 0.6s ease-out var(--d, 0ms);
+}
+.maison [data-led] {
+  background: var(--color-line-dark);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.maison[data-on="true"] [data-led] {
+  background: var(--color-signal);
+  box-shadow: 0 0 10px rgb(255 195 31 / 0.6);
+  transition: background-color 0.3s var(--d, 0ms), box-shadow 0.3s var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .maison [data-l],
+  .maison[data-on="true"] [data-l],
+  .maison [data-led],
+  .maison[data-on="true"] [data-led] {
+    transition: none;
+  }
+}
