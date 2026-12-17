@@ -61,9 +61,13 @@ export default function HomePage() {
       <section className="relative overflow-x-clip bg-white">
         <div className="container-site grid lg:min-h-[min(calc(100svh-4.5rem),52rem)] lg:grid-cols-12">
           <div className="flex flex-col justify-center max-lg:contents lg:col-span-7 lg:py-20 lg:pr-10 xl:col-span-6 xl:pr-12">
-            <h1 className="max-lg:pt-10 sm:max-lg:pt-16">
+            <p className="label flex items-center gap-3 text-muted max-lg:pt-10 sm:max-lg:pt-16">
+              <span aria-hidden="true" className="inline-block h-3 w-2 bg-signal" />
+              Électricité générale du bâtiment
+            </p>
+            <h1 className="mt-5 lg:mt-6">
               <span className="t-display block">Électricien à Toulouse</span>
-              <span className="mt-4 block text-[clamp(1.35rem,1.1rem+0.8vw,1.9rem)] font-medium leading-tight tracking-[-0.01em] text-body">
+              <span className="mt-4 block text-[clamp(1.35rem,1.1rem+0.8vw,1.9rem)] font-medium leading-tight tracking-[-0.01em] text-balance text-body">
                 installé à Gratentour, au nord de la ville
               </span>
             </h1>
@@ -75,7 +79,10 @@ export default function HomePage() {
               <div className="flex flex-col bg-white p-6">
                 <h2 className="t-h3">Une panne ?</h2>
                 <p className="t-body mt-2 flex-1 !text-[0.98rem]">Dépannage à Toulouse et au nord de l’agglomération, aux heures d’ouverture.</p>
-                <p className="mt-3 text-[0.9rem] text-muted">Lun–jeu 8h30–18h30, ven jusqu’à 16h</p>
+                <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-3 font-mono text-[0.8rem] text-muted">
+                  <span className="whitespace-nowrap">Lun–jeu 8h30–18h30</span>
+                  <span className="whitespace-nowrap">Ven 8h30–16h</span>
+                </p>
                 <a href={SITE.phoneHref} className="btn-signal mt-5 w-full" aria-label={`Appeler le ${SITE.phone}`}>
                   <PhoneIcon />
                   {SITE.phone}

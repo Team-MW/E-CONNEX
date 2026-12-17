@@ -3,13 +3,23 @@ import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, type Crumb } from "@/lib/schema";
 
+/**
+ * Données structurées : un <script> par objet. Un tableau JSON au premier niveau est valide,
+ * mais certains lecteurs (extensions, aperçus du navigateur) attendent un objet et plantent.
+ */
 export function JsonLd({ data }: { data: object | object[] }) {
+  const items = Array.isArray(data) ? data : [data];
   return (
-    <script
-      type="application/ld+json"
-      // Contenu généré par nos soins : on échappe "<" pour éviter toute fermeture de balise.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-    />
+    <>
+      {items.map((item, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          // Contenu généré par nos soins : on échappe "<" pour éviter toute fermeture de balise.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }}
+        />
+      ))}
+    </>
   );
 }
 
