@@ -14,8 +14,8 @@
   --color-subtle: #7c8782;
   --color-line: #36433e;
   --color-line-dark: #303c37;
-  --color-signal: #252e2b; /* accent : boutons, repères */
-  --color-signal-deep: #303c38;
+  --color-signal: #2ad4ff; /* accent bleu néon : boutons, repères */
+  --color-signal-deep: #8ae9ff;
   --color-ok: #6fcf9c;
   --color-danger: #ff8f80;
 
@@ -23,6 +23,11 @@
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --container-site: 82rem;
+
+  /* Halo néon de l’accent */
+  --shadow-neon-sm: 0 0 4px rgb(42 212 255 / 0.9), 0 0 12px rgb(42 212 255 / 0.55);
+  --shadow-neon: 0 0 6px rgb(42 212 255 / 0.65), 0 0 22px rgb(42 212 255 / 0.4);
+  --shadow-neon-lg: 0 0 8px rgb(42 212 255 / 0.85), 0 0 32px rgb(42 212 255 / 0.55), 0 0 64px rgb(42 212 255 / 0.25);
 }
 
 @layer base {
@@ -152,7 +157,7 @@
   }
 
   .btn-signal {
-    @apply btn border border-white/35 bg-signal text-white hover:border-white/70 hover:bg-signal-deep;
+    @apply btn bg-signal text-night shadow-neon transition-[background-color,box-shadow] hover:bg-signal-deep hover:shadow-neon-lg;
   }
   .btn-ink {
     @apply btn bg-night text-white hover:bg-graphite;
@@ -250,11 +255,11 @@
     height: 3rem;
     border-radius: 9999px;
     background: var(--color-signal);
-    color: var(--color-ink);
+    color: var(--color-night);
     cursor: grab;
     box-shadow:
       0 0 0 2px #fff,
-      0 8px 24px -6px rgb(0 0 0 / 0.55);
+      var(--shadow-neon-lg);
     transition: scale 160ms ease;
   }
   .ba[data-dragging] .ba-knob {
@@ -322,10 +327,12 @@
     place-items: center;
     width: 1.9rem;
     height: 1.9rem;
-    background: var(--color-ink);
+    background: var(--color-night);
     color: var(--color-signal);
     font: 500 0.8rem/1 var(--font-mono);
-    box-shadow: 0 0 0 2px #fff;
+    box-shadow:
+      0 0 0 2px var(--color-signal),
+      var(--shadow-neon);
     transition:
       scale 150ms,
       background-color 150ms,
@@ -339,7 +346,7 @@
   .ta:has(.ta-item[data-n="4"]:hover) .ta-pin[data-n="4"],
   .ta:has(.ta-item[data-n="5"]:hover) .ta-pin[data-n="5"] {
     background: var(--color-signal);
-    color: var(--color-ink);
+    color: var(--color-night);
     scale: 1.15;
   }
   .ta-item {
@@ -484,8 +491,8 @@ html {
   transition: background-color 0.2s, box-shadow 0.2s;
 }
 .maison[data-on="true"] [data-led] {
-  background: var(--color-white);
-  box-shadow: 0 0 10px rgb(255 255 255 / 0.55);
+  background: var(--color-signal);
+  box-shadow: var(--shadow-neon-sm);
   transition: background-color 0.3s var(--d, 0ms), box-shadow 0.3s var(--d, 0ms);
 }
 @media (prefers-reduced-motion: reduce) {

@@ -95,7 +95,7 @@ export function MobileMenu({ sections }: { sections: NavSections }) {
                         className="flex items-center justify-between py-4 text-[1.35rem] font-semibold tracking-[-0.01em] aria-[current=page]:text-ink"
                       >
                         <span className="flex items-center gap-3">
-                          {current && <span aria-hidden="true" className="size-2 bg-signal ring-1 ring-white/70" />}
+                          {current && <span aria-hidden="true" className="size-2 bg-signal shadow-neon-sm" />}
                           {item.label}
                         </span>
                         <svg viewBox="0 0 16 16" className="size-4 text-subtle" aria-hidden="true">

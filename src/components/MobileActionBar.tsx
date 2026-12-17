@@ -38,7 +38,7 @@ export function MobileActionBar() {
         <PhoneIcon />
         Appeler
       </a>
-      <Link href="/contact/" className="flex h-14 items-center justify-center border-l border-white/25 bg-signal font-semibold text-white">
+      <Link href="/contact/" className="flex h-14 items-center justify-center border-l border-white/25 bg-signal font-semibold text-night shadow-neon">
         Devis gratuit
       </Link>
     </div>

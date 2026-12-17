@@ -79,7 +79,7 @@ export default function HomePage() {
         <div className="container-site flex min-h-[min(calc(100svh-8.5rem),46rem)] flex-col justify-end pb-12 pt-48 sm:pb-16 lg:min-h-[min(calc(100svh-4.5rem),50rem)] lg:justify-center lg:py-24">
           <div className="max-w-[40rem]">
             <p className="label flex items-center gap-3 text-white/70">
-              <span aria-hidden="true" className="inline-block h-3 w-2 bg-signal ring-1 ring-white/70" />
+              <span aria-hidden="true" className="inline-block h-3 w-2 bg-signal shadow-neon-sm" />
               Électricité générale du bâtiment
             </p>
             <h1 className="mt-5 lg:mt-6">

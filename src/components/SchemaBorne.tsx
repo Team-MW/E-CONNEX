@@ -21,7 +21,7 @@ export function SchemaBorne({ className = "", legend = false }: { className?: st
       {[0, 1, 2, 3, 4].map((i) => (
         <rect key={i} x={194 + i * 16} y="96" width="12" height="48" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" />
       ))}
-      <rect x="276" y="96" width="32" height="48" fill="#252e2b" stroke="currentColor" strokeWidth="1.5" />
+      <rect x="276" y="96" width="32" height="48" fill="#2ad4ff" stroke="#2ad4ff" strokeWidth="1.5" style={{ filter: "drop-shadow(0 0 6px rgb(42 212 255 / 0.8))" }} />
       <text x="250" y="70" textAnchor="middle" fontSize="12" className={t} {...txt}>
         Protection dédiée
       </text>
@@ -62,7 +62,7 @@ export function SchemaBorne({ className = "", legend = false }: { className?: st
           </li>
         ))}
         <li className="flex items-center gap-2">
-          <span aria-hidden="true" className="inline-block size-3 border border-ink bg-signal" />
+          <span aria-hidden="true" className="inline-block size-3 bg-signal shadow-neon-sm" />
           Protection propre à la borne
         </li>
       </ul>
