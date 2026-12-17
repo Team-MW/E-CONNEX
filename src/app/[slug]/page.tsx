@@ -7,6 +7,10 @@ import { SITE } from "@/lib/site";
 import { CityPage } from "@/components/CityPage";
 import { ServicePage } from "@/components/ServicePage";
 
+// Toute la page dépend du slug : pas d’App Shell commun à partager entre les liens.
+// Les pages sont pré-rendues (generateStaticParams), la navigation reste rapide.
+export const instant = false;
+
 // Une seule route dynamique à la racine sert les pages services (URLs historiques
 // type /renovation-electrique-toulouse/) et les pages villes (/electricien-montauban/).
 export function generateStaticParams() {

@@ -12,6 +12,10 @@ import { CtaBand } from "@/components/sections";
 import { ArrowRight, Breadcrumbs, JsonLd } from "@/components/ui";
 import { formatDate } from "@/lib/format";
 
+// Toute la page dépend du slug : pas d’App Shell commun à partager entre les liens.
+// Les pages sont pré-rendues (generateStaticParams), la navigation reste rapide.
+export const instant = false;
+
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
 }

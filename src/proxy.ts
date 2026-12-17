@@ -27,5 +27,7 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Uniquement /un-segment/ et /conseils/un-segment/, hors fichiers et ressources internes.
-  matcher: ["/((?!_next|images|api)[^/.]+)/", "/conseils/([^/.]+)/"],
+  // Pas de "/" final dans les motifs : Next les compare au chemin sans slash final
+  // (trailingSlash), et un motif terminé par "/" renvoie des pages vides en `next dev`.
+  matcher: ["/((?!_next|images|api)[^/.]+)", "/conseils/([^/.]+)"],
 };
