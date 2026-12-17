@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { QuoteForm } from "@/components/QuoteForm";
+import { JotformDevis } from "@/components/JotformDevis";
 import { ContactCard } from "@/components/sections";
 import { PageHeader } from "@/components/ui";
 import { SITE } from "@/lib/site";
@@ -32,7 +32,7 @@ export default function ContactPage() {
       <section id="contact" className="bg-paper py-16 sm:py-24">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="border border-line bg-white p-6 sm:p-10 lg:col-span-7">
-            <QuoteForm />
+            <JotformDevis />
           </div>
           <div className="lg:col-span-5">
             <ContactCard

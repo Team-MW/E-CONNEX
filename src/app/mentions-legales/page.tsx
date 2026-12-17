@@ -47,14 +47,14 @@ export default function LegalPage() {
           <p>{SITE.name}, joignable à l’adresse {SITE.email}.</p>
           <h3>Données collectées</h3>
           <p>
-            Uniquement les informations que vous saisissez dans le formulaire de demande de devis : nom, téléphone, et si vous les renseignez, e-mail, commune, type de besoin et message.
+            Uniquement les informations que vous saisissez dans le formulaire de demande de devis : nom, e-mail, téléphone, type de prestation et description du projet.
           </p>
           <h3>Finalité</h3>
           <p>Vous recontacter au sujet de votre demande et établir un devis. Ces données ne sont ni revendues ni utilisées à des fins publicitaires.</p>
           <h3>Base légale</h3>
           <p>Mesures précontractuelles prises à votre demande (article 6.1.b du RGPD) : sans ces informations, je ne peux pas vous rappeler ni établir le devis.</p>
           <h3>Destinataires</h3>
-          <p>{SITE.name} et ses prestataires techniques (hébergement du site, service d’envoi d’e-mails), dans la stricte limite de leurs missions.</p>
+          <p>{SITE.name} et ses prestataires techniques, dans la stricte limite de leurs missions : l’hébergeur du site et JotForm, qui fournit le formulaire de devis et en conserve les réponses (compte hébergé dans l’Union européenne).</p>
           <h3>Durée de conservation</h3>
           <p>
             Trois ans après le dernier échange si aucun devis n’est signé. En cas de travaux, les documents commerciaux sont conservés pendant la durée légale.
@@ -66,7 +66,7 @@ export default function LegalPage() {
 
           <h2>Cookies</h2>
           <p>
-            Ce site n’utilise ni cookie publicitaire ni outil de mesure d’audience. Les polices de caractères sont hébergées sur le site lui-même : aucune donnée n’est transmise à un service tiers lors de votre visite.
+            Ce site n’utilise ni cookie publicitaire ni outil de mesure d’audience. Les polices de caractères sont hébergées sur le site lui-même. Seul le formulaire de devis, fourni par JotForm, est chargé depuis leurs serveurs, sur les pages qui l’affichent et au moment où vous arrivez à sa hauteur : JotForm peut alors déposer les cookies nécessaires à son fonctionnement.
           </p>
         </article>
       </div>

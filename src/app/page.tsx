@@ -9,7 +9,7 @@ import { HOME_FAQ } from "@/content/faq";
 import { CITIES, DEPARTMENTS } from "@/content/cities";
 import { BEFORE_AFTER, photo } from "@/content/realisations";
 import { BeforeAfterGallery } from "@/components/BeforeAfterGallery";
-import { QuoteForm } from "@/components/QuoteForm";
+import { JotformDevis } from "@/components/JotformDevis";
 import { SchemaBorne } from "@/components/SchemaBorne";
 import { TableauAnnote } from "@/components/TableauAnnote";
 import { MaisonLumiere } from "@/components/MaisonLumiere";
@@ -328,7 +328,7 @@ export default function HomePage() {
               m’aide à préparer la visite.
             </p>
             <div className="mt-10 border border-line bg-white p-6 sm:p-10">
-              <QuoteForm />
+              <JotformDevis />
             </div>
           </div>
           <div className="lg:col-span-5">

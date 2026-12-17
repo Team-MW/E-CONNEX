@@ -4,7 +4,7 @@ import { getService, type Faq } from "@/content/services";
 import { PHOTOS } from "@/content/realisations";
 import { SITE } from "@/lib/site";
 import { faqSchema, serviceSchema } from "@/lib/schema";
-import { QuoteForm } from "./QuoteForm";
+import { JotformDevis } from "./JotformDevis";
 import { FaqList, PhotoFigure, ServiceRows } from "./sections";
 import { ArrowRight, Breadcrumbs, CallButton, InlineLinks, JsonLd, QuoteButton } from "./ui";
 
@@ -264,7 +264,7 @@ export function CityPage({ city }: { city: City }) {
             </a>
           </div>
           <div className="border border-line bg-white p-6 sm:p-10 lg:col-span-8">
-            <QuoteForm defaultCity={city.name} />
+            <JotformDevis />
           </div>
         </div>
       </section>
