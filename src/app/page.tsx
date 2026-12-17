@@ -174,17 +174,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4 ——— Un tableau qu'on sait lire */}
-      <section className="border-t border-line bg-white py-20 lg:py-28">
-        <div className="container-site">
-          <TableauAnnote />
-        </div>
-      </section>
-
-      {/* 4 bis ——— Maison éclairée (interactif) */}
+      {/* 4 ——— Maison éclairée (interactif) */}
       <section aria-labelledby="lumiere-titre" className="bg-ink py-20 text-white lg:py-28">
         <div className="container-site">
           <MaisonLumiere />
+        </div>
+      </section>
+
+      {/* 4 bis ——— Un tableau qu'on sait lire */}
+      <section className="border-t border-line bg-white py-20 lg:py-28">
+        <div className="container-site">
+          <TableauAnnote />
         </div>
       </section>
 
