@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Électricien à Toulouse et en Occitanie : rénovation, tableau, dépannage, bornes de recharge.",
     start_url: "/",
     display: "standalone",
-    background_color: "#142038",
-    theme_color: "#1a2842",
+    background_color: "#2ad4ff",
+    theme_color: "#62dfff",
     lang: "fr",
     icons: [
       { src: "/images/icon-192.png", sizes: "192x192", type: "image/png" },
