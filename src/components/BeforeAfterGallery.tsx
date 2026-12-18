@@ -77,7 +77,7 @@ export function BeforeAfterGallery({
               aria-pressed={i === active}
               onClick={() => setActive(i)}
               className={`h-11 text-sm font-semibold ${
-                i === active ? (dark ? "bg-surface text-ink" : "bg-night text-white") : dark ? "text-white/70" : "text-steel"
+                i === active ? (dark ? "bg-signal text-night" : "bg-night text-white") : dark ? "text-white/70" : "text-steel"
               }`}
             >
               {it.kind}
