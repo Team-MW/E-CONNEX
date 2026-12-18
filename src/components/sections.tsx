@@ -103,7 +103,7 @@ export function MethodRail() {
       {METHOD.map((m, i) => (
         <li key={m.title} className="relative lg:pt-8">
           <span aria-hidden="true" className="absolute -left-[29px] top-3 size-2.5 bg-night lg:-top-[5px] lg:left-0" />
-          <span aria-hidden="true" className="t-display block !text-[3.5rem] text-ink/35 lg:!text-[4.5rem]">
+          <span aria-hidden="true" className="t-display block !text-[3.5rem] text-ink/15 lg:!text-[4.5rem]">
             {String(i + 1).padStart(2, "0")}
           </span>
           <h3 className="t-h3 mt-2">{m.title}</h3>

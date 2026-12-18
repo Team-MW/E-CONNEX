@@ -1,22 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette bleu électrique : fonds bleu électrique clair, texte et boutons bleu nuit.
-     Les blocs .bg-night (hero, avant/après, maison, pied de page) inversent : fond bleu nuit, accent électrique. */
-  --color-paper: #2ad4ff; /* fond de page */
-  --color-surface: #62dfff; /* cartes, sections alternées */
-  --color-night: #142038; /* blocs foncés et boutons */
+  /* Palette bleu nuit : fonds bleu nuit, texte clair, accent bleu néon (#2ad4ff) */
+  --color-paper: #142038; /* fond de page */
+  --color-surface: #1a2842; /* cartes, sections « claires » d’avant */
+  --color-night: #0e1729; /* sections sombres : hero, avant/après, pied de page */
   --color-white: #ffffff;
-  --color-ink: #0b1526; /* texte principal et filets forts */
-  --color-graphite: #1cb9e6; /* fond des photos pendant le chargement */
-  --color-steel: #16304d;
-  --color-body: #16304d;
-  --color-muted: #23436a;
-  --color-subtle: #2c4d73;
-  --color-line: #1ba6cf;
+  --color-ink: #eaf1fb; /* texte principal et filets forts */
+  --color-graphite: #16223a;
+  --color-steel: #b8c5d8;
+  --color-body: #b8c5d8;
+  --color-muted: #8a9bb5;
+  --color-subtle: #8094b3;
+  --color-line: #2e4263;
   --color-line-dark: #273957;
-  --color-signal: #142038; /* accent : boutons, repères (électrique dans les blocs foncés) */
-  --color-signal-deep: #24375c;
+  --color-signal: #2ad4ff; /* accent bleu néon : boutons, repères */
+  --color-signal-deep: #8ae9ff;
   --color-ok: #6fcf9c;
   --color-danger: #ff8f80;
 
@@ -53,21 +52,7 @@
   }
   ::selection {
     background: var(--color-ink);
-    color: #2ad4ff;
-  }
-  /* Blocs foncés : on retourne la palette, l’accent redevient bleu électrique */
-  .bg-night {
-    --color-signal: #2ad4ff;
-    --color-signal-deep: #8ae9ff;
-    --color-ink: #eaf1fb;
-    --color-steel: #b8c5d8;
-    --color-body: #b8c5d8;
-    --color-muted: #8a9bb5;
-    --color-subtle: #8094b3;
-    --color-line: #2e4263;
-    --signal-fg: var(--color-night);
-    --signal-glow: var(--shadow-neon);
-    --signal-glow-hover: var(--shadow-neon-lg);
+    color: var(--color-night);
   }
   :focus-visible {
     outline: 2px solid var(--color-ink);
@@ -171,14 +156,8 @@
     @apply font-mono text-[0.72rem] font-medium uppercase tracking-[0.08em];
   }
 
-  /* Bouton principal : bleu nuit sur fond électrique, électrique avec halo dans les blocs foncés */
   .btn-signal {
-    @apply btn bg-signal transition-[background-color,box-shadow] hover:bg-signal-deep;
-    color: var(--signal-fg, #fff);
-    box-shadow: var(--signal-glow, 0 6px 18px -8px rgb(11 21 38 / 0.6));
-  }
-  .btn-signal:hover {
-    box-shadow: var(--signal-glow-hover, 0 10px 24px -8px rgb(11 21 38 / 0.7));
+    @apply btn bg-signal text-night shadow-neon transition-[background-color,box-shadow] hover:bg-signal-deep hover:shadow-neon-lg;
   }
   .btn-ink {
     @apply btn bg-night text-white hover:bg-graphite;
@@ -349,10 +328,10 @@
     width: 1.9rem;
     height: 1.9rem;
     background: var(--color-night);
-    color: #2ad4ff;
+    color: var(--color-signal);
     font: 500 0.8rem/1 var(--font-mono);
     box-shadow:
-      0 0 0 2px #2ad4ff,
+      0 0 0 2px var(--color-signal),
       var(--shadow-neon);
     transition:
       scale 150ms,
@@ -366,7 +345,7 @@
   .ta:has(.ta-item[data-n="3"]:hover) .ta-pin[data-n="3"],
   .ta:has(.ta-item[data-n="4"]:hover) .ta-pin[data-n="4"],
   .ta:has(.ta-item[data-n="5"]:hover) .ta-pin[data-n="5"] {
-    background: #2ad4ff;
+    background: var(--color-signal);
     color: var(--color-night);
     scale: 1.15;
   }

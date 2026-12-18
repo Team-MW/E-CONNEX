@@ -11,13 +11,13 @@ export function Header() {
   const sections = { services: SERVICES.map((s) => s.slug), cities: CITIES.map((c) => c.slug) };
   return (
     <>
-      <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-signal focus:text-white focus:px-4 focus:py-2 focus:font-semibold">
+      <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-signal focus:text-night focus:px-4 focus:py-2 focus:font-semibold">
         Aller au contenu
       </a>
 
       <header className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
         <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
-          <Logo />
+          <Logo dark />
 
           <nav aria-label="Navigation principale" className="hidden xl:block">
             <NavLinks sections={sections} />
